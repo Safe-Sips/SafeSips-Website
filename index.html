@@ -1,1867 +1,208 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SafeSips — Your Best Party Friend</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Baloo+2:wght@600;700;800&family=Fredoka:wght@400;500;600;700&family=Lilita+One&family=Nunito:wght@400;600;700;800;900&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
-<style>
-:root {
-  --lavender: #B8C5D6;
-  --pink: #FF1493;
-  --navy: #001F3F;
-  --gold: #D4AF37;
-  --white: #ffffff;
-  --soft-pink: #FFD6EC;
-  --mid-pink: #FF6BB5;
-  --lp: #ede5f7;
-  --yellow-ch: #F5C518;
-  --blue-ch: #4a90d9;
-  --purple-ch: #9B3A8C;
-}
-*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { background: var(--lavender); font-family: 'Nunito', sans-serif; overflow-x: hidden; color: var(--navy); }
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
-  html { scroll-behavior: auto; }
-}
-
-/* ── BLOB ── */
-.blob { position: absolute; border-radius: 60% 40% 70% 30% / 50% 60% 40% 50%; pointer-events: none; z-index: 0; animation: blobIn 1.6s ease .15s both; }
-@keyframes blobIn { from { opacity: 0; } }
-
-/* ── NAV ── */
-#navbar {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 16px 6vw;
-  backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-  background: rgba(184,197,214,.82);
-  border-bottom: 1px solid rgba(255,255,255,.48);
-  transition: box-shadow .3s;
-}
-#navbar.scrolled { box-shadow: 0 4px 28px rgba(0,31,63,.14); }
-.nav-logo { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; color: var(--navy); letter-spacing: 3px; text-decoration: none; }
-.nav-logo span { color: var(--pink); }
-.nav-links { display: flex; gap: 2rem; list-style: none; }
-.nav-links a {
-  text-decoration: none; font-weight: 700; color: var(--navy); font-size: .92rem;
-  letter-spacing: .5px; position: relative; transition: color .2s;
-}
-.nav-links a::after { content: ''; position: absolute; bottom: -3px; left: 0; width: 0; height: 2px; background: var(--pink); border-radius: 2px; transition: width .22s; }
-.nav-links a:hover { color: var(--pink); }
-.nav-links a:hover::after { width: 100%; }
-.nav-right { display: flex; align-items: center; gap: 1rem; }
-.btn-nav {
-  background: var(--pink); color: #fff; border: none; padding: 10px 22px; border-radius: 50px;
-  font-family: 'Nunito', sans-serif; font-weight: 800; font-size: .88rem; cursor: pointer;
-  transition: transform .2s, box-shadow .2s; box-shadow: 0 4px 18px rgba(255,20,147,.36);
-}
-.btn-nav:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(255,20,147,.52); }
-.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
-.hamburger span { display: block; width: 24px; height: 2.5px; background: var(--navy); border-radius: 3px; transition: all .3s; }
-.hamburger.open span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
-.hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
-.hamburger.open span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
-#mobMenu {
-  display: none; position: fixed; top: 65px; left: 0; right: 0;
-  background: rgba(184,197,214,.97); backdrop-filter: blur(20px);
-  padding: 24px 6vw 32px; z-index: 999;
-  flex-direction: column; gap: 22px;
-  border-bottom: 1px solid rgba(255,255,255,.4);
-  animation: menuIn .28s ease;
-}
-#mobMenu.open { display: flex; }
-@keyframes menuIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
-#mobMenu a { text-decoration: none; font-weight: 800; color: var(--navy); font-size: 1.1rem; }
-#mobMenu a:hover { color: var(--pink); }
-
-/* ── HERO ── */
-#hero {
-  position: relative; min-height: 100vh;
-  display: grid; grid-template-columns: 1fr 1fr; align-items: center;
-  padding: 100px 6vw 80px; overflow: hidden; gap: 2rem;
-}
-.hb1 { width: 560px; height: 470px; background: var(--pink); opacity: .12; top: -150px; right: -160px; }
-.hb2 { width: 480px; height: 400px; background: var(--mid-pink); opacity: .1; bottom: 40px; left: -150px; border-radius: 50% 50% 60% 40% / 55% 45% 60% 40%; }
-.hb3 { width: 400px; height: 360px; background: var(--purple-ch); opacity: .1; top: -70px; right: 30px; border-radius: 55% 45% 60% 40% / 50% 55% 45% 50%; }
-.hb4 { width: 390px; height: 340px; background: var(--purple-ch); opacity: .1; bottom: 90px; left: 40px; border-radius: 55% 45% 50% 50% / 50% 55% 45% 55%; }
-.wave-tr { position: absolute; top: 0; right: 0; width: 340px; z-index: 1; pointer-events: none; }
-.wave-bl { position: absolute; bottom: 0; left: 0; width: 300px; z-index: 1; pointer-events: none; }
-
-.hero-left { position: relative; z-index: 2; animation: fadeUp .9s ease both; }
-.hero-badges { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 24px; }
-.hero-badge {
-  display: inline-flex; align-items: center; gap: 8px;
-  background: rgba(255,255,255,.65); border: 1.5px solid var(--pink); border-radius: 50px;
-  padding: 6px 18px; font-size: .78rem; font-weight: 800; color: var(--pink);
-  letter-spacing: 1.5px; text-transform: uppercase; backdrop-filter: blur(8px);
-}
-.hero-badge-2 {
-  display: inline-flex; align-items: center; gap: 6px;
-  background: rgba(255,255,255,.55); border: 1.5px solid rgba(0,31,63,.2); border-radius: 50px;
-  padding: 6px 16px; font-size: .74rem; font-weight: 700; color: var(--navy);
-  letter-spacing: .3px; backdrop-filter: blur(8px);
-}
-.hero-badge-2 .live-dot { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 6px rgba(34,197,94,.8); flex-shrink: 0; animation: dotPulse 2s ease-in-out infinite; }
-@keyframes dotPulse { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
-
-.hero-title {
-  font-family: 'Bebas Neue', sans-serif; font-size: clamp(4.5rem,9vw,8.5rem);
-  line-height: .93; color: var(--navy); margin-bottom: 12px; letter-spacing: 2px;
-}
-.title-shimmer {
-  display: inline-block;
-  background: linear-gradient(105deg, var(--navy) 0%, var(--navy) 28%, var(--pink) 48%, var(--mid-pink) 55%, var(--navy) 72%, var(--navy) 100%);
-  background-size: 300% 100%;
-  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-  background-clip: text;
-  animation: shimmer 4s ease-in-out infinite;
-}
-@keyframes shimmer { 0%,100% { background-position: 100% 0; } 50% { background-position: 0% 0; } }
-
-.hero-sub { font-family: 'Playfair Display', serif; font-size: clamp(1.1rem,2.5vw,1.5rem); color: var(--navy); opacity: .72; font-style: italic; margin-bottom: 28px; }
-.hero-desc { font-size: 1rem; color: var(--navy); opacity: .78; line-height: 1.75; max-width: 400px; margin-bottom: 40px; }
-.hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
-.btn-p { background: var(--pink); color: #fff; border: none; padding: 15px 34px; border-radius: 50px; font-family: 'Nunito', sans-serif; font-weight: 900; font-size: .95rem; cursor: pointer; transition: transform .22s, box-shadow .22s; box-shadow: 0 6px 28px rgba(255,20,147,.42); }
-.btn-p:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 12px 40px rgba(255,20,147,.56); }
-.btn-s { background: transparent; color: var(--navy); border: 2.5px solid var(--navy); padding: 13px 30px; border-radius: 50px; font-family: 'Nunito', sans-serif; font-weight: 800; font-size: .95rem; cursor: pointer; transition: background .22s, color .22s, transform .22s; }
-.btn-s:hover { background: var(--navy); color: #fff; transform: translateY(-2px); }
-
-/* sparkles */
-.spark { position: absolute; pointer-events: none; z-index: 4; font-style: normal; }
-.spark span { position: absolute; color: var(--pink); font-size: inherit; animation: sparkFloat var(--dur,3s) ease-in-out infinite; animation-delay: var(--del,0s); display: block; }
-.spark span:last-child { color: var(--mid-pink); animation-direction: reverse; animation-delay: calc(var(--del,0s) + .4s); }
-@keyframes sparkFloat {
-  0%,100% { transform: translateY(0) rotate(0deg) scale(1); opacity: .9; }
-  33% { transform: translateY(-22px) rotate(120deg) scale(.55); opacity: .3; }
-  66% { transform: translateY(-10px) rotate(240deg) scale(1.25); opacity: 1; }
-}
-.flower { position: absolute; z-index: 2; animation: flowerIn 1.5s ease .2s both, floatF 4s ease-in-out infinite var(--fdelay,0s); pointer-events: none; user-select: none; line-height: 1; }
-@keyframes floatF { 0%,100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-16px) rotate(15deg); } }
-@keyframes flowerIn { from { opacity: 0; } }
-
-/* pen stage */
-.hero-right { position: relative; z-index: 2; display: flex; align-items: center; justify-content: center; min-height: 70vh; animation: fadeUp 1s ease .25s both; }
-.pen-stage { position: relative; width: 340px; height: 600px; display: flex; align-items: center; justify-content: center; }
-.pen-glow { position: absolute; width: 300px; height: 300px; border-radius: 50%; background: radial-gradient(circle,rgba(255,20,147,.32) 0%,transparent 70%); top: 50%; left: 50%; transform: translate(-50%,-50%); animation: pGlow 3s ease-in-out infinite; pointer-events: none; }
-@keyframes pGlow { 0%,100% { transform: translate(-50%,-50%) scale(1); opacity: 1; } 50% { transform: translate(-50%,-50%) scale(1.38); opacity: .45; } }
-.orb { position: absolute; border-radius: 50%; top: 50%; left: 50%; pointer-events: none; }
-.orb1 { width: 320px; height: 320px; border: 1.5px dashed rgba(255,20,147,.24); animation: oSpin 10s linear infinite; transform: translate(-50%,-50%); }
-.orb2 { width: 410px; height: 410px; border: 1px dashed rgba(0,31,63,.1); animation: oSpin 16s linear infinite reverse; transform: translate(-50%,-50%); }
-@keyframes oSpin { from { transform: translate(-50%,-50%) rotate(0deg); } to { transform: translate(-50%,-50%) rotate(360deg); } }
-.odot { position: absolute; width: 10px; height: 10px; border-radius: 50%; top: -5px; left: calc(50% - 5px); }
-.odot-pk { background: var(--pink); box-shadow: 0 0 10px rgba(255,20,147,.9); }
-.odot-gd { background: var(--mid-pink); box-shadow: 0 0 10px rgba(255,107,181,.8); }
-.pen-wrap { position: relative; z-index: 3; cursor: pointer; transition: transform .4s cubic-bezier(.34,1.56,.64,1), filter .4s; filter: drop-shadow(0 24px 44px rgba(0,31,63,.24)) drop-shadow(0 4px 16px rgba(255,20,147,.18)); animation: penFloat 5s ease-in-out infinite; }
-@keyframes penFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
-.pen-wrap:hover { animation-play-state: paused; transform: scale(1.06) translateY(-8px); filter: drop-shadow(0 32px 56px rgba(0,31,63,.3)) drop-shadow(0 0 36px rgba(255,20,147,.44)); }
-/* pen opens only on hover */
-.pen-internals { opacity: 0; transition: opacity .5s ease; }
-.pen-closed-label { opacity: .5; transition: opacity .4s ease; }
-.pen-wrap:hover .pen-internals { opacity: 1; }
-.pen-wrap:hover .pen-closed-label { opacity: 0; }
-.ptip { position: absolute; background: var(--navy); color: #fff; font-family: 'Nunito', sans-serif; font-size: .72rem; font-weight: 700; padding: 6px 14px; border-radius: 30px; white-space: nowrap; letter-spacing: .5px; opacity: 0; transform: translateX(-16px); transition: all .3s ease; pointer-events: none; z-index: 10; }
-.pen-wrap:hover .ptip { opacity: 1; transform: translateX(0); }
-.pt1 { top: 27%; left: 166px; transition-delay: 0s; }
-.pt2 { top: 45%; left: 166px; transition-delay: .08s; }
-.pt3 { top: 63%; left: 166px; transition-delay: .16s; }
-
-/* ── WAVE DIVIDERS ── */
-.wave-div { display: block; width: 100%; line-height: 0; pointer-events: none; overflow: hidden; }
-.wave-div svg { display: block; width: 100%; }
-/* curved white line between the two navy sections (problem → friends) */
-.wave-line { display: block; width: 100%; line-height: 0; pointer-events: none; background: var(--navy); }
-.wave-line svg { display: block; width: 100%; height: 80px; }
-
-/* ── SHARED SECTION ── */
-section { position: relative; padding: 100px 6vw; overflow: hidden; }
-.tag { display: inline-block; background: var(--pink); color: #fff; font-size: .72rem; font-weight: 900; letter-spacing: 2.5px; text-transform: uppercase; padding: 5px 16px; border-radius: 50px; margin-bottom: 16px; }
-.stitle { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.8rem,5vw,5.5rem); color: var(--navy); line-height: 1; margin-bottom: 20px; letter-spacing: 1px; }
-.stitle .pk { color: var(--pink); }
-
-/* ── PROBLEM SECTION ── */
-#problem { background: var(--navy); padding: 96px 6vw 44px; }
-.prob-inner { max-width: 900px; margin: 0 auto; text-align: center; }
-.prob-eyebrow { font-size: .78rem; font-weight: 900; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 48px; opacity: .85; }
-.prob-quotes { display: flex; flex-direction: column; gap: 40px; }
-.prob-q { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
-.prob-q.visible { opacity: 1; transform: none; }
-.prob-q:nth-child(2) { transition-delay: .2s; }
-.prob-q:nth-child(3) { transition-delay: .38s; }
-.prob-q-text { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2rem,4.5vw,3.4rem); color: #fff; line-height: 1.08; letter-spacing: .5px; }
-.prob-q-text .hl { color: var(--pink); }
-.prob-q-text .gd { color: var(--gold); }
-.prob-divider { width: 48px; height: 2px; background: rgba(255,255,255,.12); margin: 44px auto 0; }
-.prob-cta-line { margin-top: 32px; font-size: 1rem; color: rgba(255,255,255,.52); font-style: italic; font-family: 'Playfair Display', serif; }
-.prob-cta-line strong { color: rgba(255,255,255,.88); font-style: normal; font-family: 'Nunito', sans-serif; font-weight: 800; }
-
-/* ── FRIENDS ── */
-#friends { background: var(--navy); padding: 44px 6vw 100px; }
-/* Why SafeSips wears a softer, friendlier voice than the rest of the site:
-   rounded Baloo 2 display + Fredoka, instead of condensed Bebas. */
-#friends .tag { font-family: 'Fredoka', sans-serif; font-weight: 600; background: var(--gold); color: var(--navy); letter-spacing: 2px; }
-#friends .stitle {
-  font-family: 'Lilita One', system-ui, sans-serif; font-weight: 400; color: #fff;
-  font-size: clamp(2.8rem, 5.4vw, 5.2rem); line-height: 1.0; letter-spacing: .5px;
-  text-shadow: 0 2px 16px rgba(0,0,0,.22);
-}
-#friends .stitle .ideal { color: var(--gold); }
-#friends .stitle .pk {
-  background: linear-gradient(96deg, var(--pink) 0%, var(--mid-pink) 44%, var(--gold) 100%);
-  -webkit-background-clip: text; background-clip: text;
-  -webkit-text-fill-color: transparent; color: transparent;
-}
-.f-sub { font-family: 'Fredoka', sans-serif; font-weight: 400; color: rgba(255,255,255,.72); font-size: 1.06rem; max-width: 480px; line-height: 1.7; margin-bottom: 56px; }
-/* The "Ideal Party Friend" cards stream as a continuous marquee that
-   moves RIGHT → LEFT: cards enter from the right edge and slide off the
-   left, looping forever. The track holds TWO identical copies and each
-   card owns its trailing gap (margin-right), so translateX(-50%) lands
-   exactly one copy over → a seamless loop. Hover/focus pauses it; the
-   edges dissolve via a mask so cards "go out of the screen". */
-.f-marquee {
-  --fcard-w: 332px;
-  --fgap: 40px;
-  position: relative;
-  margin: 12px -6vw 0;                /* break out of #friends' 6vw padding → full-bleed */
-  padding: 28px 0;                    /* vertical room for the hover lift + shadow */
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
-          mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
-}
-.f-track {
-  display: flex;
-  width: max-content;
-  will-change: transform;
-  /* Motion is driven by JS (requestAnimationFrame) — see the marquee script
-     near the bottom of the page. A CSS keyframe loop paused via
-     animation-play-state was replaced because pausing a compositor-run
-     transform animation snapped the row back a few px (the compositor runs
-     ahead of the main thread, and pausing commits the lagging value). */
-}
-
-.f-card {
-  flex: 0 0 var(--fcard-w);
-  width: var(--fcard-w);
-  margin-right: var(--fgap);
-  display: flex;
-  flex-direction: column;
-  min-height: 288px;
-  background: rgba(255,255,255,.06);
-  border: 1px solid rgba(255,255,255,.1);
-  border-radius: 26px;
-  padding: 38px 34px 34px;
-  transition: transform .3s, background .3s, border-color .3s, box-shadow .3s;
-  cursor: default;
-}
-.f-card:hover {
-  transform: translateY(-10px);
-  background: rgba(255,20,147,.14);
-  border-color: rgba(255,20,147,.42);
-  box-shadow: 0 18px 40px rgba(255,20,147,.18);
-}
-.f-icon-wrap { width: 60px; height: 60px; background: rgba(255,20,147,.14); border-radius: 18px; display: flex; align-items: center; justify-content: center; margin-bottom: 22px; border: 1px solid rgba(255,20,147,.22); transition: transform .3s; }
-.f-card:hover .f-icon-wrap { transform: scale(1.08) rotate(-4deg); }
-.f-icon-svg { width: 30px; height: 30px; stroke: var(--pink); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.f-title { font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 1.42rem; color: var(--pink); letter-spacing: .1px; line-height: 1.2; margin-bottom: 12px; }
-.f-desc { color: rgba(255,255,255,.7); font-size: .98rem; line-height: 1.7; }
-
-/* Reduced motion: stop the stream, drop the duplicate copy, and let the
-   five real cards settle into a centered wrapped row. */
-@media (prefers-reduced-motion: reduce) {
-  .f-marquee { margin: 8px 0 0; overflow: visible;
-    -webkit-mask-image: none; mask-image: none; }
-  .f-track { animation: none; transform: none; width: auto; flex-wrap: wrap; justify-content: center; gap: 20px; }
-  .f-card { margin-right: 0; }
-  .f-dupe { display: none; }
-}
-
-/* How It Works + The App: squarer, less-round Lilita One display,
-   tuned for their LIGHT backgrounds: navy base word + a vivid pink→purple
-   highlight (gold would wash out on the light purple/lavender here). */
-#how .tag, #app .tag { font-family: 'Fredoka', sans-serif; font-weight: 600; letter-spacing: 2px; }
-#how .stitle, #app .stitle { font-family: 'Lilita One', system-ui, sans-serif; font-weight: 400; line-height: 1.0; letter-spacing: .5px; }
-#how .stitle .pk, #app .stitle .pk {
-  background: linear-gradient(96deg, var(--pink) 0%, #e0249b 45%, var(--purple-ch) 100%);
-  -webkit-background-clip: text; background-clip: text;
-  -webkit-text-fill-color: transparent; color: transparent;
-}
-
-/* ── STATS ── */
-#stats { background: var(--pink); padding: 0; position: relative; }
-.stats-wave-top, .stats-wave-bot { display: block; width: 100%; line-height: 0; overflow: hidden; }
-.stats-inner-wrap { padding: 56px 6vw; }
-.stats-inner { display: grid; grid-template-columns: repeat(3,1fr); gap: 2rem; max-width: 980px; margin: 0 auto; }
-.scard { text-align: center; padding: 36px 24px; border-radius: 28px; background: rgba(255,255,255,.16); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,.24); transition: transform .3s; }
-.scard:hover { transform: scale(1.05) translateY(-4px); }
-.snum { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.8rem,5vw,4.8rem); color: #fff; line-height: 1; margin-bottom: 12px; letter-spacing: 2px; }
-.slabel { font-size: .88rem; color: rgba(255,255,255,.9); line-height: 1.55; font-weight: 700; max-width: 200px; margin: 0 auto; }
-
-/* ── HOW ── */
-#how { background: var(--lp); }
-.how-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; margin-top: 54px; }
-.steps-wrap { position: relative; }
-.steps-line {
-  position: absolute; left: 25px; top: 26px; width: 2px;
-  background: linear-gradient(to bottom, var(--pink) 0%, rgba(255,20,147,.08) 100%);
-  transform-origin: top; transform: scaleY(0);
-  transition: transform 1.5s cubic-bezier(.4,0,.2,1); z-index: 0;
-}
-.steps-line.drawn { transform: scaleY(1); }
-.steps { display: flex; flex-direction: column; gap: 32px; position: relative; z-index: 1; }
-.step { display: flex; align-items: flex-start; gap: 22px; opacity: 0; transform: translateX(-32px); transition: opacity .6s ease, transform .6s ease; }
-.step.visible { opacity: 1; transform: none; }
-.snum-b { flex-shrink: 0; width: 52px; height: 52px; background: var(--pink); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem; box-shadow: 0 4px 18px rgba(255,20,147,.42); }
-.step.visible .snum-b { animation: numPop .5s cubic-bezier(.34,1.56,.64,1) forwards; }
-@keyframes numPop { 0% { transform: scale(.7); } 60% { transform: scale(1.18); } 100% { transform: scale(1); } }
-.s-h { font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 1.32rem; color: var(--navy); letter-spacing: .1px; line-height: 1.25; margin-bottom: 6px; }
-.s-p { color: #4a4a6a; font-size: .94rem; line-height: 1.65; }
-.how-vis { display: flex; align-items: flex-start; justify-content: center; position: sticky; top: 100px; }
-.ch-card { background: #fff; border-radius: 28px; padding: 36px; box-shadow: 0 20px 64px rgba(0,31,63,.12), 0 0 0 1px rgba(0,31,63,.04); width: 100%; max-width: 400px; }
-.ch-title { font-family: 'Bebas Neue', sans-serif; font-size: 1.35rem; color: var(--navy); letter-spacing: 1px; margin-bottom: 6px; text-align: center; }
-.ch-subtitle { text-align: center; font-size: .8rem; color: #6b6b8a; margin-bottom: 24px; font-weight: 600; }
-.ch-row { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; padding: 14px 18px; border-radius: 50px; background: #f8f4ff; transition: transform .22s, box-shadow .22s; cursor: default; }
-.ch-row:hover { transform: scale(1.02); box-shadow: 0 4px 20px rgba(0,31,63,.08); }
-.ch-dot { width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0; }
-.ch-lbl { font-weight: 800; font-size: .86rem; color: var(--navy); flex: 1; line-height: 1.2; }
-.ch-sub-lbl { font-size: .7rem; color: #6b6b8a; font-weight: 600; }
-.ch-badge { font-size: .66rem; font-weight: 900; padding: 4px 12px; border-radius: 20px; color: #fff; letter-spacing: .5px; text-transform: uppercase; white-space: nowrap; }
-.ch-foot { margin-top: 20px; padding: 18px; background: #f0e8f5; border-radius: 18px; }
-.ch-foot-item { display: flex; align-items: center; gap: 10px; margin-bottom: 9px; font-size: .82rem; color: #4a4a6a; font-weight: 700; }
-.ch-foot-item:last-child { margin-bottom: 0; }
-.ch-check { width: 20px; height: 20px; background: var(--pink); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-.ch-check svg { width: 11px; height: 11px; stroke: #fff; stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
-
-/* ════════════════════════════════════════════════════════════════
-   HOW IT WORKS — emoji flower garland scroll animation  (prefix: .fl-)
-   Flowers BLOOM IN on scroll (scale + fade, staggered), then gently
-   SWAY forever so the garland feels alive. The card stays STATIONARY.
-   Two nested spans: .fl-flower = position + bloom (scale/opacity),
-   .fl-em = the emoji glyph + idle sway — independent transforms, so the
-   one-shot bloom and the looping sway never fight. Trigger: .fl-bloomed;
-   reduced-motion snaps to a still bloomed frame (no pop, no sway).
-   ════════════════════════════════════════════════════════════════ */
-.fl-stage {
-  position: relative;
-  width: 100%;
-  max-width: 400px;
-  display: flex;
-  justify-content: center;
-}
-
-/* Flower layer sits IN FRONT of the card edges (z-index:3) so the garland
-   frames/overlaps the card like the reference. pointer-events:none keeps
-   the card fully interactive underneath. Top bleed kept tight so the top
-   flowers hug the card edge. */
-.fl-layer {
-  position: absolute;
-  inset: -52px -46px -54px -68px;   /* top kept tight; extra room left + bottom */
-  z-index: 3;
-  pointer-events: none;
-  overflow: visible;
-}
-
-/* Card stays put — just give it a stacking position. */
-.fl-stage .ch-card {
-  position: relative;
-  z-index: 2;
-}
-
-/* outer span — positions the flower and plays the bloom-in (scale + fade) */
-.fl-flower {
-  position: absolute;
-  left: var(--x, 50%);
-  top: var(--y, 50%);
-  font-size: var(--sz, 46px);
-  line-height: 1;
-  transform: translate(-50%, -50%) scale(0) rotate(var(--rot, 0deg));
-  transform-origin: 50% 50%;
-  opacity: 0;
-  will-change: transform, opacity;
-  -webkit-user-select: none;
-  user-select: none;
-}
-/* inner span — the emoji glyph + the perpetual idle sway */
-.fl-em {
-  display: inline-block;
-  transform-origin: 50% 65%;
-  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
-  filter: drop-shadow(0 4px 8px rgba(0,31,63,.14));
-}
-
-.fl-stage.fl-bloomed .fl-flower {
-  animation: flPop .7s cubic-bezier(.34,1.56,.5,1) var(--d, 0s) both;
-}
-@keyframes flPop {
-  0%   { opacity: 0; transform: translate(-50%,-50%) scale(0)    rotate(var(--rot,0deg)); }
-  60%  { opacity: 1; transform: translate(-50%,-50%) scale(1.18) rotate(var(--rot,0deg)); }
-  100% { opacity: 1; transform: translate(-50%,-50%) scale(1)    rotate(var(--rot,0deg)); }
-}
-
-/* idle sway — begins once bloomed; negative delay desyncs each flower so
-   the garland breathes rather than marching in lockstep */
-.fl-stage.fl-bloomed .fl-em {
-  animation: flSway var(--sway, 3.6s) ease-in-out infinite;
-  animation-delay: calc(var(--d, 0s) * -1.7);
-}
-@keyframes flSway {
-  0%   { transform: rotate(0deg)    translateY(0); }
-  25%  { transform: rotate(2.5deg)  translateY(-2px); }
-  50%  { transform: rotate(0deg)    translateY(0); }
-  75%  { transform: rotate(-2.5deg) translateY(-1px); }
-  100% { transform: rotate(0deg)    translateY(0); }
-}
-
-/* ════ REDUCED MOTION · snap straight to a still bloomed frame ════ */
-@media (prefers-reduced-motion: reduce) {
-  .fl-flower,
-  .fl-stage.fl-bloomed .fl-flower {
-    animation: none;
-    opacity: 1;
-    transform: translate(-50%,-50%) scale(1) rotate(var(--rot,0deg));
-  }
-  .fl-em,
-  .fl-stage.fl-bloomed .fl-em { animation: none; transform: none; }
-}
-
-/* ════ MOBILE · card full-width (768px) — scale flowers, clip bleed ═
-   body already has overflow-x:hidden; layer clip stops sideways scroll. */
-@media (max-width: 768px) {
-  .fl-stage { max-width: 100%; }
-  .fl-layer { inset: -44px 0 -40px 0; overflow: hidden; border-radius: 34px; }
-  .fl-flower { font-size: calc(var(--sz, 46px) * .72); }
-}
-@media (max-width: 480px) {
-  .fl-flower { font-size: calc(var(--sz, 46px) * .6); }
-}
-
-/* ── APP ── */
-#app { background: var(--lavender); }
-.app-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; margin-top: 54px; }
-.app-feats { display: flex; flex-direction: column; gap: 18px; }
-.a-feat { display: flex; align-items: flex-start; gap: 18px; background: rgba(255,255,255,.62); border: 1px solid rgba(255,255,255,.85); border-radius: 20px; padding: 22px 24px; backdrop-filter: blur(10px); transition: transform .28s, box-shadow .28s; cursor: default; }
-.a-feat:hover { transform: translateX(10px); box-shadow: 0 8px 34px rgba(0,31,63,.1); }
-.a-icon { width: 48px; height: 48px; background: var(--pink); border-radius: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 4px 16px rgba(255,20,147,.36); }
-.a-icon svg { width: 22px; height: 22px; stroke: #fff; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.a-h { font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 1.06rem; color: var(--navy); letter-spacing: .1px; line-height: 1.25; margin-bottom: 4px; }
-.a-p { font-size: .875rem; color: #4a4a6a; line-height: 1.55; }
-
-/* phone */
-.phone-wrap { display: flex; justify-content: center; align-items: center; }
-.phone { width: 254px; background: #1a1a2e; border-radius: 46px; padding: 16px 12px 10px; box-shadow: 0 32px 84px rgba(0,31,63,.38), 0 0 0 8px rgba(0,31,63,.08), inset 0 0 0 1px rgba(255,255,255,.05); animation: floatPh 4.5s ease-in-out infinite; }
-@keyframes floatPh { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
-.ph-notch { width: 92px; height: 24px; background: #000; border-radius: 20px; margin: 0 auto 14px; position: relative; }
-.ph-notch::after { content: ''; position: absolute; width: 10px; height: 10px; background: #1a1a2e; border-radius: 50%; top: 50%; right: 18px; transform: translateY(-50%); }
-.ph-screen { background: linear-gradient(148deg,#0d001e 0%,#001230 100%); border-radius: 32px; padding: 18px 14px 10px; min-height: 390px; position: relative; overflow: hidden; display: flex; flex-direction: column; }
-.ph-screen::before { content: ''; position: absolute; width: 140px; height: 140px; border-radius: 50%; background: radial-gradient(circle,rgba(255,20,147,.2),transparent 70%); top: -30px; right: -30px; pointer-events: none; }
-.ph-hdr-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
-.ph-hdr { font-family: 'Bebas Neue', sans-serif; font-size: .78rem; color: rgba(255,255,255,.48); letter-spacing: 2.5px; }
-.ph-status-dots { display: flex; gap: 4px; align-items: center; }
-.ph-status-dots span { width: 6px; height: 6px; border-radius: 50%; }
-.ph-alert { background: rgba(255,20,147,.16); border: 1px solid rgba(255,20,147,.55); border-radius: 16px; padding: 13px 14px; margin-bottom: 12px; animation: aPulse 2.5s ease-in-out infinite; }
-@keyframes aPulse { 0%,100% { border-color: rgba(255,20,147,.38); } 50% { border-color: rgba(255,20,147,1); box-shadow: 0 0 16px rgba(255,20,147,.28); } }
-.ph-alert-top { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; }
-.ph-alert-icon { width: 18px; height: 18px; background: var(--pink); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: .68rem; font-weight: 900; color: #fff; line-height: 1; }
-.ph-at { font-size: .66rem; font-weight: 900; color: var(--pink); text-transform: uppercase; letter-spacing: 1.2px; }
-.ph-ab { font-size: .67rem; color: rgba(255,255,255,.76); line-height: 1.5; padding-left: 26px; }
-.ph-map { background: rgba(255,255,255,.04); border-radius: 14px; height: 128px; position: relative; overflow: hidden; margin-bottom: 11px; border: 1px solid rgba(255,255,255,.06); flex-shrink: 0; }
-.map-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px); background-size: 20px 20px; }
-.map-road-h { position: absolute; top: 42%; left: 0; right: 0; height: 5px; background: rgba(255,255,255,.07); }
-.map-road-v { position: absolute; top: 0; bottom: 0; left: 44%; width: 5px; background: rgba(255,255,255,.07); }
-.map-ring { position: absolute; top: 44%; left: 49%; width: 46px; height: 46px; border: 2px solid rgba(255,20,147,.5); border-radius: 50%; transform: translate(-50%,-50%); animation: pRing 2.2s ease-out infinite; }
-.map-ring2 { position: absolute; top: 44%; left: 49%; width: 46px; height: 46px; border: 1.5px solid rgba(255,20,147,.28); border-radius: 50%; transform: translate(-50%,-50%); animation: pRing 2.2s ease-out infinite .85s; }
-@keyframes pRing { 0% { transform: translate(-50%,-50%) scale(.4); opacity: 1; } 100% { transform: translate(-50%,-50%) scale(2.3); opacity: 0; } }
-.map-pin { position: absolute; top: 44%; left: 49%; width: 24px; height: 24px; background: var(--pink); border-radius: 50% 50% 50% 0; transform: translate(-50%,-50%) rotate(-45deg); box-shadow: 0 0 20px rgba(255,20,147,.9); animation: pinP 2s ease-in-out infinite; }
-.map-pin::after { content: ''; position: absolute; inset: 6px; background: #fff; border-radius: 50%; }
-@keyframes pinP { 0%,100% { box-shadow: 0 0 14px rgba(255,20,147,.8); } 50% { box-shadow: 0 0 28px rgba(255,20,147,1),0 0 52px rgba(255,20,147,.36); } }
-.map-label { position: absolute; bottom: 7px; left: 8px; background: rgba(0,0,0,.52); border-radius: 8px; padding: 3px 8px; font-size: .54rem; color: rgba(255,255,255,.68); font-weight: 700; letter-spacing: .4px; backdrop-filter: blur(4px); }
-.ph-contacts { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 10px; }
-.cchip { background: rgba(255,255,255,.09); border-radius: 20px; padding: 5px 10px; display: flex; align-items: center; gap: 6px; font-size: .6rem; color: rgba(255,255,255,.7); font-weight: 700; border: 1px solid rgba(255,255,255,.07); }
-.cdot { width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: .52rem; color: #fff; font-weight: 900; }
-.ph-bottom-nav { display: flex; justify-content: space-around; padding: 10px 8px 4px; border-top: 1px solid rgba(255,255,255,.08); margin-top: auto; }
-.ph-nav-item { display: flex; flex-direction: column; align-items: center; gap: 3px; }
-.ph-nav-item svg { width: 16px; height: 16px; stroke: rgba(255,255,255,.32); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.ph-nav-item.active svg { stroke: var(--pink); }
-.ph-nav-item span { font-size: .44rem; color: rgba(255,255,255,.32); font-weight: 700; letter-spacing: .3px; }
-.ph-nav-item.active span { color: var(--pink); }
-
-/* ── CTA ── */
-#cta { background: var(--pink); text-align: center; padding: 130px 6vw; overflow: hidden; position: relative; }
-.cta-bg-text {
-  position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
-  font-family: 'Bebas Neue', sans-serif; font-size: clamp(10rem,22vw,20rem);
-  color: rgba(255,255,255,.065); white-space: nowrap; letter-spacing: 10px;
-  pointer-events: none; user-select: none; z-index: 0;
-}
-/* soft corner glows: contained, low-alpha, heavily blurred radial gradients — no gradient stop and
-   no element edge lands inside the visible pink, so there's no round line / Mach-band ring and no seam */
-#cta::before { content: ''; position: absolute; top: 24px; right: -90px; width: 560px; height: 430px; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,.17), transparent 70%); filter: blur(48px); pointer-events: none; z-index: 0; }
-#cta::after { content: ''; position: absolute; bottom: 24px; left: -90px; width: 560px; height: 430px; border-radius: 50%; background: radial-gradient(circle, rgba(0,0,0,.08), transparent 70%); filter: blur(48px); pointer-events: none; z-index: 0; }
-#cta .stitle { color: #fff; font-size: clamp(3.2rem,6.5vw,7rem); max-width: 820px; margin: 0 auto 24px; position: relative; z-index: 1; }
-.cta-sub { color: rgba(255,255,255,.84); font-size: 1.08rem; max-width: 500px; margin: 0 auto 50px; line-height: 1.65; position: relative; z-index: 1; }
-.btn-cta { background: #fff; color: var(--pink); border: none; padding: 20px 54px; border-radius: 50px; font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 1.08rem; cursor: pointer; transition: transform .22s, box-shadow .22s; box-shadow: 0 8px 34px rgba(0,0,0,.2); position: relative; z-index: 1; }
-.btn-cta:hover { transform: translateY(-4px) scale(1.04); box-shadow: 0 16px 50px rgba(0,0,0,.28); }
-.cta-note { margin-top: 20px; color: rgba(255,255,255,.6); font-size: .84rem; position: relative; z-index: 1; }
-
-/* ── FOOTER ── */
-footer { background: var(--navy); color: rgba(255,255,255,.46); padding: 52px 6vw 32px; }
-.footer-inner { max-width: 1100px; margin: 0 auto; }
-.footer-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 40px; margin-bottom: 44px; flex-wrap: wrap; }
-.footer-brand .nav-logo { font-size: 2.2rem; display: block; margin-bottom: 12px; }
-.footer-brand p { font-size: .84rem; color: rgba(255,255,255,.46); max-width: 260px; line-height: 1.6; }
-.footer-ro { margin-top: 14px; font-family: 'Playfair Display', serif; font-style: italic; font-size: .84rem; color: rgba(255,255,255,.38); }
-.footer-links { display: flex; gap: 52px; flex-wrap: wrap; }
-.footer-col h4 { font-family: 'Bebas Neue', sans-serif; font-size: 1rem; color: rgba(255,255,255,.46); letter-spacing: 2px; margin-bottom: 16px; }
-.footer-col a { display: block; text-decoration: none; color: rgba(255,255,255,.44); font-size: .86rem; margin-bottom: 10px; transition: color .2s; font-weight: 600; }
-.footer-col a:hover { color: var(--pink); }
-.footer-col button.footer-link-btn {
-  display: block; background: none; border: none; padding: 0; text-align: left;
-  color: rgba(255,255,255,.44); font-size: .86rem; margin-bottom: 10px; transition: color .2s;
-  font-weight: 600; font-family: inherit; cursor: pointer;
-}
-.footer-col button.footer-link-btn:hover { color: var(--pink); }
-.footer-emergency {
-  width: 100%; font-size: .78rem; line-height: 1.55; color: rgba(255,255,255,.42);
-  margin-top: 8px; max-width: 720px;
-}
-.footer-emergency strong { color: rgba(255,255,255,.72); }
-.footer-bottom { border-top: 1px solid rgba(255,255,255,.08); padding-top: 26px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-.footer-bottom p { font-size: .82rem; }
-.footer-bottom span { color: var(--pink); }
-.footer-credits { font-size: .78rem; color: rgba(255,255,255,.28); }
-
-/* ── ANIMATIONS ── */
-@keyframes fadeUp { from { opacity: 0; transform: translateY(44px); } to { opacity: 1; transform: none; } }
-.reveal { opacity: 0; transform: translateY(32px); transition: opacity .72s ease, transform .72s ease; }
-.reveal.visible { opacity: 1; transform: none; }
-
-/* ── RESPONSIVE ── */
-@media (max-width: 768px) {
-  #hero { grid-template-columns: 1fr; padding: 110px 6vw 60px; text-align: center; }
-  .hero-left { order: 2; }
-  .hero-right { order: 1; min-height: 44vh; }
-  .hero-badges { justify-content: center; }
-  .hero-btns { justify-content: center; }
-  .hero-desc { margin-left: auto; margin-right: auto; }
-  .how-grid, .app-grid { grid-template-columns: 1fr; gap: 40px; }
-  .how-vis { order: -1; position: static; }
-  .pen-stage { width: 230px; height: 430px; }
-  .orb1 { width: 220px; height: 220px; }
-  .orb2 { width: 295px; height: 295px; }
-  .nav-links { display: none; }
-  .hamburger { display: flex; }
-  .stats-inner { grid-template-columns: 1fr; gap: 16px; max-width: 360px; }
-  .f-marquee { --fcard-w: 292px; --fgap: 28px; }
-  .footer-top { flex-direction: column; gap: 32px; }
-  .footer-links { gap: 32px; }
-  .footer-bottom { flex-direction: column; align-items: flex-start; }
-}
-@media (max-width: 480px) {
-  .f-marquee { --fcard-w: 262px; --fgap: 22px; padding: 22px 0; }
-  .hero-title { font-size: 4rem; }
-  .pt1, .pt2, .pt3 { display: none; }
-  .prob-q-text { font-size: 1.7rem; }
-}
-
-/* ── WAITLIST MODAL ── */
-.wl-backdrop {
-  position: fixed; inset: 0; z-index: 3000; display: none;
-  align-items: center; justify-content: center; padding: 20px;
-  background: rgba(0,31,63,.55); backdrop-filter: blur(6px);
-}
-.wl-backdrop.open { display: flex; animation: wlFade .22s ease; }
-@keyframes wlFade { from { opacity: 0; } to { opacity: 1; } }
-.wl-card {
-  position: relative; width: min(440px, 100%);
-  background: rgba(255,255,255,.92); backdrop-filter: blur(18px);
-  border: 1px solid rgba(255,255,255,.85); border-radius: 26px;
-  padding: 38px 34px 28px; box-shadow: 0 30px 80px rgba(0,31,63,.4);
-  animation: wlPop .28s cubic-bezier(.34,1.56,.64,1);
-}
-@keyframes wlPop { from { transform: translateY(16px) scale(.96); opacity: 0; } to { transform: none; opacity: 1; } }
-.wl-close {
-  position: absolute; top: 16px; right: 16px; width: 36px; height: 36px;
-  border: none; border-radius: 50%; background: rgba(0,31,63,.08); color: var(--navy);
-  font-size: 1.5rem; line-height: 1; cursor: pointer; transition: background .2s, color .2s;
-}
-.wl-close:hover { background: var(--pink); color: #fff; }
-.wl-tag {
-  display: inline-block; background: var(--pink); color: #fff; font-size: .68rem; font-weight: 900;
-  letter-spacing: 2.5px; text-transform: uppercase; padding: 5px 16px; border-radius: 50px; margin-bottom: 14px;
-}
-.wl-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.4rem,7vw,3.4rem); color: var(--navy); line-height: .95; letter-spacing: 1px; margin-bottom: 12px; }
-.wl-title span { color: var(--pink); }
-.wl-sub { font-size: .94rem; color: #4a4a6a; line-height: 1.6; margin-bottom: 22px; }
-#wlForm { display: flex; flex-direction: column; gap: 12px; }
-#wlForm input {
-  width: 100%; background: #fff; border: 2px solid rgba(0,31,63,.12); border-radius: 14px;
-  padding: 14px 16px; font-family: 'Nunito', sans-serif; font-size: 1rem; color: var(--navy); transition: border-color .18s;
-}
-#wlForm input::placeholder { color: #9a9ab0; }
-#wlForm input:focus { outline: none; border-color: var(--pink); }
-#wlForm input.invalid { border-color: #e23; }
-.wl-hp { position: absolute !important; left: -9999px !important; width: 1px !important; height: 1px !important; opacity: 0 !important; }
-.wl-submit {
-  margin-top: 4px; background: var(--pink); color: #fff; border: none; padding: 16px 24px; border-radius: 50px;
-  font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 1rem; cursor: pointer;
-  transition: transform .18s, box-shadow .18s, opacity .18s; box-shadow: 0 8px 28px rgba(255,20,147,.4);
-}
-.wl-submit:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 12px 38px rgba(255,20,147,.5); }
-.wl-submit:disabled { opacity: .6; cursor: default; }
-.wl-msg { font-size: .9rem; line-height: 1.5; margin: 4px 2px 0; min-height: 1.2em; }
-.wl-msg.success { color: #1a9d5a; font-weight: 700; }
-.wl-msg.error { color: #d63; font-weight: 700; }
-.wl-fine { font-size: .74rem; color: #8a8aa0; line-height: 1.5; margin-top: 18px; text-align: center; }
-.wl-fine button {
-  background: none; border: none; padding: 0; color: var(--pink); font: inherit; font-size: inherit;
-  font-weight: 700; cursor: pointer; text-decoration: underline;
-}
-.legal-body {
-  max-height: min(52vh, 420px); overflow-y: auto; font-size: .88rem; line-height: 1.6;
-  color: #4a4a6a; white-space: pre-wrap; margin-bottom: 8px;
-}
-.legal-body p { margin-bottom: 10px; }
-@media (prefers-reduced-motion: reduce) {
-  .wl-backdrop.open, .wl-card { animation: none; }
-}
-@media (max-width: 480px) {
-  .wl-card { padding: 32px 22px 24px; border-radius: 22px; }
-}
-
-/* ════════════════════════════════════════════════════════════════
-   SECTION BACKGROUND DECOR  (The Problem + the Join-the-Waitlist CTA)
-   Purely decorative · pointer-events:none · auto-stilled by the
-   prefers-reduced-motion rule near the top of this stylesheet.
-   ════════════════════════════════════════════════════════════════ */
-.deco { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
-.deco > * { position: absolute; }
-
-/* keep section content above its decor layer */
-#problem .prob-inner,
-#cta > .reveal { position: relative; z-index: 1; }
-
-/* — drifting drink bubbles — */
-.bub {
-  border-radius: 50%; bottom: var(--bb, -40px); left: var(--bl, 50%);
-  width: var(--bs, 14px); height: var(--bs, 14px);
-  /* translucent bubble: bright top-left specular, soft secondary glint, and a bright rim
-     around a see-through centre — reads like a real soap / champagne bubble */
-  background:
-    radial-gradient(circle at 30% 26%, rgba(255,255,255,.95) 0%, rgba(255,255,255,.35) 9%, transparent 22%),
-    radial-gradient(circle at 72% 74%, rgba(255,255,255,.45) 0%, transparent 26%),
-    radial-gradient(circle at 50% 50%, transparent 55%, rgba(255,255,255,.30) 84%, rgba(255,255,255,.05) 96%, transparent 100%);
-  box-shadow: inset 0 0 4px rgba(255,255,255,.35), 0 0 5px rgba(255,255,255,.20);
-  opacity: 0;
-  animation: bubRise var(--bd, 15s) linear infinite var(--bdl, 0s);
-}
-@keyframes bubRise {
-  0%   { opacity: 0;             transform: translate3d(0, 0, 0) scale(.5); }
-  12%  { opacity: var(--bo, .5); }
-  85%  { opacity: var(--bo, .5); }
-  /* keep drifting upward the whole time — fade out & gently expand while still moving, never parking */
-  100% { opacity: 0;             transform: translate3d(var(--bx, 18px), var(--rise, -380px), 0) scale(1.15); }
-}
-
-/* — twinkling sparkles — */
-.tw {
-  color: var(--tw-c, #fff); font-size: var(--ts, 12px); line-height: 1;
-  opacity: 0; text-shadow: 0 0 8px currentColor;
-  animation: twk var(--td, 3.6s) ease-in-out infinite var(--tdl, 0s);
-}
-@keyframes twk {
-  0%, 100% { opacity: 0; transform: scale(.3) rotate(0deg); }
-  50%      { opacity: var(--to, .85); transform: scale(1) rotate(160deg); }
-}
-
-/* — soft glow blobs: a radial gradient that fades fully to transparent,
-     so the edges dissolve and never show a hard clipped cut — */
-.dblob {
-  border-radius: 50%;
-  background: radial-gradient(circle, var(--blob-c, rgba(255,255,255,.12)) 0%, transparent 68%);
-  filter: blur(22px);
-  animation: dblobFloat var(--gd, 16s) ease-in-out infinite var(--gdl, 0s);
-}
-@keyframes dblobFloat {
-  0%, 100% { transform: translate(0,0) scale(1); }
-  50%      { transform: translate(var(--gx, 24px), var(--gy, -20px)) scale(1.07); }
-}
-
-/* — faint detection rings (pen LED ping / map radar) — */
-.dring {
-  border-radius: 50%; border: 1.5px dashed var(--ring-c, rgba(255,255,255,.3));
-  width: var(--rs, 200px); height: var(--rs, 200px);
-  opacity: 0;
-  animation: dringPulse var(--rd, 7s) ease-in-out infinite var(--rdl, 0s);
-}
-@keyframes dringPulse {
-  0%, 100% { transform: scale(.82); opacity: .08; }
-  50%      { transform: scale(1.04); opacity: .2; }
-}
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SafeSips: your best party friend</title>
+<meta name="description" content="A pen that checks your drink for three spiking drugs and quietly tells you if something looks off. In development in Bucharest. Scroll through one night with it.">
+<meta name="theme-color" content="#B8C5D6">
+<link rel="canonical" href="https://safesips.org/">
+<link rel="alternate" hreflang="en" href="https://safesips.org/">
+<link rel="alternate" hreflang="ro" href="https://safesips.org/ro/">
+<link rel="alternate" hreflang="x-default" href="https://safesips.org/">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/icon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SafeSips">
+<meta property="og:title" content="SafeSips: your best party friend">
+<meta property="og:description" content="A pen that checks your drink for three spiking drugs and quietly tells you if something looks off. In development in Bucharest. Scroll through one night with it.">
+<meta property="og:url" content="https://safesips.org/">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://safesips.org/assets/og-en.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/bebas.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:Bebas;src:url(/assets/fonts/bebas.woff2) format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}@font-face{font-family:Bebas;src:url(/assets/fonts/bebas-ext.woff2) format("woff2");font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F}@font-face{font-family:Nunito;font-weight:400 800;src:url(/assets/fonts/nunito.woff2) format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}@font-face{font-family:Nunito;font-weight:400 800;src:url(/assets/fonts/nunito-ext.woff2) format("woff2");font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F}@font-face{font-family:BebasFb;src:local("Impact"),local("Arial Narrow Bold");size-adjust:82%}:root{--lav:#B8C5D6;--pink:#FF1493;--navy:#001F3F;--blush:#FFD6EC;--gold:#D4AF37;--cobalt:#004AAD;--ink:#00398a;--sky0:#B8C5D6;--sky1:#FFD6EC;--btn:#001F3F;--btnink:#fff;--g:max(4vw,20px);--ease:cubic-bezier(.2,.8,.2,1);color-scheme:light}*,*:before,*:after{box-sizing:border-box;margin:0;min-width:0}html{-webkit-text-size-adjust:100%;scroll-padding-top:0}body{font:600 1.0625rem/1.5 Nunito,system-ui,sans-serif;color:var(--navy);background:var(--lav);overflow-x:clip;-webkit-font-smoothing:antialiased}a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:.09em}ul,ol{list-style:none;padding:0}button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}p{text-wrap:pretty}:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:6px}.big{font:400 min(12vw,24svh)/.86 Bebas,BebasFb,Impact,sans-serif;text-transform:uppercase;letter-spacing:0;text-wrap:balance}.ln{display:block}.fine{font-size:.875rem}.skip{position:fixed;z-index:99;top:8px;left:8px;padding:12px 18px;border-radius:99px;background:var(--navy);color:#fff;transform:translateY(-200%)}.skip:focus{transform:none}.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:54px;padding:.7em 1.5em;border:0;border-radius:99px;background:var(--btn);color:var(--btnink);font-weight:800;text-decoration:none;white-space:nowrap;transition:transform .25s var(--ease),background .4s,color .4s}.btn:hover{transform:scale(1.04)}.btn:active{transform:scale(.97)}.btn .ar{width:1.25em;transition:transform .25s var(--ease)}.btn:hover .ar{transform:translate(4px)}.btn.small{min-height:44px;padding:.4em 1.15em;font-size:.9375rem}.btn.line{background:none;color:var(--ink);box-shadow:inset 0 0 0 2.5px var(--ink)}.btn.line:hover,.btn.line[aria-pressed=true]{background:var(--ink);color:#fff}.btn[disabled]{opacity:.7;transform:none;cursor:progress}.top{position:fixed;z-index:30;inset:0 0 auto;display:flex;align-items:center;gap:24px;padding:14px var(--g);padding-top:max(14px,env(safe-area-inset-top));color:var(--ink);transition:transform .4s var(--ease),color .4s;pointer-events:none}.top>*{pointer-events:auto}.top.off{transform:translateY(-110%)}.top:focus-within{transform:none}.logo{flex:none;width:54px}.logo svg,.foot-logo svg{display:block;width:100%}.links{display:flex;gap:4px;margin-inline:auto}.links a{padding:10px 13px;border-radius:99px;font-weight:700;font-size:.9688rem;text-decoration:none}.links a:hover{text-decoration:underline}.helplink{text-decoration:underline!important}.tools{display:flex;align-items:center;gap:8px}.lang{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;font-weight:800;font-size:.9375rem;text-decoration:none}.lang:hover{text-decoration:underline}.burger{display:none;position:relative;width:46px;height:46px;border:0;border-radius:50%;background:var(--btn);color:var(--btnink)}.burger i{position:absolute;left:13px;right:13px;height:2.5px;border-radius:2px;background:currentColor;top:18px;transition:transform .3s var(--ease)}.burger i+i{top:26px}.burger[aria-expanded=true] i{transform:translateY(4px) rotate(45deg)}.burger[aria-expanded=true] i+i{transform:translateY(-4px) rotate(-45deg)}.stage{background:linear-gradient(var(--sky0),var(--sky1))}#gl{display:none}.ch{position:relative;min-height:100svh;padding:110px var(--g) 90px;color:var(--ink)}.copy p,.lead{margin-top:1.1em;font-size:clamp(1.0625rem,1.35vw,1.3125rem);line-height:1.45;max-width:27em}.copy .btn{margin-top:1.5em}.hint{font-size:1rem!important;opacity:.85}.hud{display:none}.phone{margin:40px auto}.js .film{height:1250svh}.js .stage{position:sticky;top:0;height:100svh;overflow:hidden;isolation:isolate}.js #gl{display:block;position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .7s;z-index:0}.gl #gl{opacity:1}.gl .stage .big{color:transparent}.js .ch{position:absolute;inset:0;min-height:0;opacity:var(--o,0);pointer-events:none;z-index:2}.js .ch.on{pointer-events:auto}.js .ch.on .copy{pointer-events:none}.js .ch.on .copy :is(a,button){pointer-events:auto}.js .ch>*{translate:0 calc(var(--y,0)*1px)}.gl .ch{opacity:1}.gl .ch>:not(.big),.gl .copy>:not(.big){opacity:var(--o,0)}.gl .ch>.copy{opacity:1}.hero{display:flex;flex-direction:column;justify-content:space-between}.hero .big{font-size:min(20.4vw,41svh)}:lang(ro) .hero .big{font-size:min(13vw,41svh)}.hero .ln+.ln{text-align:right}.foot-row{display:flex;align-items:center;gap:clamp(20px,3vw,48px);max-width:min(860px,68vw)}.foot-row .lead{margin:0}.foot-row .btn{flex:none}.js .pen,.js .dip,.js .signal,.js .app,.js .channels{display:flex;align-items:center}.js .copy{width:min(46vw,940px);max-width:none}.pen .big{font-size:min(14.5vw,30svh)}.dip .big{font-size:min(14vw,30svh)}.signal .big,.app .big{font-size:min(8.6vw,19svh)}.dip .big,.pen .big{white-space:nowrap}:lang(ro) .dip .big{font-size:min(11.4vw,23svh)}.copy .note{display:none;font-size:.875rem;opacity:.9}.js .open .copy{width:auto;display:grid;grid-template-columns:auto minmax(0,24em);gap:5vw;align-items:start;justify-content:start}.open .copy p{padding-top:.4em}.js .open .big{white-space:nowrap}.open .big{font-size:min(14.5vw,30svh)}.parts li{padding:.3em 0}.js .parts{position:absolute;inset:0;translate:0 0!important}.js .parts li{opacity:0;position:absolute;left:0;top:0;width:max-content;max-width:12.5em;padding:0;font-weight:800;line-height:1.25;will-change:transform}.js .parts span{display:block;translate:-50% 0;text-align:center;padding-top:34px;background:linear-gradient(currentColor,currentColor) 50% 0/2px 26px no-repeat}.js .parts li:nth-child(2) span{padding-top:134px;background-size:2px 126px}.js .parts li:nth-child(3) span{padding-top:84px;background-size:2px 76px}.glasses{text-align:center}.glasses .big{font-size:min(17.6vw,37svh)}.js .pick{position:absolute;inset:auto var(--g) max(5svh,28px);display:grid;justify-items:center}.ask{font-size:1.5rem;font-weight:800;margin-bottom:.6em}.btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;align-content:start;align-items:center}.btns .btn{white-space:nowrap}.reveal{max-width:44rem;margin-top:1em}.ans{font-size:clamp(1.375rem,2.2vw,1.875rem);font-weight:800;line-height:1.2;margin-bottom:.4em}.js .pick>*{grid-area:1/1;transition:opacity .45s,translate .6s var(--ease)}.js .pick .btns{margin-top:3.6em}.js .reveal{opacity:0;translate:0 24px;visibility:hidden;margin:0;align-self:end}.js .pick.done .reveal{opacity:1;translate:0;visibility:inherit}.js .pick.done :is(.ask,.btns){opacity:0;translate:0 -16px;visibility:hidden}.js .channels{align-items:flex-end;padding-bottom:max(7svh,40px)}.js .channels .copy{width:min(56vw,900px)}.channels .big{font-size:min(9vw,20svh)}.js .names{position:absolute;inset:0;translate:0 0!important}.js .names li{position:absolute;left:0;top:0;opacity:0}.js .names li{text-align:center;width:max-content}.names b{display:block;font:400 clamp(1.75rem,3.1vw,3rem)/1 Bebas,BebasFb,sans-serif}.js .names li>*{translate:-50% 0;white-space:nowrap}.js .names li span{display:block}.phone{width:min(300px,38svh);color:#001f3f}.js .phone{position:absolute;z-index:3;margin:0;right:max(9vw,40px);top:46.5%;width:min(312px,38svh,30vw);opacity:var(--o,0);pointer-events:none;transform:translateY(calc(-50% + var(--y,0)*1px)) perspective(1200px) rotateY(var(--ry,-12deg)) rotate(var(--rz,3deg));container-type:inline-size}.js .phone.near{pointer-events:auto}.phone:not(.js *){container-type:inline-size}.ph-body{aspect-ratio:300/620;padding:3.2%;border-radius:15cqw;border-radius:46px;background:linear-gradient(130deg,#3b4658,#0b1220 40%,#1b2436);box-shadow:-24px 40px 70px #00102a80,inset 0 0 0 1.5px #6d7b93}.ph-screen{position:relative;height:100%;overflow:hidden;border-radius:38px;background:linear-gradient(170deg,#0a2a6b,#001633 70%);font-size:clamp(11px,4.7cqw,14.5px);line-height:1.35}.ph-screen:after{content:"";position:absolute;top:2.2%;left:35%;right:35%;height:3.8%;border-radius:20px;background:#05080f;z-index:3}.ph-lock,.ph-map{position:absolute;inset:0;transition:opacity .5s,translate .6s var(--ease)}.ph-lock{padding:16% 5% 6%;display:flex;flex-direction:column}.ph-time{font:400 25cqw/1 Bebas,BebasFb,sans-serif;color:#ffd6ec;text-align:center;margin:3% 0 9%}.ph-note{padding:5.5%;border-radius:22px;background:#fff}.ph-app{display:flex;align-items:center;gap:.5em;font-weight:700;color:#4b5a70}.ph-app i{width:1.1em;height:1.1em;border-radius:.35em;background:var(--pink)}.ph-app span{margin-left:auto}.ph-title{font-size:1.4em;font-weight:800;margin:.3em 0 .05em}.ph-note button{display:grid;width:100%;min-height:44px;margin-top:.9em;padding:.4em;border:0;border-radius:14px;background:var(--navy);color:#fff;font-weight:800;transition:background .3s}.ph-note button span{grid-area:1/1;place-self:center;transition:opacity .3s}.ph-note .b{opacity:0}.told .ph-note button{background:#dfe8f6;color:#001f3f}.told .ph-note .a{opacity:0}.told .ph-note .b{opacity:1}.ph-chat{display:grid;gap:8px;margin-top:auto}.msg{padding:.7em 1em;border-radius:18px 18px 18px 5px;background:#ffd6ec;justify-self:start;max-width:92%}.msg b{display:block;font-weight:800}.js .msg{opacity:0;translate:0 20px;transition:opacity .4s .5s,translate .6s .5s var(--ease)}.js .msg.m2{transition-delay:1.3s;background:#fff}.told .msg{opacity:1;translate:0 0}.ph-map{opacity:0;visibility:hidden}.ph-map svg{width:100%;height:100%}.ring{transform-origin:158px 282px;animation:ring 3s ease-in-out infinite alternate}@keyframes ring{to{transform:scale(1.07)}}.tag{position:absolute;padding:.25em .7em;border-radius:99px;background:#fff;font-weight:800;white-space:nowrap}.t1{left:33%;top:28%;background:#ffd34d}.t2{left:9%;top:20%}.t3{right:5%;top:71.5%}.ph-sheet{position:absolute;inset:auto 5% 4%;padding:.9em 1.1em;border-radius:20px;background:#fff;font-weight:700}[data-screen=map] .ph-map{opacity:1;visibility:inherit}[data-screen=map] .ph-lock{opacity:0;visibility:hidden}.ph-cap{display:grid;margin-top:14px;font-size:.875rem;text-align:center;color:var(--ink);line-height:1.3}.ph-cap span{grid-area:1/1;transition:opacity .4s}.ph-cap .c2,[data-screen=map] .c1{opacity:0}[data-screen=map] .c2{opacity:1}.dawn{text-align:center}.js .dawn{padding-top:max(10svh,84px)}.js .dawn .copy{width:auto}@media(min-aspect-ratio:1/1){.js .dawn .copy{position:absolute;inset:0;padding:13svh var(--g) 0}.dawn .ln{display:inline}.dawn .big{font-size:min(14.2vw,34svh)!important;white-space:nowrap}:lang(ro) .dawn .big{font-size:min(9.9vw,34svh)!important}.js .dawn .lead{position:absolute;left:var(--g);bottom:max(3.4svh,20px);width:min(25vw,20em);margin:0;text-align:left}}.dawn .big{font-size:min(17vw,31svh)}.dawn .lead{margin:.7em auto 0;max-width:32em}.pocket{position:relative;width:min(440px,100%);margin:40px auto 0;padding:34px 34px 26px;text-align:left;color:#fff;background:var(--cobalt);border-radius:10px 10px 64px 64px/10px 10px 44px 44px;box-shadow:0 30px 60px #00265c55}.pocket:before{content:"";position:absolute;inset:7px;border:2px dashed #ffffff80;border-radius:6px 6px 58px 58px/6px 6px 38px 38px;pointer-events:none}.pocket:after{content:"";position:absolute;left:7px;right:7px;top:18px;border-top:2px dashed #ffffff80}.js .pocket{position:absolute;left:50%;bottom:max(4svh,22px);margin:0;width:min(440px,100vw - 2*var(--g));translate:-50% calc(var(--py,0)*1px)}.pocket h3{font:400 2.375rem/1 Bebas,BebasFb,sans-serif;text-transform:uppercase}.pocket p{margin-top:.3em}.fields{display:grid;grid-template-columns:auto minmax(0,1fr);gap:9px 14px;align-items:center;margin-top:16px}.fields label{font-weight:700;font-size:.9375rem}.fields input{width:100%;height:46px;padding:0 14px;border:0;border-radius:10px;background:#fff;color:var(--navy);font-size:1rem}.fields input:focus-visible,.pocket .btn:focus-visible{outline:3px solid var(--blush);outline-offset:2px}.fields input[aria-invalid=true]{box-shadow:0 0 0 3px var(--pink)}.hp{position:absolute!important;left:-9999px;width:1px!important}.pocket .btn{width:100%;margin-top:14px;background:var(--pink);color:var(--navy)}.pocket .msg-line{font-weight:800;margin:0}.msg-line:not(:empty){margin-top:10px!important}.pocket .fine{text-align:center;margin-top:10px;padding-inline:18px;line-height:1.35}.js .hud{position:absolute;z-index:4;right:var(--g);bottom:max(3.4svh,20px);display:flex;align-items:center;gap:18px;color:var(--ink)}.clock{font:400 clamp(2.75rem,5vw,4.75rem)/.8 Bebas,BebasFb,sans-serif;font-variant-numeric:tabular-nums;min-width:2.05em;text-align:right}.go{order:-1;font-weight:700;max-width:8.5em;text-align:right;line-height:1.25;transition:opacity .4s}.go.off{opacity:0;visibility:hidden}.sound{display:flex;align-items:center;justify-content:center;gap:3px;width:46px;height:46px;border:0;border-radius:50%;background:var(--btn);color:var(--btnink)}.sound i{width:3px;height:16px;border-radius:2px;background:currentColor;transform:scaleY(.25);transition:transform .3s}.sound[aria-pressed=true] i{animation:eq .5s ease-in-out infinite alternate}.sound i:nth-child(2){animation-delay:-.2s!important}.sound i:nth-child(3){animation-delay:-.35s!important}.sound i:nth-child(4){animation-delay:-.1s!important}@keyframes eq{to{transform:scaleY(1)}}.band{position:relative;z-index:5;padding:clamp(72px,10vw,150px) var(--g)}.wrap{max-width:1360px;margin:auto}.band .big{font-size:clamp(3.75rem,9.4vw,9rem)}.hd>p{font-size:clamp(1.125rem,1.5vw,1.375rem);max-width:30em;margin-top:1em}.status{background:#fff}.status .big{color:var(--cobalt)}@media(min-width:900px){.status .hd{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:32px;align-items:end}.status .hd p{margin:0 0 .4em}}.rows{margin-top:clamp(40px,5vw,72px)}.rows>div{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,3fr) minmax(0,5fr);gap:8px 32px;align-items:baseline;padding:26px 0;border-top:3px solid var(--navy)}.rows dt,.st{font:400 clamp(2rem,3.6vw,3.25rem)/.95 Bebas,BebasFb,sans-serif}.st{color:#5d6b80}.r0 .st{color:#c4006c}.limits{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,8fr);gap:20px 32px;margin-top:clamp(40px,5vw,72px);padding:clamp(26px,4vw,52px);border-radius:28px;background:var(--navy);color:#fff}.limits h3{font:400 clamp(2rem,3.2vw,3rem)/.95 Bebas,BebasFb,sans-serif}.limits li{font-size:1.1875rem;padding:.75em 0;border-bottom:1px solid #ffffff40}.limits li:first-child{padding-top:0}.limits li:last-child{border:0;padding-bottom:0}.tonight{background:var(--pink)}.tonight .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px clamp(32px,6vw,110px)}.tonight .big{font-size:clamp(3.75rem,8vw,8rem)}.call{display:inline-grid;margin-top:34px;padding:22px 38px 20px;border-radius:26px;background:var(--navy);color:#fff;text-decoration:none;font:400 clamp(3rem,5.4vw,5rem)/.9 Bebas,BebasFb,sans-serif;transition:transform .25s var(--ease)}.call:hover{transform:scale(1.03)}.call span{font:600 1rem/1.3 Nunito,sans-serif;margin-top:.5em}.tabs{display:flex;gap:8px;margin-bottom:26px;flex-wrap:wrap}.tabs button{min-height:50px;padding:.5em 1.3em;border:0;border-radius:99px;background:#ffffff59;font-weight:800;color:var(--navy)}.tabs [aria-selected=true]{background:var(--navy);color:#fff}.steps{counter-reset:s}.steps li{counter-increment:s;display:grid;grid-template-columns:2.6rem minmax(0,1fr);padding:20px 0;border-top:3px solid var(--navy)}.steps li:before{content:counter(s);grid-row:1/3;font:400 2.5rem/1 Bebas,BebasFb,sans-serif}.steps h3{font-size:1.375rem;font-weight:800;line-height:1.25}.steps p{margin-top:.25em;grid-column:2}.who .fine{margin-top:22px}.faq{background:var(--blush)}.faq .big{color:var(--cobalt)}.faq .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:36px clamp(32px,6vw,110px)}.faq details{border-top:3px solid var(--navy)}.faq details:last-child{border-bottom:3px solid var(--navy)}summary{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:22px 0;font-size:1.375rem;font-weight:800;line-height:1.25;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary i{flex:none;width:22px;height:22px;background:linear-gradient(currentColor,currentColor) 50%/100% 3.5px no-repeat,linear-gradient(currentColor,currentColor) 50%/3.5px 100% no-repeat;transition:rotate .35s var(--ease)}[open] summary i{rotate:45deg}.faq details p{padding:0 48px 26px 0;font-size:1.125rem;max-width:38em}@supports (interpolate-size:allow-keywords){details{interpolate-size:allow-keywords}details::details-content{height:0;overflow:clip;transition:height .35s var(--ease),content-visibility .35s allow-discrete}details[open]::details-content{height:auto}}.foot{position:relative;z-index:5;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px clamp(32px,6vw,110px);align-items:end;padding:clamp(56px,7vw,110px) var(--g) 40px;background:var(--cobalt);color:#fff}.foot-logo{max-width:min(420px,60vw)}.foot-line{font:400 clamp(2.5rem,4.6vw,4.25rem)/.95 Bebas,BebasFb,sans-serif}.foot nav{display:flex;flex-wrap:wrap;gap:4px 24px;margin:20px 0 26px}.foot nav a{padding:9px 0;font-weight:800}.foot-main>p:not(.foot-line){font-size:.9375rem;max-width:44em;margin-top:.8em}.plain{background:#fff}.plain .top{position:static;color:var(--cobalt)}.plain .tools{margin-left:auto}.doc{max-width:46rem;margin:auto;padding:40px var(--g) 110px}.doc .big{color:var(--cobalt);font-size:clamp(3.5rem,9vw,7rem)}.doc h2{font-size:1.3125rem;font-weight:800;margin:1.7em 0 .3em}.doc p{margin-top:.8em}.doc .btn{margin-top:1.4em}.lost{background:var(--blush)}.lost .doc{text-align:center;padding-top:4svh}.lost .doc svg{width:min(210px,50vw)}@media(max-width:1080px){.js .burger{display:block}.js .links{position:fixed;inset:0;z-index:-1;flex-direction:column;justify-content:center;gap:0;margin:0;padding:90px var(--g) 40px;background:var(--navy);color:#fff;visibility:hidden;opacity:0;transition:opacity .3s,visibility .3s}.js .links a{font:400 clamp(2.75rem,11vw,4.5rem)/1.12 Bebas,BebasFb,sans-serif;padding:4px 0}.menu .top{color:#fff!important;transform:none}.js .menu .links,.js.menu .links{visibility:visible;opacity:1}html:not(.js) .links{display:none}.tools{margin-left:auto}.tonight .wrap,.faq .wrap,.limits,.foot{grid-template-columns:minmax(0,1fr)}}@media(max-aspect-ratio:1/1){.js .film{height:1080svh}.js .copy{width:100%}.copy p,.lead{font-size:clamp(1.0625rem,2.4vw,1.375rem)}.hero .big,:lang(ro) .hero .big{font-size:min(29.5vw,19svh)}:lang(ro) .hero .big{font-size:min(24.5vw,14.4svh)}.js .hero{padding-top:max(88px,11svh)}.foot-row{flex-direction:column;align-items:flex-start;gap:18px;max-width:34rem;padding-bottom:8svh}.js :is(.pen,.dip,.signal,.app,.channels){align-items:flex-end;padding-bottom:calc(max(3.4svh,20px) + 78px)}.pen .big,.dip .big{font-size:min(22vw,15svh)}:lang(ro) .dip .big{font-size:min(17vw,13svh)}.js .open{padding-bottom:calc(max(3.4svh,20px) + 62px)}.js .open .copy{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:0;height:100%}.open .copy p{align-self:end;padding:0}.open .big{font-size:min(20vw,12svh)}.js .parts li:nth-child(n) span{translate:0 -50%;text-align:left;padding:0 0 0 44px;background-size:32px 2px;background-position:0 50%}.js .parts li{max-width:11.5em}.glasses .big{font-size:min(23vw,14svh)}.js .pick{bottom:calc(max(3.4svh,20px) + 74px)}.js .channels .copy{width:100%}.channels .big{font-size:min(17vw,11svh)}.js .channels p{text-shadow:0 0 4px #000c20,0 0 14px #000c20,0 0 22px #000c20}.signal .big{font-size:min(12.9vw,8.6svh)}.app .big{font-size:min(12.4vw,7.8svh)}.js .phone{right:max(6vw,20px);top:31%;width:min(44vw,21svh)}.js .signal .copy p{font-size:1.0625rem}.dawn .big{font-size:min(19vw,11svh)}.js .dawn{padding-top:max(82px,10svh)}.js .dawn .copy{text-align:left}.js .dawn .lead{margin:.7em 0 0;max-width:min(62%,20em)}.go{max-width:none}.rows>div{grid-template-columns:minmax(0,1fr) auto}.rows dd:last-child{grid-column:1/3}.js .app .btn{margin-right:14px}.js .app .note{display:inline-block;max-width:7.4em;margin:1.7em 0 0;vertical-align:middle;line-height:1.3}.js .sound{order:-2;margin-right:auto}.js .hud{left:var(--g)}}@media(max-width:560px){.btn.small{padding-inline:1em}.band{padding-top:100px}.pocket{padding:32px 24px 22px}.pocket h3{font-size:2.125rem}.fields{grid-template-columns:minmax(0,1fr);gap:4px}.fields label+input{margin-bottom:4px}.btns{gap:8px}.btns .btn{padding-inline:.85em;font-size:1rem}.steps h3,summary{font-size:1.25rem}.faq details p{padding-right:0}}@media(max-height:760px)and (min-aspect-ratio:1/1){.dawn .big{font-size:min(9vw,17svh)}.js .dawn{padding-top:64px}.dawn .lead{margin-top:.3em}.pocket{padding:26px 34px 16px}.pocket .fields{margin-top:10px}.pocket h3{font-size:2rem}.fields input{height:44px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}}@media(forced-colors:active){.gl .stage .big{color:CanvasText}}.top:before{content:"";position:absolute;inset:0;z-index:-1;background:#fff;opacity:0;transition:opacity .3s}.top.solid:before{opacity:1}.js.menu .top:before{opacity:0}.js .stage.cut>:not(.hud){opacity:0!important;transition:opacity .16s!important}@media(max-aspect-ratio:1/1),(max-height:770px){.js .ph-cap{display:none}.js .copy .note{display:block}}@media(max-aspect-ratio:1/1),(max-height:480px){.js .hud{transition:opacity .4s,visibility .4s}.js .hud.end{opacity:0;visibility:hidden}}@media(max-aspect-ratio:1/1)and (max-height:760px){.js .dawn .lead,.js .go{display:none}.js .copy p,.js .lead{font-size:1rem}.js .copy .note{font-size:.875rem;margin-top:.7em}.glasses .big{font-size:min(19vw,10.2svh)}.ans{font-size:1.25rem}.js .phone{top:28.5%;width:min(42vw,18svh)}.js .app .copy .note{margin-top:1.2em}.js .ph-screen{font-size:9px}.t3{display:none}.js .foot-row{gap:12px;padding-bottom:9svh}:lang(ro) .hero .big{font-size:min(24.5vw,13svh)}.js .copy .btn{margin-top:1em}.pocket{padding:28px 22px 14px}.pocket h3{font-size:1.875rem}.fields{grid-template-columns:auto minmax(0,1fr);gap:8px 12px;margin-top:10px}.fields input{height:44px}.fields label+input{margin:0}}@media(max-height:720px)and (min-aspect-ratio:1/1){.js .phone{top:50%;width:min(36svh,30vw)}.js .parts li{font-size:.9375rem}}@media(max-height:480px)and (min-aspect-ratio:1/1){html{font-size:82%}.js .ch{padding:72px var(--g) 22px}.js .parts li:nth-child(2) span{padding-top:92px;background-size:2px 84px}.js .parts li:nth-child(3) span{padding-top:64px;background-size:2px 56px}.js .copy .btn{margin-top:.9em}.js .copy p{margin-top:.8em}.js .go,.js .hint{display:none}.js .copy{width:48vw}.hero .big{font-size:min(20.4vw,34svh)}:lang(ro) .hero .big{font-size:min(13vw,29svh)}.pen .big{font-size:24svh}.open .big{font-size:19svh}.dip .big{font-size:24svh}:lang(ro) .dip .big{font-size:21svh}.glasses .big{font-size:23svh}.channels .big,.signal .big,.app .big{font-size:17svh}.js .phone{right:21vw;top:52%;width:33svh}.js .channels .copy{width:36vw}.js .pick{bottom:12px}.js .pick .btns{margin-top:2.6em}.ask{margin:0}.reveal{max-width:36rem}.js .dawn .copy{padding:74px 52vw 0 var(--g);text-align:left}.dawn .ln{display:block}.dawn .big,:lang(ro) .dawn .big{font-size:19svh!important;white-space:normal}.js .dawn .lead{width:40vw}.js .pocket{left:auto;right:var(--g);bottom:10px;width:44vw;translate:0 calc(var(--py,0)*1px);padding:24px 22px 12px}.pocket h3{font-size:1.75rem}.fields input{height:38px;font-size:16px}.pocket .btn{min-height:42px;margin-top:9px}}.js.no-gl .parts{position:static;margin-top:1.4em;columns:2;gap:32px;max-width:34rem}.js.no-gl .hint{display:none}.js.no-gl .parts li{position:static;width:auto;opacity:1;max-width:none;break-inside:avoid;padding:.35em 0}.js.no-gl .parts li span{padding:0;translate:0 0;text-align:left;background:none}.js.no-gl .names{inset:auto var(--g) auto auto;top:22%;display:grid;gap:22px}.js.no-gl .names li{position:static;opacity:1}.js.no-gl .names li>*{translate:0 0;text-align:left}.js.no-gl .open .copy{height:auto}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://safesips.org/#org","name":"SafeSips","url":"https://safesips.org/","logo":"https://safesips.org/assets/icon-512.png","email":"safesipss@gmail.com","sameAs":["https://www.instagram.com/safesipss/"],"areaServed":"RO"},{"@type":"WebSite","name":"SafeSips","url":"https://safesips.org/","inLanguage":"en","description":"A pen that checks your drink for three spiking drugs and quietly tells you if something looks off. In development in Bucharest. Scroll through one night with it.","publisher":{"@id":"https://safesips.org/#org"}},{"@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"When can I buy one?","acceptedAnswer":{"@type":"Answer","text":"Not yet, and we won’t promise a date we can’t keep. People on the waitlist hear first."}},{"@type":"Question","name":"How accurate is it?","acceptedAnswer":{"@type":"Answer","text":"We don’t know yet, and we’d rather say so. We’ll publish the numbers when an independent lab has measured them."}},{"@type":"Question","name":"If it shows nothing, is my drink safe?","acceptedAnswer":{"@type":"Answer","text":"No. It looks for three drugs, not all of them, and a small amount could be missed. If something feels wrong, trust that and leave the drink."}},{"@type":"Question","name":"Does the app show people where I am?","acceptedAnswer":{"@type":"Answer","text":"Not exactly. Other people see a circle about 200 metres wide, placed at random near you. Friends see your exact spot only if you switch that on."}},{"@type":"Question","name":"I run a club, a festival or a lab. Can we talk?","acceptedAnswer":{"@type":"Answer","text":"Please. Write to safesipss@gmail.com. We’re looking for a lab to test with and venues to learn from."}}]}]}</script>
+<script>document.documentElement.classList.add('js')</script>
+<script type="module" src="/assets/js/main-GZTBOTRE.js"></script>
 </head>
 <body>
+<a class="skip" href="#status">Skip the film</a>
 
-<!-- NAV -->
-<nav id="navbar">
-  <a href="#" class="nav-logo">Safe<span>Sips</span></a>
-  <ul class="nav-links">
-    <li><a href="#problem">The Problem</a></li>
-    <li><a href="#friends">Why SafeSips</a></li>
-    <li><a href="#how">How it Works</a></li>
-    <li><a href="#app">The App</a></li>
-  </ul>
-  <div class="nav-right">
-    <button class="btn-nav js-waitlist">Get Yours →</button>
-    <button class="hamburger" id="hbg" aria-label="Open menu"><span></span><span></span><span></span></button>
+<header class="top" id="top">
+  <a class="logo" href="#hero" aria-label="SafeSips"><svg viewBox="0 0 712 710" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M 510.5 4.7 C 411.3 13.3 382 17.5 375 24.2 C 362.3 36.4 365 52.8 381.4 62.7 C 387.9 66.7 388.1 73.5 384.9 149 C 382.6 201.5 384.8 332.8 388.1 345.3 C 392.2 360.7 413.7 366.4 425.3 355.2 C 432.7 348.1 433.2 345.7 432 320 C 429.4 264.1 428.3 222.9 428.9 212.4 C 429 210.9 436.1 208.8 455 204.5 C 478.6 199.1 483.5 196.4 486.1 186.8 C 491.4 167.1 477.4 154 454.9 157.6 C 439.3 160.1 431.7 161 431.2 160.5 C 429.6 158.9 434.5 60 436.2 58.9 C 436.8 58.5 439.7 58 442.6 57.6 C 455 56.2 488 52.9 510.4 51 C 524.2 49.8 535.8 48.3 537.8 47.4 C 539.7 46.6 541.3 46 541.4 46 C 541.5 46 541.4 48.7 541.2 52 C 540.6 60.3 542.9 66.1 549.3 72.2 C 554.3 77 554.3 77 552.1 93.2 C 550.9 102.2 548.6 121.4 547 136 C 545.4 150.6 543.3 167.9 542.4 174.5 C 537.9 207.8 539.5 277.4 545.1 294.4 C 566.4 358.4 623.8 352.6 695.6 279.2 C 711.1 263.3 712.2 251.5 699.3 239.8 C 686.9 228.7 679.4 231.4 653.5 255.9 C 623 285 599 297.4 591.9 288 C 588.2 283.1 585.8 267.3 585.3 243.4 C 584.6 214.3 582.1 217.7 611 208.6 C 636.1 200.6 641 196.4 641 183.1 C 640.9 162.8 625 155.2 599.7 163.5 C 595.4 164.9 591.7 166 591.4 166 C 589.9 166 599.9 79.2 602 74.3 C 603.2 71.4 606.7 70.5 629.1 67.5 C 667.1 62.5 669.7 61.6 675.3 51 C 684.4 33.6 672.9 19.4 650 19.7 C 631.1 19.9 569.1 28.6 556.4 32.9 C 551.3 34.6 551.3 34.6 551.3 29 C 551.2 8.4 540.5 2.1 510.5 4.7 M 117.5 26 C 51 38 -4.9 108.9 5.5 168.3 C 12.3 207.3 35.9 229 94.5 250 C 138 265.6 148.6 274.7 136.8 286 C 128.4 294 115.8 296 97.9 292 C 79 287.8 71.1 289.8 64.6 300.4 C 56.3 313.8 62.2 328.1 78.6 334.3 C 155.3 363.4 223 288.8 168 236 C 155.9 224.4 143.9 218.3 107.5 205 C 96.5 201 84 196 79.7 193.9 C 43.3 175.6 41.3 137.8 74.8 101.9 C 100.1 74.9 126 66.5 157.9 74.9 C 178.8 80.4 187.3 77.1 193.4 60.8 C 201.9 38.5 158.5 18.7 117.5 26 M 289.5 34.3 C 278.3 38.1 271.1 44.2 262.6 57.2 C 234.5 100.5 205.6 202.9 197 289.9 C 193.9 322 198.9 333.9 215.5 334 C 230.4 334 235.4 327.7 237.6 306.2 C 238.4 298.6 239.2 291.6 239.4 290.5 C 239.7 289.4 239.9 287.9 239.9 287.2 C 240.2 281.9 319.8 274.5 324.6 279.3 C 325 279.7 325.2 289.2 325.1 300.5 C 324.9 318.8 325.1 321.4 326.8 325.2 C 335.3 344.2 360.9 341 365.3 320.4 C 368.7 304.2 366.3 233.9 360.9 192 C 345.5 71.4 323.6 23 289.5 34.3 M 294.3 85.8 C 286.5 90.8 261.2 166.9 250.5 217.3 C 245.2 242.6 241.7 240.2 279.5 237 C 285.6 236.5 297.1 236.1 305.2 236.1 C 323.1 236 323 236 323 230.4 C 323 221.2 317.6 178.7 313.5 155 C 305.7 110.7 298.2 83.4 294.3 85.8 M 330.9 359.3 C 322.7 362.4 318.1 367.6 316 376.2 C 314.8 381 314.8 381.2 318.4 395.5 C 320.7 404.4 322.1 437.6 326.4 586.5 C 329.6 695.4 329.3 690.8 335.2 697.6 C 344.3 708 358.7 708.1 368.9 697.8 C 375.3 691.5 375.3 690.9 374.6 642.6 L 374 599.7 382.2 592.2 C 421.1 556.8 442.8 526.9 453.9 493.5 C 474.4 431.6 448.6 378.9 390.6 364 C 372.6 359.4 337.8 356.7 330.9 359.3 M 168.5 370.5 C 95.3 383.8 38.8 466.2 61 527.3 C 72.7 559.2 94.3 576.1 147 594.5 C 191.9 610.2 202.9 621.8 183.9 633.6 C 174.3 639.6 165.3 640 145.5 635.4 C 128.2 631.4 116.5 637.3 113 651.9 C 108.4 671 130.5 685.1 165.1 685.1 C 228.5 685 262.4 623.5 221.7 582.5 C 207.4 568.1 196.2 562.4 151.5 546.4 C 104.9 529.8 91.5 504.2 110.5 468.2 C 131.5 428.5 170.5 408.8 208.2 418.9 C 228.9 424.4 236.8 422.2 243.6 408.8 C 256.3 383.9 213.8 362.2 168.5 370.5 M 583.2 370.6 C 515 382 457.1 461.5 473.9 520.7 C 482.9 552.7 506.1 574.1 548.5 589.5 C 554 591.5 563.5 595 569.5 597.2 C 606.9 610.8 616.5 622.2 600.1 633.1 C 591.2 639 580.7 639.8 563.8 636.1 C 545.8 632.2 538.4 634 531.5 644 C 522.7 656.8 529.2 672.4 546.2 679 C 621.6 708 689.5 632.4 634.9 580.4 C 621.8 567.9 610.6 562.4 565.5 546.1 C 516 528.2 504.1 497.1 531.7 458.1 C 556.2 423.5 593.1 408.3 625.2 419.5 C 641.1 425 652.2 421.4 658.7 408.6 C 671.4 383.6 630.1 362.7 583.2 370.6 M 275 379.6 C 261.5 385.5 261.4 385.6 256.8 465 C 254.9 497.2 254.9 651.9 256.8 657.3 C 262.2 672.4 284.3 675.8 295.1 663.1 C 301 656.3 301 656.6 301 593.4 C 301 534.6 301.9 492.8 304.2 445 C 306.4 398.7 306.1 393.4 300.6 385.6 C 295.8 379 283.2 376 275 379.6 M 368.3 408.7 C 367.5 410.9 370.9 533.1 371.9 534.8 C 373.3 537.4 384 525.7 393.2 511.5 C 419.4 471 421.6 434.8 398.8 418.1 C 389.9 411.5 369.6 405.3 368.3 408.7"/></svg></a>
+  <nav class="links" id="links" aria-label="Menu">
+    <a href="#pen">The pen</a>
+    <a href="#how">How it works</a>
+    <a href="#app">The app</a>
+    <a href="#status">What’s real</a>
+    <a class="helplink" href="#tonight">Need help now?</a>
+  </nav>
+  <div class="tools">
+    <a class="lang" href="/ro/" hreflang="ro" lang="ro" title="Versiunea în română" aria-label="Versiunea în română">RO</a>
+    <a class="btn small" href="#waitlist">Join the waitlist</a>
+    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="links" aria-label="Menu"><i></i><i></i></button>
   </div>
-</nav>
+</header>
 
-<!-- MOBILE MENU -->
-<div id="mobMenu">
-  <a href="#problem">The Problem</a>
-  <a href="#friends">Why SafeSips</a>
-  <a href="#how">How it Works</a>
-  <a href="#app">The App</a>
-  <button class="btn-nav js-waitlist" style="align-self:flex-start">Get Yours →</button>
-</div>
+<main>
+<div class="film" id="film">
+  <div class="stage" id="stage">
+    <canvas id="gl" aria-hidden="true"></canvas>
 
-<!-- ═══ HERO ═══ -->
-<section id="hero">
-  <div class="blob hb1"></div>
-  <div class="blob hb3"></div>
-  <div class="blob hb2"></div>
-  <div class="blob hb4"></div>
+    <section class="ch hero" id="hero" data-ch="hero">
+      <h1 class="big"><span class="ln">Your best</span> <span class="ln">party friend</span></h1>
+      <div class="foot-row">
+        <p class="lead">SafeSips is a pen that checks your drink for three spiking drugs and quietly tells you if something looks off. We’re building it in Bucharest.</p>
+        <a class="btn" href="#waitlist">Join the waitlist<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </section>
 
-  <span class="flower" style="top:14%;left:15%;font-size:2rem;--fdelay:0s;opacity:.8" aria-hidden="true">🌸</span>
-  <span class="flower" style="top:13%;left:58%;font-size:1.5rem;--fdelay:1.2s;opacity:.72" aria-hidden="true">🌺</span>
-  <span class="flower" style="top:38%;left:48%;font-size:1.3rem;--fdelay:.6s;opacity:.72" aria-hidden="true">🌸</span>
-  <span class="flower" style="top:55%;left:88%;font-size:1.4rem;--fdelay:.9s;opacity:.7" aria-hidden="true">🌺</span>
-  <span class="flower" style="top:70%;left:4%;font-size:1.2rem;--fdelay:2.1s;opacity:.66" aria-hidden="true">🌺</span>
-  <span class="flower" style="top:86%;left:50%;font-size:1.2rem;--fdelay:1.8s;opacity:.65" aria-hidden="true">🌸</span>
-  <span class="flower" style="top:88%;left:73%;font-size:1.1rem;--fdelay:1.5s;opacity:.7" aria-hidden="true">🌸</span>
+    <section class="ch pen" id="pen" data-ch="pen">
+      <div class="copy"><h2 class="big"><span class="ln">Looks like</span> <span class="ln">a pen</span></h2><p>That’s the whole idea. Matte black, a clip, nothing that says “test”. It lives in your bag or pocket, and nobody asks about it.</p><p class="hint">Drag to turn it</p></div>
+    </section>
 
-  <!-- LEFT -->
-  <div class="hero-left">
-    <div class="hero-badges">
-      <div class="hero-badge">✦ Drink Safety Tech</div>
-      <div class="hero-badge-2"><span class="live-dot"></span>Research · ICHB Bucharest</div>
-    </div>
-    <h1 class="hero-title">SAFE<br><span class="title-shimmer">SIPS</span></h1>
-    <p class="hero-sub">Your best party friend</p>
-    <p class="hero-desc">A discreet pen that detects drugs in your drink in seconds. Because safety should never be a privilege — it should fit in your pocket.</p>
-    <div class="hero-btns">
-      <button class="btn-p js-waitlist">Join the Waitlist ✦</button>
-      <button class="btn-s" onclick="document.getElementById('how').scrollIntoView({behavior:'smooth'})">See How it Works</button>
-    </div>
-  </div>
+    <section class="ch open" id="open" data-ch="open">
+      <div class="copy"><h2 class="big"><span class="ln">Until you</span> <span class="ln">open it</span></h2><p>The body is reusable. The part that touches your drink is sealed and used once.</p></div>
+      <ul class="parts" id="parts"><li><span>Battery and Bluetooth</span></li><li><span>Light ring</span></li><li><span>Optical sensor</span></li><li><span>Single-use cartridge</span></li><li><span>Sampling tip</span></li></ul>
+    </section>
 
-  <!-- RIGHT – PEN -->
-  <div class="hero-right">
-    <div class="pen-stage">
-      <div class="pen-glow"></div>
-      <div class="orb orb1"><div class="odot odot-pk"></div></div>
-      <div class="orb orb2"><div class="odot odot-gd"></div></div>
+    <section class="ch glasses" id="problem" data-ch="glasses">
+      <h2 class="big"><span class="ln">One of these</span> <span class="ln">was spiked</span></h2>
+      <div class="pick" id="pick">
+        <p class="ask">Which one?</p>
+        <div class="btns"><button type="button" class="btn line" data-g="0">The left one</button><button type="button" class="btn line" data-g="1">The right one</button></div>
+        <div class="reveal" aria-live="polite"><p class="ans">You can’t tell by looking. Nobody can.</p><p><strong>336 of 1,041</strong> people in a Czech survey said they’d had a drink spiked. We looked for the Romanian number and couldn’t find one. <a href="https://english.radio.cz/third-people-mostly-women-have-experience-drink-spiking-new-czech-survey-shows-8845991" rel="noopener">Beat Sexism, 2025. Exploratory, mostly Prague.</a></p></div>
+      </div>
+    </section>
 
-      <!-- Sparkles -->
-      <span class="spark" style="top:11%;left:18%;font-size:1rem;--dur:2.8s;--del:0s" aria-hidden="true"><span>✦</span><span>✦</span></span>
-      <span class="spark" style="top:24%;right:12%;font-size:.7rem;--dur:3.4s;--del:.7s" aria-hidden="true"><span>✦</span><span>✦</span></span>
-      <span class="spark" style="top:67%;left:10%;font-size:.9rem;--dur:3.1s;--del:1.2s" aria-hidden="true"><span>✦</span><span>✦</span></span>
-      <span class="spark" style="top:77%;right:16%;font-size:.65rem;--dur:2.6s;--del:.4s" aria-hidden="true"><span>✦</span><span>✦</span></span>
-      <span class="spark" style="top:41%;left:6%;font-size:.8rem;--dur:3.7s;--del:1.8s" aria-hidden="true"><span>✦</span><span>✦</span></span>
+    <section class="ch dip" id="how" data-ch="dip">
+      <div class="copy"><h2 class="big"><span class="ln">Drop. Dip.</span> <span class="ln">Detect.</span></h2><p>The tip takes in a tiny sample. You put the pen away and go back to your conversation.</p></div>
+    </section>
 
-      <div class="pen-wrap" role="img" aria-label="SafeSips detection pen">
-        <div class="ptip pt1">Detects in &lt; 5 seconds</div>
-        <div class="ptip pt2">3-channel sensor</div>
-        <div class="ptip pt3">Discreet design</div>
+    <section class="ch channels" id="channels" data-ch="channels">
+      <ul class="names" id="names"><li class="n0"><b>GHB</b><span>gold channel</span></li><li class="n1"><b>Ketamine</b><span>blue channel</span></li><li class="n2"><b>Rohypnol</b><span>magenta channel</span></li></ul>
+      <div class="copy"><h2 class="big"><span class="ln">Three drugs,</span> <span class="ln">three paths</span></h2><p>Inside, the sample splits into three channels, one for each drug we’re targeting. A sensor does the reading, so nobody has to judge colours in club light.</p></div>
+    </section>
 
-        <svg width="150" height="520" viewBox="0 0 150 520" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <defs>
-            <linearGradient id="bodyMetal" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0" stop-color="#11161a"/><stop offset="0.18" stop-color="#2b3640"/><stop offset="0.42" stop-color="#3c4e57"/><stop offset="0.6" stop-color="#222d34"/><stop offset="0.82" stop-color="#161d22"/><stop offset="1" stop-color="#090c0e"/>
-            </linearGradient>
-            <linearGradient id="capMetal" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0" stop-color="#0d1114"/><stop offset="0.3" stop-color="#39474f"/><stop offset="0.55" stop-color="#4a5e67"/><stop offset="0.8" stop-color="#1c252a"/><stop offset="1" stop-color="#070a0c"/>
-            </linearGradient>
-            <linearGradient id="tipMetal" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0" stop-color="#0a0d0f"/><stop offset="0.35" stop-color="#5a6e74"/><stop offset="0.5" stop-color="#8a9da2"/><stop offset="0.65" stop-color="#4a5b62"/><stop offset="1" stop-color="#070909"/>
-            </linearGradient>
-            <linearGradient id="windowGlass" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0" stop-color="#0c1418" stop-opacity="0.96"/><stop offset="0.5" stop-color="#11242b" stop-opacity="0.82"/><stop offset="1" stop-color="#070d10" stop-opacity="0.96"/>
-            </linearGradient>
-            <linearGradient id="clipMetal" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0" stop-color="#0c1013"/><stop offset="0.4" stop-color="#54666d"/><stop offset="0.7" stop-color="#2a353b"/><stop offset="1" stop-color="#0a0d0f"/>
-            </linearGradient>
-            <radialGradient id="ledGlow" cx="0.5" cy="0.5" r="0.5">
-              <stop offset="0" stop-color="#ff5560"/><stop offset="0.5" stop-color="#ff2d3d"/><stop offset="1" stop-color="#ff2d3d" stop-opacity="0"/>
-            </radialGradient>
-            <linearGradient id="chAmber" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd28a"/><stop offset="0.5" stop-color="#ffb13b"/><stop offset="1" stop-color="#f5a623"/></linearGradient>
-            <linearGradient id="chBlue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fe2ff"/><stop offset="0.5" stop-color="#45c8ff"/><stop offset="1" stop-color="#3aa0ff"/></linearGradient>
-            <linearGradient id="chPink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb0d6"/><stop offset="0.5" stop-color="#ff5db1"/><stop offset="1" stop-color="#ff3d9a"/></linearGradient>
-            <linearGradient id="chFade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1418" stop-opacity="0"/><stop offset="1" stop-color="#0a1418" stop-opacity="0.66"/></linearGradient>
-            <filter id="softGlow" x="-80%" y="-40%" width="260%" height="180%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-            <filter id="bigGlow" x="-150%" y="-30%" width="400%" height="160%"><feGaussianBlur stdDeviation="4.5"/></filter>
-            <filter id="penShadow" x="-60%" y="-10%" width="220%" height="120%"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#1a2230" flood-opacity="0.45"/></filter>
-          </defs>
-
-          <g filter="url(#penShadow)">
-            <rect x="51" y="44" width="48" height="58" rx="14" fill="url(#capMetal)" stroke="#05080a" stroke-width="1"/>
-            <rect x="55" y="48" width="6" height="50" rx="3" fill="#5b6e76" opacity="0.55"/>
-            <rect x="89" y="48" width="4" height="50" rx="2" fill="#000" opacity="0.4"/>
-            <ellipse cx="75" cy="48" rx="22" ry="5" fill="#56696f" opacity="0.5"/>
-            <path d="M58 50 L92 50 L88 40 Q75 36 62 40 Z" fill="url(#capMetal)" stroke="#05080a" stroke-width="0.8"/>
-
-            <rect x="50" y="56" width="6" height="120" rx="3" fill="url(#clipMetal)" stroke="#05080a" stroke-width="0.6"/>
-            <path d="M50 56 Q44 56 44 64 L44 150 Q44 158 50 158 L50 150 Q48 150 48 144 L48 66 Q48 60 50 60 Z" fill="url(#clipMetal)" stroke="#04070a" stroke-width="0.5"/>
-            <rect x="48" y="56" width="9" height="8" rx="2" fill="#2a353b" stroke="#05080a" stroke-width="0.4"/>
-            <circle cx="52.5" cy="60" r="1.7" fill="#1a2228" stroke="#7fa1a6" stroke-width="0.5" opacity="0.85"/>
-            <circle cx="46" cy="150" r="2.4" fill="#6a7d83" opacity="0.7"/>
-
-            <rect x="51" y="98" width="48" height="330" rx="9" fill="url(#bodyMetal)" stroke="#05080a" stroke-width="1"/>
-            <g opacity="0.9">
-              <rect x="53" y="102" width="6" height="322" rx="3" fill="#56697040"/>
-              <rect x="91" y="102" width="4" height="322" rx="2" fill="#00000055"/>
-            </g>
-            <g stroke="#0a1115" stroke-width="0.6" opacity="0.5"><path d="M52 108 l46 -7 M52 116 l46 -7 M52 124 l46 -7"/></g>
-            <g stroke="#5a6f7644" stroke-width="0.6" opacity="0.5"><path d="M52 101 l46 7 M52 109 l46 7 M52 117 l46 7"/></g>
-
-            <g>
-              <rect x="51" y="120" width="48" height="34" rx="3" fill="#10181c"/>
-              <g stroke="#566a7155" stroke-width="0.7">
-                <path d="M53 122 l4 4 M57 122 l4 4 M61 122 l4 4 M65 122 l4 4 M69 122 l4 4 M73 122 l4 4 M77 122 l4 4 M81 122 l4 4 M85 122 l4 4 M89 122 l4 4 M93 122 l4 4"/>
-                <path d="M53 126 l4 4 M57 126 l4 4 M61 126 l4 4 M65 126 l4 4 M69 126 l4 4 M73 126 l4 4 M77 126 l4 4 M81 126 l4 4 M85 126 l4 4 M89 126 l4 4 M93 126 l4 4"/>
-                <path d="M53 130 l4 4 M57 130 l4 4 M61 130 l4 4 M65 130 l4 4 M69 130 l4 4 M73 130 l4 4 M77 130 l4 4 M81 130 l4 4 M85 130 l4 4 M89 130 l4 4 M93 130 l4 4"/>
-                <path d="M53 134 l4 4 M57 134 l4 4 M61 134 l4 4 M65 134 l4 4 M69 134 l4 4 M73 134 l4 4 M77 134 l4 4 M81 134 l4 4 M85 134 l4 4 M89 134 l4 4 M93 134 l4 4"/>
-                <path d="M53 138 l4 4 M57 138 l4 4 M61 138 l4 4 M65 138 l4 4 M69 138 l4 4 M73 138 l4 4 M77 138 l4 4 M81 138 l4 4 M85 138 l4 4 M89 138 l4 4 M93 138 l4 4"/>
-                <path d="M53 142 l4 4 M57 142 l4 4 M61 142 l4 4 M65 142 l4 4 M69 142 l4 4 M73 142 l4 4 M77 142 l4 4 M81 142 l4 4 M85 142 l4 4 M89 142 l4 4 M93 142 l4 4"/>
-                <path d="M53 146 l4 4 M57 146 l4 4 M61 146 l4 4 M65 146 l4 4 M69 146 l4 4 M73 146 l4 4 M77 146 l4 4 M81 146 l4 4 M85 146 l4 4 M89 146 l4 4 M93 146 l4 4"/>
-              </g>
-              <g stroke="#0a0f1288" stroke-width="0.7">
-                <path d="M57 122 l-4 4 M61 122 l-4 4 M65 122 l-4 4 M69 122 l-4 4 M73 122 l-4 4 M77 122 l-4 4 M81 122 l-4 4 M85 122 l-4 4 M89 122 l-4 4 M93 122 l-4 4 M97 122 l-4 4"/>
-                <path d="M57 130 l-4 4 M61 130 l-4 4 M65 130 l-4 4 M69 130 l-4 4 M73 130 l-4 4 M77 130 l-4 4 M81 130 l-4 4 M85 130 l-4 4 M89 130 l-4 4 M93 130 l-4 4 M97 130 l-4 4"/>
-                <path d="M57 138 l-4 4 M61 138 l-4 4 M65 138 l-4 4 M69 138 l-4 4 M73 138 l-4 4 M77 138 l-4 4 M81 138 l-4 4 M85 138 l-4 4 M89 138 l-4 4 M93 138 l-4 4 M97 138 l-4 4"/>
-                <path d="M57 146 l-4 4 M61 146 l-4 4 M65 146 l-4 4 M69 146 l-4 4 M73 146 l-4 4 M77 146 l-4 4 M81 146 l-4 4 M85 146 l-4 4 M89 146 l-4 4 M93 146 l-4 4 M97 146 l-4 4"/>
-              </g>
-            </g>
-
-            <g>
-              <rect x="51" y="372" width="48" height="34" rx="3" fill="#10181c"/>
-              <g stroke="#566a7155" stroke-width="0.7">
-                <path d="M53 374 l4 4 M57 374 l4 4 M61 374 l4 4 M65 374 l4 4 M69 374 l4 4 M73 374 l4 4 M77 374 l4 4 M81 374 l4 4 M85 374 l4 4 M89 374 l4 4 M93 374 l4 4"/>
-                <path d="M53 380 l4 4 M57 380 l4 4 M61 380 l4 4 M65 380 l4 4 M69 380 l4 4 M73 380 l4 4 M77 380 l4 4 M81 380 l4 4 M85 380 l4 4 M89 380 l4 4 M93 380 l4 4"/>
-                <path d="M53 386 l4 4 M57 386 l4 4 M61 386 l4 4 M65 386 l4 4 M69 386 l4 4 M73 386 l4 4 M77 386 l4 4 M81 386 l4 4 M85 386 l4 4 M89 386 l4 4 M93 386 l4 4"/>
-                <path d="M53 392 l4 4 M57 392 l4 4 M61 392 l4 4 M65 392 l4 4 M69 392 l4 4 M73 392 l4 4 M77 392 l4 4 M81 392 l4 4 M85 392 l4 4 M89 392 l4 4 M93 392 l4 4"/>
-                <path d="M53 398 l4 4 M57 398 l4 4 M61 398 l4 4 M65 398 l4 4 M69 398 l4 4 M73 398 l4 4 M77 398 l4 4 M81 398 l4 4 M85 398 l4 4 M89 398 l4 4 M93 398 l4 4"/>
-              </g>
-              <g stroke="#0a0f1288" stroke-width="0.7">
-                <path d="M57 374 l-4 4 M61 374 l-4 4 M65 374 l-4 4 M69 374 l-4 4 M73 374 l-4 4 M77 374 l-4 4 M81 374 l-4 4 M85 374 l-4 4 M89 374 l-4 4 M93 374 l-4 4 M97 374 l-4 4"/>
-                <path d="M57 382 l-4 4 M61 382 l-4 4 M65 382 l-4 4 M69 382 l-4 4 M73 382 l-4 4 M77 382 l-4 4 M81 382 l-4 4 M85 382 l-4 4 M89 382 l-4 4 M93 382 l-4 4 M97 382 l-4 4"/>
-                <path d="M57 390 l-4 4 M61 390 l-4 4 M65 390 l-4 4 M69 390 l-4 4 M73 390 l-4 4 M77 390 l-4 4 M81 390 l-4 4 M85 390 l-4 4 M89 390 l-4 4 M93 390 l-4 4 M97 390 l-4 4"/>
-                <path d="M57 398 l-4 4 M61 398 l-4 4 M65 398 l-4 4 M69 398 l-4 4 M73 398 l-4 4 M77 398 l-4 4 M81 398 l-4 4 M85 398 l-4 4 M89 398 l-4 4 M93 398 l-4 4 M97 398 l-4 4"/>
-              </g>
-            </g>
-
-            <g class="pen-internals">
-            <rect x="55" y="158" width="40" height="210" rx="6" fill="url(#windowGlass)" stroke="#3a4d55" stroke-width="1"/>
-            <rect x="55" y="158" width="40" height="210" rx="6" fill="none" stroke="#0a0e10" stroke-width="0.5"/>
-            <rect x="58" y="161" width="5" height="204" rx="2.5" fill="#aecfe0" opacity="0.12"/>
-            <path d="M58 162 Q75 158 92 162" fill="none" stroke="#bfe3f2" stroke-width="1" opacity="0.3"/>
-
-            <g filter="url(#bigGlow)" opacity="0.85">
-              <rect x="63" y="168" width="6" height="172" fill="url(#chAmber)"/>
-              <rect x="72" y="168" width="6" height="172" fill="url(#chBlue)"/>
-              <rect x="81" y="168" width="6" height="172" fill="url(#chPink)"/>
-            </g>
-            <g filter="url(#softGlow)">
-              <rect x="64.5" y="168" width="3" height="172" rx="1.5" fill="url(#chAmber)"/>
-              <rect x="73.5" y="168" width="3" height="172" rx="1.5" fill="url(#chBlue)"/>
-              <rect x="82.5" y="168" width="3" height="172" rx="1.5" fill="url(#chPink)"/>
-            </g>
-            <rect x="65.4" y="168" width="1.2" height="172" fill="#fff" opacity="0.7"/>
-            <rect x="74.4" y="168" width="1.2" height="172" fill="#fff" opacity="0.7"/>
-            <rect x="83.4" y="168" width="1.2" height="172" fill="#fff" opacity="0.7"/>
-            <rect x="60" y="236" width="30" height="104" fill="url(#chFade)"/>
-
-            <g>
-              <rect x="60" y="164" width="30" height="22" rx="2" fill="#0c3a24" stroke="#1f6e44" stroke-width="0.8"/>
-              <rect x="62" y="167" width="9" height="7" rx="1" fill="#15301f" stroke="#2d8a55" stroke-width="0.5"/>
-              <rect x="79" y="167" width="9" height="7" rx="1" fill="#15301f" stroke="#2d8a55" stroke-width="0.5"/>
-              <g stroke="#52d488" stroke-width="0.6" opacity="0.9"><path d="M62 178 h26 M62 181 h26 M66 177 v7 M74 177 v7 M82 177 v7"/></g>
-              <circle cx="64" cy="183" r="1" fill="#ffd76a"/>
-              <circle cx="86" cy="183" r="1" fill="#ffd76a"/>
-            </g>
-
-            <g>
-              <rect x="60" y="196" width="13" height="12" rx="2" fill="#1a2228" stroke="#46606a" stroke-width="0.7"/>
-              <circle cx="66.5" cy="202" r="3.2" fill="url(#ledGlow)" opacity="0.9"/>
-              <circle cx="66.5" cy="202" r="1.6" fill="#fff0c0"/>
-              <rect x="77" y="196" width="13" height="12" rx="2" fill="#1a2228" stroke="#46606a" stroke-width="0.7"/>
-              <circle cx="83.5" cy="202" r="3" fill="#1d3a52" stroke="#3aa0ff" stroke-width="0.7"/>
-              <circle cx="83.5" cy="202" r="1.2" fill="#9fe2ff" opacity="0.9"/>
-              <path d="M73 202 h4 M73 200 h4 M73 204 h4" stroke="#ffe08a" stroke-width="0.5" opacity="0.6"/>
-            </g>
-
-            <g>
-              <rect x="60" y="296" width="30" height="20" rx="2" fill="#0d1418" stroke="#46606a" stroke-width="0.8"/>
-              <rect x="63" y="299" width="6" height="6" rx="1" fill="#f5a623"/>
-              <rect x="71.5" y="299" width="6" height="6" rx="1" fill="#45c8ff"/>
-              <rect x="80" y="299" width="6" height="6" rx="1" fill="#ff3d9a"/>
-              <rect x="63" y="307" width="6" height="6" rx="1" fill="#9c6a1f"/>
-              <rect x="71.5" y="307" width="6" height="6" rx="1" fill="#2a5f93"/>
-              <rect x="80" y="307" width="6" height="6" rx="1" fill="#9c2c63"/>
-            </g>
-            </g>
-
-            <rect x="51" y="420" width="48" height="22" rx="6" fill="url(#capMetal)" stroke="#05080a" stroke-width="1"/>
-            <rect x="55" y="423" width="40" height="3" rx="1.5" fill="#56696f" opacity="0.5"/>
-
-            <g>
-              <path d="M55 440 L95 440 L90 458 L60 458 Z" fill="url(#tipMetal)" stroke="#05080a" stroke-width="0.8"/>
-              <path d="M60 458 L90 458 L84 476 L66 476 Z" fill="url(#tipMetal)" stroke="#05080a" stroke-width="0.8"/>
-              <path d="M66 476 L84 476 L77.5 496 L72.5 496 Z" fill="url(#tipMetal)" stroke="#05080a" stroke-width="0.8"/>
-              <path d="M72.5 496 L77.5 496 L75 506 Z" fill="url(#tipMetal)" stroke="#05080a" stroke-width="0.6"/>
-              <path d="M57 444 L93 444" stroke="#9db0b6" stroke-width="0.8" opacity="0.6"/>
-              <path d="M62 462 L88 462" stroke="#9db0b6" stroke-width="0.8" opacity="0.6"/>
-              <path d="M68 480 L82 480" stroke="#9db0b6" stroke-width="0.7" opacity="0.55"/>
-              <circle cx="75" cy="503" r="1.6" fill="#bcd0d6" opacity="0.5"/>
-            </g>
-          </g>
-
-          <g class="pen-closed-label">
-            <text x="75" y="240" font-family="'Bebas Neue',sans-serif" font-size="9" letter-spacing="4" fill="#9fb4c0" text-anchor="middle" transform="rotate(90 75 240)">SAFESIPS</text>
-          </g>
-
-          <circle cx="75" cy="113" r="4.5" fill="url(#ledGlow)" opacity="0.95">
-            <animate attributeName="opacity" values=".4;1;.4" dur="2s" repeatCount="indefinite"/>
-          </circle>
-          <circle cx="75" cy="113" r="2" fill="#ffd5d8">
-            <animate attributeName="opacity" values=".6;1;.6" dur="2s" repeatCount="indefinite"/>
-          </circle>
-          <circle cx="75" cy="113" r="8" fill="none" stroke="#ff2d3d" stroke-width="1.4" opacity="0.5">
-            <animate attributeName="r" values="5;11;5" dur="2s" repeatCount="indefinite"/>
-            <animate attributeName="opacity" values=".55;0;.55" dur="2s" repeatCount="indefinite"/>
-          </circle>
+    <section class="ch signal" id="signal" data-ch="signal">
+      <div class="copy"><h2 class="big"><span class="ln">The pen glows.</span> <span class="ln">Your phone knows.</span></h2><p>It says “possible signal”, because that’s what it is. Enough reason to leave the glass and get your people.</p><p class="note">Concept screen. Pen alerts aren’t built yet.</p></div>
+    </section>
+    
+<div class="phone" id="phone" data-screen="lock">
+  <div class="ph-body" role="group" aria-label="Mock-up of the SafeSips app">
+    <div class="ph-screen">
+      <div class="ph-lock">
+        <p class="ph-time" aria-hidden="true">00:49</p>
+        <div class="ph-note">
+          <p class="ph-app"><i></i>SafeSips<span>now</span></p>
+          <p class="ph-title">Possible signal</p>
+          <p>Leave this drink. Want us to tell your people?</p>
+          <button type="button" id="tell"><span class="a">Tell Ana and Mia</span><span class="b">Ana and Mia know</span></button>
+        </div>
+        <div class="ph-chat" aria-live="polite">
+          <p class="msg m1"><b>Ana</b>I’m at the bar, coming to you</p>
+          <p class="msg m2"><b>Mia</b>Got your coat. Two minutes</p>
+        </div>
+      </div>
+      <div class="ph-map">
+        <svg viewBox="0 0 300 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="300" height="620" fill="#e9e4f3"/>
+          <path d="M-10 90 120 60 150 190 10 230zM190 40 320 20V150L215 170zM-10 290 90 270 110 400-10 430zM170 240 310 215V330L190 350zM140 430 320 390V520L160 540z" fill="#d9d1ea"/>
+          <path d="M30 470Q80 440 110 480T90 590L10 600z" fill="#cfe3cf"/>
+          <path d="M165-10 175 200 130 300 150 640M-10 255 320 190M-10 450 320 370" fill="none" stroke="#fff" stroke-width="13"/>
+          <path d="M60-10 85 250M240 190 262 640M-10 350 140 330" fill="none" stroke="#fff" stroke-width="6"/>
+          <path d="M-10 560Q120 520 320 580" fill="none" stroke="#a9c4ea" stroke-width="22"/>
+          <circle class="ring" cx="158" cy="282" r="78" fill="#f5b800" fill-opacity=".28" stroke="#e0a400" stroke-width="2.5"/>
+          <circle cx="178" cy="262" r="8" fill="#1f5eff" stroke="#fff" stroke-width="3"/>
+          <g fill="#001F3F"><circle cx="66" cy="180" r="13"/><circle cx="250" cy="420" r="13"/></g>
+          <path d="M66 173v14M59 180h14M250 413v14M243 420h14" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
         </svg>
+        <p class="tag t1">Your circle</p><p class="tag t2">Police</p><p class="tag t3">24/7 pharmacy</p>
+        <p class="ph-sheet">Others see 200 m. Never your exact spot.</p>
       </div>
+    </div>
+  </div>
+  <p class="ph-cap"><span class="c1">Concept screen. Pen alerts aren’t built yet.</span><span class="c2">Illustration of the live app.</span></p>
+</div>
+    <section class="ch app" id="app" data-ch="app">
+      <div class="copy"><h2 class="big"><span class="ln">The app is</span> <span class="ln">already out</span></h2><p>You don’t have to wait for the pen. Today you can share a blurred location, set check-ins that alert your contacts if you miss one, and find help nearby.</p><a class="btn" href="https://app.safesips.org/">Open the app<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a><p class="note">Illustration of the live app.</p></div>
+    </section>
+
+    <section class="ch dawn" id="waitlist" data-ch="dawn">
+      <div class="copy"><h2 class="big"><span class="ln">Everyone</span> <span class="ln">got home</span></h2><p class="lead">Safety shouldn’t be a privilege. It should be something you can have in your pocket.</p></div>
+      <form class="pocket" id="wl" action="mailto:safesipss@gmail.com" method="post" enctype="text/plain" novalidate>
+        <h3>Put one in your pocket</h3>
+        <p>Leave your email and we’ll write when there’s real progress.</p>
+        <div class="fields">
+          <label for="wl-email">Email</label>
+          <input id="wl-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="wl-msg">
+          <label for="wl-name">Name (optional)</label>
+          <input id="wl-name" name="name" type="text" autocomplete="given-name" maxlength="80">
+          <input class="hp" name="botcheck" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+        </div>
+        <button class="btn" type="submit">Join the waitlist</button>
+        <p class="msg-line" id="wl-msg" role="status"></p>
+        <p class="fine">Only for SafeSips updates. Reply to any email to be removed. <a href="/privacy/">Privacy policy</a></p>
+      </form>
+    </section>
+
+    <div class="hud">
+      <p class="clock" id="clock" role="img" aria-label="Time in the story">21:40</p>
+      <p class="go" id="go">Scroll to start the night</p>
+      <button class="sound" id="sound" type="button" aria-pressed="false" aria-label="Turn sound on" data-on="Turn sound on" data-off="Turn sound off"><i></i><i></i><i></i><i></i></button>
+    </div>
+  </div>
+</div>
+
+<section class="band status" id="status">
+  <div class="wrap">
+    <div class="hd"><h2 class="big"><span class="ln">What’s real</span> <span class="ln">right now</span></h2><p>The pen you just watched is a 3D model. Here’s where the actual project stands.</p></div>
+    <dl class="rows"><div class="r0"><dt>The app</dt><dd class="st">Live</dd><dd>Blurred location sharing, check-ins, safety reports, help nearby and first-aid steps. Free, in your browser.</dd></div><div class="r1"><dt>The chemistry</dt><dd class="st">In research</dd><dd>Clean lab samples are the easy part. Real drinks bring sugar, acid, bubbles and colour, and a test has to cope with all of them.</dd></div><div class="r2"><dt>The pen</dt><dd class="st">Not built yet</dd><dd>The design is set. The first working prototype comes after the chemistry holds up in real drinks.</dd></div><div class="r3"><dt>Accuracy</dt><dd class="st">Not measured yet</dd><dd>We’ll publish figures once an independent lab has tested them, false alarms included.</dd></div></dl>
+    <div class="limits"><h3>What it will never do</h3><ul><li>Tell you a drink is safe. No quick test catches every drug at every dose.</li><li>Replace a doctor, a lab or the police.</li><li>Make spiking your job to prevent. The person who does it is responsible, always.</li></ul></div>
+  </div>
+</section>
+
+<section class="band tonight" id="tonight">
+  <div class="wrap">
+    <div class="hd"><h2 class="big"><span class="ln">If it happens</span> <span class="ln">tonight</span></h2><p>You don’t need a pen or an app for any of this.</p>
+      <a class="call" href="tel:112">Call 112<span>Free, anywhere in the EU</span></a></div>
+    <div class="who" id="who">
+      <div class="tabs" role="tablist"><button type="button" role="tab" id="tab0" aria-controls="p0" aria-selected="true">It’s me</button><button type="button" role="tab" id="tab1" aria-controls="p1" aria-selected="false" tabindex="-1">It’s a friend</button></div>
+      <div role="tabpanel" id="p0" aria-labelledby="tab0"><ol id="s0" class="steps"><li><h3>Tell someone right now</h3><p>A friend, the bartender, security. Say “I think my drink was spiked.”</p></li><li><h3>Stay near people and light</h3><p>Don’t go outside alone, and don’t leave with someone you don’t fully trust.</p></li><li><h3>Call 112 if you’re getting worse</h3><p>If you can’t stay awake, can’t move properly or are struggling to breathe, don’t wait.</p></li><li><h3>Ask for a test quickly</h3><p>Some drugs leave the body in under 12 hours. Keep the drink if you can.</p></li></ol></div>
+      <div role="tabpanel" id="p1" aria-labelledby="tab1"><ol id="s1" class="steps"><li><h3>Stay with them</h3><p>Not even a minute alone. Don’t let them leave with someone you don’t both trust.</p></li><li><h3>Call 112 if they’re very drowsy</h3><p>Do the same if they pass out. Lay them on their side and keep talking to them.</p></li><li><h3>Tell the staff</h3><p>Ask them to help, and to keep the drink so it can be tested.</p></li><li><h3>Get them home, or to hospital</h3><p>With someone they trust. Note the time, the place and what they drank.</p></li></ol></div>
+      <p class="fine">General information, not medical advice. <a href="https://www.gov.uk/guidance/spiking-advice-and-support" rel="noopener">Testing window: UK Home Office</a>. <a href="https://app.safesips.org/">More first-aid steps in the app</a>.</p>
     </div>
   </div>
 </section>
 
-<!-- WAVE: hero → problem -->
-<div class="wave-div" style="background:var(--lavender)">
-  <svg viewBox="0 0 1440 72" preserveAspectRatio="none" style="height:72px"><path d="M0,36 C360,72 1080,0 1440,36 L1440,72 L0,72 Z" fill="#001F3F"/></svg>
-</div>
-
-<!-- ═══ THE PROBLEM ═══ -->
-<section id="problem">
-  <div class="deco" aria-hidden="true">
-    <span class="dblob" style="top:-40px;left:-60px;width:480px;height:440px;--blob-c:rgba(255,20,147,.18);--gd:20s;--gx:30px;--gy:18px"></span>
-    <span class="dblob" style="bottom:24px;right:-50px;width:520px;height:460px;--blob-c:rgba(212,175,55,.14);--gd:24s;--gdl:3s;--gx:-26px;--gy:-22px"></span>
-  </div>
-  <div class="prob-inner">
-    <p class="prob-eyebrow reveal">The Reality — Romania 2024</p>
-    <div class="prob-quotes">
-      <div class="prob-q">
-        <p class="prob-q-text"><span class="hl">1 in 3 women</span> knows someone whose drink has been tampered with.</p>
-      </div>
-      <div class="prob-q">
-        <p class="prob-q-text">Drug-facilitated assault is <span class="gd">rising</span> in Romanian clubs and bars — and there's still no affordable solution on the market.</p>
-      </div>
-      <div class="prob-q">
-        <p class="prob-q-text">By the time lab tests confirm what happened, <span class="hl">the moment to act has already passed.</span></p>
-      </div>
-    </div>
-    <div class="prob-divider"></div>
-    <p class="prob-cta-line">We built SafeSips because <strong>5 seconds</strong> can change everything.</p>
+<section class="band faq" id="faq">
+  <div class="wrap">
+    <h2 class="big"><span class="ln">Fair</span> <span class="ln">questions</span></h2>
+    <div class="qs"><details name="faq"><summary>When can I buy one?<i></i></summary><p>Not yet, and we won’t promise a date we can’t keep. People on the waitlist hear first.</p></details><details name="faq"><summary>How accurate is it?<i></i></summary><p>We don’t know yet, and we’d rather say so. We’ll publish the numbers when an independent lab has measured them.</p></details><details name="faq"><summary>If it shows nothing, is my drink safe?<i></i></summary><p>No. It looks for three drugs, not all of them, and a small amount could be missed. If something feels wrong, trust that and leave the drink.</p></details><details name="faq"><summary>Does the app show people where I am?<i></i></summary><p>Not exactly. Other people see a circle about 200 metres wide, placed at random near you. Friends see your exact spot only if you switch that on.</p></details><details name="faq"><summary>I run a club, a festival or a lab. Can we talk?<i></i></summary><p>Please. Write to <a href="mailto:safesipss@gmail.com">safesipss@gmail.com</a>. We’re looking for a lab to test with and venues to learn from.</p></details></div>
   </div>
 </section>
+</main>
 
-<!-- DIVIDER: problem → friends (both navy) — curved white line that echoes
-     the page's wave dividers; drawn as a stroke so it reads on navy-on-navy. -->
-<div class="wave-line" aria-hidden="true">
-  <svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0,40 C400,76 1040,4 1440,40" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
-</div>
-
-<!-- ═══ WHY SAFESIPS ═══ -->
-<section id="friends">
-  <div class="reveal">
-    <div class="tag">Why SafeSips</div>
-    <h2 class="stitle">The <span class="ideal">Ideal</span><br><span class="pk">Party Friend</span></h2>
-    <p class="f-sub">What do you look for in a friend at a party? Someone who keeps you safe, lets you have fun, and never leaves your side.</p>
-  </div>
-  <!-- Right→left marquee. The first 5 cards are the real content; the
-       next 5 (.f-dupe, aria-hidden) are a duplicate so the loop is seamless. -->
-  <div class="f-marquee reveal" tabindex="0" aria-label="Why SafeSips — the ideal party friend">
-    <div class="f-track">
-      <!-- ░░ copy A — real ░░ -->
-      <div class="f-card">
-        <div class="f-icon-wrap">
-          <svg class="f-icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-        </div>
-        <div class="f-title">Makes You Feel Safe</div>
-        <p class="f-desc">Instant drug detection means you can enjoy every single sip without a second thought. SafeSips quietly keeps watch so you don't have to.</p>
-      </div>
-      <div class="f-card">
-        <div class="f-icon-wrap">
-          <svg class="f-icon-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
-        </div>
-        <div class="f-title">Lets You Have Fun</div>
-        <p class="f-desc">No more paranoia or hovering over your glass all night. Just pure, unapologetic fun with the people you came to see.</p>
-      </div>
-      <div class="f-card">
-        <div class="f-icon-wrap">
-          <svg class="f-icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
-        </div>
-        <div class="f-title">Enjoy Your Drinks</div>
-        <p class="f-desc">Verify your drink in seconds and get right back to the dance floor. No buzzkills, no awkward pauses — just living your best night out.</p>
-      </div>
-      <div class="f-card">
-        <div class="f-icon-wrap">
-          <svg class="f-icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-        </div>
-        <div class="f-title">Goes Anywhere With You</div>
-        <p class="f-desc">Slips into your bag or pocket and looks just like an ordinary pen on your desk. Always within reach, never getting in your way.</p>
-      </div>
-      <div class="f-card">
-        <div class="f-icon-wrap">
-          <svg class="f-icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-        </div>
-        <div class="f-title">Reassures You</div>
-        <p class="f-desc">Discreet alerts and instant emergency contacts kick in the moment something feels off — because real peace of mind is priceless.</p>
-      </div>
-      <!-- ░░ copy B — duplicate for the seamless loop ░░ -->
-      <div class="f-card f-dupe" aria-hidden="true">
-        <div class="f-icon-wrap">
-          <svg class="f-icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-        </div>
-        <div class="f-title">Makes You Feel Safe</div>
-        <p class="f-desc">Instant drug detection means you can enjoy every single sip without a second thought. SafeSips quietly keeps watch so you don't have to.</p>
-      </div>
-      <div class="f-card f-dupe" aria-hidden="true">
-        <div class="f-icon-wrap">
-          <svg class="f-icon-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
-        </div>
-        <div class="f-title">Lets You Have Fun</div>
-        <p class="f-desc">No more paranoia or hovering over your glass all night. Just pure, unapologetic fun with the people you came to see.</p>
-      </div>
-      <div class="f-card f-dupe" aria-hidden="true">
-        <div class="f-icon-wrap">
-          <svg class="f-icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
-        </div>
-        <div class="f-title">Enjoy Your Drinks</div>
-        <p class="f-desc">Verify your drink in seconds and get right back to the dance floor. No buzzkills, no awkward pauses — just living your best night out.</p>
-      </div>
-      <div class="f-card f-dupe" aria-hidden="true">
-        <div class="f-icon-wrap">
-          <svg class="f-icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-        </div>
-        <div class="f-title">Goes Anywhere With You</div>
-        <p class="f-desc">Slips into your bag or pocket and looks just like an ordinary pen on your desk. Always within reach, never getting in your way.</p>
-      </div>
-      <div class="f-card f-dupe" aria-hidden="true">
-        <div class="f-icon-wrap">
-          <svg class="f-icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-        </div>
-        <div class="f-title">Reassures You</div>
-        <p class="f-desc">Discreet alerts and instant emergency contacts kick in the moment something feels off — because real peace of mind is priceless.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- WAVE: friends(navy) → stats(pink) -->
-<div class="wave-div" style="background:var(--navy)">
-  <svg viewBox="0 0 1440 64" preserveAspectRatio="none" style="height:64px"><path d="M0,0 C480,64 960,0 1440,48 L1440,64 L0,64 Z" fill="var(--pink)"/></svg>
-</div>
-
-<!-- ═══ STATS ═══ -->
-<section id="stats" style="padding:0;background:var(--pink)">
-  <div class="stats-inner-wrap">
-    <div class="stats-inner reveal">
-      <div class="scard">
-        <div class="snum" data-target="1" data-suffix=" in 3" data-prefix="">0 in 3</div>
-        <div class="slabel">women know someone whose drink has been tampered with</div>
-      </div>
-      <div class="scard">
-        <div class="snum" data-target="5" data-suffix=" sec" data-prefix="&lt; ">&lt; 1 sec</div>
-        <div class="slabel">is all SafeSips needs to tell you if your drink is safe</div>
-      </div>
-      <div class="scard">
-        <div class="snum" data-target="66" data-suffix="%" data-prefix="">0%</div>
-        <div class="slabel">of gender violence victims in Romania are women <em style="font-size:.75em;opacity:.75;font-style:normal">(Centrul Filia, 2021)</em></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- WAVE: stats(pink) → how(lp) -->
-<div class="wave-div" style="background:var(--pink)">
-  <svg viewBox="0 0 1440 64" preserveAspectRatio="none" style="height:64px"><path d="M0,64 C360,0 1080,64 1440,16 L1440,64 Z" fill="var(--lp)"/></svg>
-</div>
-
-<!-- ═══ HOW IT WORKS ═══ -->
-<section id="how" style="background:var(--lp)">
-  <div class="reveal">
-    <div class="tag">The Science, Simplified</div>
-    <h2 class="stitle">HOW IT<br><span class="pk">WORKS</span></h2>
-  </div>
-  <div class="how-grid">
-    <div class="steps-wrap">
-      <div class="steps-line" id="stepsLine"></div>
-      <div class="steps" id="stepsContainer">
-        <div class="step">
-          <div class="snum-b">1</div>
-          <div>
-            <div class="s-h">Dip the Pen</div>
-            <p class="s-p">Discreetly dip the tip of SafeSips into your drink for just 2 seconds. No one around you will even notice.</p>
-          </div>
-        </div>
-        <div class="step">
-          <div class="snum-b">2</div>
-          <div>
-            <div class="s-h">Micro-Sample Flows In</div>
-            <p class="s-p">Three tiny channels inside pull a micro-sample of your drink through the pen — no pumps needed, just natural capillary action.</p>
-          </div>
-        </div>
-        <div class="step">
-          <div class="snum-b">3</div>
-          <div>
-            <div class="s-h">Color Reaction Happens</div>
-            <p class="s-p">If a drug is present, a targeted chemical reaction produces a specific color. A tiny optical sensor reads the result instantly.</p>
-          </div>
-        </div>
-        <div class="step">
-          <div class="snum-b">4</div>
-          <div>
-            <div class="s-h">Instant Alert</div>
-            <p class="s-p">Your phone vibrates in under 5 seconds. Your pre-chosen emergency contacts are ready to be alerted — all automatically, all discreetly.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="how-vis reveal">
-      <!-- Emoji flower garland: positioning wrapper + .fl-bloomed trigger target -->
-      <div class="fl-stage">
-
-        <!-- ░░ FLOWER GARLAND — iOS emoji, blooms in on scroll then gently sways ░░
-             --x/--y position (% of layer), --sz font-size, --rot tilt,
-             --d bloom delay (also desyncs the sway), --sway idle-sway period.
-             Each emoji is wrapped in .fl-em so the sway never fights the bloom. -->
-        <div class="fl-layer" aria-hidden="true">
-          <!-- TOP garland, hugging the card's top edge, flowing left → right -->
-          <span class="fl-flower" style="--x:11%; --y:9%;  --sz:48px; --rot:-15deg; --d:.12s; --sway:3.6s"><span class="fl-em">🌸</span></span>
-          <span class="fl-flower" style="--x:19%; --y:6%;  --sz:34px; --rot:35deg;  --d:.20s; --sway:4.2s"><span class="fl-em">🌿</span></span>
-          <span class="fl-flower" style="--x:28%; --y:10%; --sz:46px; --rot:-8deg;  --d:.28s; --sway:3.3s"><span class="fl-em">🌻</span></span>
-          <span class="fl-flower" style="--x:39%; --y:6%;  --sz:50px; --rot:12deg;  --d:.36s; --sway:3.9s"><span class="fl-em">🌹</span></span>
-          <span class="fl-flower" style="--x:50%; --y:10%; --sz:42px; --rot:-6deg;  --d:.44s; --sway:4.4s"><span class="fl-em">🌷</span></span>
-          <span class="fl-flower" style="--x:61%; --y:6%;  --sz:40px; --rot:14deg;  --d:.52s; --sway:3.5s"><span class="fl-em">🌼</span></span>
-          <span class="fl-flower" style="--x:72%; --y:10%; --sz:44px; --rot:-12deg; --d:.60s; --sway:4.0s"><span class="fl-em">🌺</span></span>
-          <span class="fl-flower" style="--x:84%; --y:9%;  --sz:38px; --rot:16deg;  --d:.68s; --sway:3.7s"><span class="fl-em">🌸</span></span>
-
-          <!-- LEFT cluster (big + fuller), straddling the card's left edge -->
-          <span class="fl-flower" style="--x:11%; --y:21%; --sz:34px; --rot:-25deg; --d:.46s; --sway:4.1s"><span class="fl-em">🌿</span></span>
-          <span class="fl-flower" style="--x:14%; --y:33%; --sz:54px; --rot:8deg;   --d:.54s; --sway:3.4s"><span class="fl-em">🌹</span></span>
-          <span class="fl-flower" style="--x:8%;  --y:45%; --sz:42px; --rot:-18deg; --d:.62s; --sway:3.8s"><span class="fl-em">🌷</span></span>
-          <span class="fl-flower" style="--x:14%; --y:56%; --sz:48px; --rot:-14deg; --d:.70s; --sway:4.3s"><span class="fl-em">🌺</span></span>
-          <span class="fl-flower" style="--x:8%;  --y:66%; --sz:38px; --rot:20deg;  --d:.78s; --sway:3.6s"><span class="fl-em">🌼</span></span>
-          <span class="fl-flower" style="--x:15%; --y:77%; --sz:50px; --rot:-6deg;  --d:.86s; --sway:3.9s"><span class="fl-em">🌻</span></span>
-          <span class="fl-flower" style="--x:9%;  --y:87%; --sz:40px; --rot:12deg;  --d:.94s; --sway:3.3s"><span class="fl-em">🌸</span></span>
-
-          <!-- BOTTOM garland, hugging the lower edge (matched to the top spacing) -->
-          <span class="fl-flower" style="--x:25%; --y:90%; --sz:38px; --rot:10deg;  --d:.98s; --sway:4.0s"><span class="fl-em">🌸</span></span>
-          <span class="fl-flower" style="--x:39%; --y:92%; --sz:36px; --rot:-8deg;  --d:1.04s; --sway:3.5s"><span class="fl-em">🌷</span></span>
-          <span class="fl-flower" style="--x:53%; --y:91%; --sz:34px; --rot:12deg;  --d:1.10s; --sway:4.2s"><span class="fl-em">🌼</span></span>
-          <span class="fl-flower" style="--x:67%; --y:92%; --sz:40px; --rot:-10deg; --d:1.16s; --sway:3.7s"><span class="fl-em">🌺</span></span>
-          <span class="fl-flower" style="--x:82%; --y:90%; --sz:36px; --rot:18deg;  --d:1.22s; --sway:4.1s"><span class="fl-em">🌸</span></span>
-
-          <!-- RIGHT edge accents (fuller — balances the left cluster) -->
-          <span class="fl-flower" style="--x:95%; --y:15%; --sz:36px; --rot:-14deg; --d:.70s; --sway:3.6s"><span class="fl-em">🌸</span></span>
-          <span class="fl-flower" style="--x:93%; --y:28%; --sz:32px; --rot:25deg;  --d:.64s; --sway:4.4s"><span class="fl-em">🌿</span></span>
-          <span class="fl-flower" style="--x:92%; --y:35%; --sz:34px; --rot:14deg;  --d:.76s; --sway:3.9s"><span class="fl-em">🌹</span></span>
-          <span class="fl-flower" style="--x:95%; --y:42%; --sz:40px; --rot:8deg;   --d:.72s; --sway:3.4s"><span class="fl-em">🌼</span></span>
-          <span class="fl-flower" style="--x:96%; --y:51%; --sz:38px; --rot:-10deg; --d:.86s; --sway:4.2s"><span class="fl-em">🌷</span></span>
-          <span class="fl-flower" style="--x:94%; --y:60%; --sz:42px; --rot:-12deg; --d:.82s; --sway:3.8s"><span class="fl-em">🌺</span></span>
-          <span class="fl-flower" style="--x:92%; --y:68%; --sz:34px; --rot:16deg;  --d:.94s; --sway:3.5s"><span class="fl-em">🌸</span></span>
-          <span class="fl-flower" style="--x:94%; --y:74%; --sz:38px; --rot:14deg;  --d:.90s; --sway:4.1s"><span class="fl-em">🌷</span></span>
-          <span class="fl-flower" style="--x:90%; --y:86%; --sz:34px; --rot:-18deg; --d:.98s; --sway:3.5s"><span class="fl-em">🌼</span></span>
-        </div>
-
-      <div class="ch-card">
-        <div class="ch-title">3-Channel Sensor System</div>
-        <div class="ch-subtitle">Each channel targets a different drug class</div>
-        <div class="ch-row">
-          <div class="ch-dot" style="background:#c9a200;box-shadow:0 0 10px rgba(201,162,0,.55)"></div>
-          <div style="flex:1">
-            <div class="ch-lbl">GHB</div>
-            <div class="ch-sub-lbl">Gamma-hydroxybutyrate · NAD+ reaction</div>
-          </div>
-          <div class="ch-badge" style="background:#c9a200">YELLOW</div>
-        </div>
-        <div class="ch-row">
-          <div class="ch-dot" style="background:#4a90d9;box-shadow:0 0 10px rgba(74,144,217,.55)"></div>
-          <div style="flex:1">
-            <div class="ch-lbl">Ketamine</div>
-            <div class="ch-sub-lbl">Simon's reagent · blue signal</div>
-          </div>
-          <div class="ch-badge" style="background:#4a90d9">BLUE</div>
-        </div>
-        <div class="ch-row">
-          <div class="ch-dot" style="background:#9B3A8C;box-shadow:0 0 10px rgba(155,58,140,.55)"></div>
-          <div style="flex:1">
-            <div class="ch-lbl">Rohypnol</div>
-            <div class="ch-sub-lbl">Benzodiazepines · Zimmermann reaction</div>
-          </div>
-          <div class="ch-badge" style="background:#9B3A8C">PURPLE</div>
-        </div>
-        <div class="ch-foot">
-          <div class="ch-foot-item">
-            <div class="ch-check"><svg viewBox="0 0 12 12" aria-hidden="true"><polyline points="2,6 5,9 10,3"/></svg></div>
-            Results in under <strong>5 seconds</strong>
-          </div>
-          <div class="ch-foot-item">
-            <div class="ch-check"><svg viewBox="0 0 12 12" aria-hidden="true"><polyline points="2,6 5,9 10,3"/></svg></div>
-            Very low false-positive rate (&lt;0.2%)
-          </div>
-          <div class="ch-foot-item">
-            <div class="ch-check"><svg viewBox="0 0 12 12" aria-hidden="true"><polyline points="2,6 5,9 10,3"/></svg></div>
-            Works in water, beer, wine, cocktails
-          </div>
-        </div>
-      </div>
-      </div><!-- /.fl-stage -->
-    </div>
-  </div>
-</section>
-
-<!-- WAVE: how(lp) → app(lavender) -->
-<div class="wave-div" style="background:var(--lp)">
-  <svg viewBox="0 0 1440 64" preserveAspectRatio="none" style="height:64px"><path d="M0,32 C480,64 960,0 1440,32 L1440,64 L0,64 Z" fill="var(--lavender)"/></svg>
-</div>
-
-<!-- ═══ THE APP ═══ -->
-<section id="app" style="background:var(--lavender)">
-  <div class="reveal">
-    <div class="tag">The App</div>
-    <h2 class="stitle">ALWAYS<br><span class="pk">CONNECTED</span></h2>
-  </div>
-  <div class="app-grid">
-    <div class="app-feats reveal">
-      <div class="a-feat">
-        <div class="a-icon">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-        </div>
-        <div>
-          <div class="a-h">Instant Notification</div>
-          <p class="a-p">The moment a drug is detected, your phone vibrates with an immediate silent alert — no manual action needed.</p>
-        </div>
-      </div>
-      <div class="a-feat">
-        <div class="a-icon">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-        </div>
-        <div>
-          <div class="a-h">Emergency Contacts</div>
-          <p class="a-p">Pre-selected trusted contacts are automatically notified with your general location — they know before you even have to ask.</p>
-        </div>
-      </div>
-      <div class="a-feat">
-        <div class="a-icon">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
-        </div>
-        <div>
-          <div class="a-h">Community Safety Map</div>
-          <p class="a-p">Incident areas are anonymously flagged on a live map. Women nearby get a heads-up to stay aware — no identity ever shared.</p>
-        </div>
-      </div>
-      <div class="a-feat">
-        <div class="a-icon">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-        </div>
-        <div>
-          <div class="a-h">100% Anonymous</div>
-          <p class="a-p">Your identity is never shared. All community reports are fully anonymous. Only your chosen contacts ever see personal alerts.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="phone-wrap reveal">
-      <div class="phone" role="img" aria-label="SafeSips app showing an alert and live map">
-        <div class="ph-notch"></div>
-        <div class="ph-screen">
-          <div class="ph-hdr-row">
-            <div class="ph-hdr">SAFESIPS</div>
-            <div class="ph-status-dots">
-              <span style="background:rgba(255,255,255,.28)"></span>
-              <span style="background:rgba(255,255,255,.28)"></span>
-              <span style="background:#22c55e;box-shadow:0 0 6px rgba(34,197,94,.8)"></span>
-            </div>
-          </div>
-          <div class="ph-alert">
-            <div class="ph-alert-top">
-              <div class="ph-alert-icon">!</div>
-              <div class="ph-at">SafeSips Alert</div>
-            </div>
-            <div class="ph-ab">Substance detected in your drink. Stay safe — your contacts are being notified now.</div>
-          </div>
-          <div class="ph-map">
-            <div class="map-grid"></div>
-            <div class="map-road-h"></div>
-            <div class="map-road-v"></div>
-            <div class="map-ring"></div>
-            <div class="map-ring2"></div>
-            <div class="map-pin"></div>
-            <div class="map-label">Incident area · Anonymous</div>
-          </div>
-          <div class="ph-contacts">
-            <div class="cchip"><div class="cdot" style="background:#FF1493">A</div>Ana · Notified</div>
-            <div class="cchip"><div class="cdot" style="background:#9B3A8C">M</div>Mia · En route</div>
-          </div>
-          <div class="ph-bottom-nav">
-            <div class="ph-nav-item active">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-              <span>Home</span>
-            </div>
-            <div class="ph-nav-item">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
-              <span>Map</span>
-            </div>
-            <div class="ph-nav-item">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
-              <span>Contacts</span>
-            </div>
-            <div class="ph-nav-item">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
-              <span>Settings</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- WAVE: app(lavender) → cta(pink) -->
-<div class="wave-div" style="background:var(--lavender)">
-  <svg viewBox="0 0 1440 64" preserveAspectRatio="none" style="height:64px"><path d="M0,16 C360,64 1080,0 1440,48 L1440,64 L0,64 Z" fill="var(--pink)"/></svg>
-</div>
-
-<!-- ═══ CTA ═══ -->
-<section id="cta" style="background:var(--pink)">
-  <div class="deco" aria-hidden="true">
-    <span class="bub" style="--bl:10%;--bs:20px;--bd:15s;--rise:-520px;--bx:24px;--bo:.5"></span>
-    <span class="bub" style="--bl:24%;--bs:13px;--bd:19s;--bdl:4s;--rise:-560px;--bx:-16px;--bo:.42"></span>
-    <span class="bub" style="--bl:74%;--bs:18px;--bd:17s;--bdl:6s;--rise:-540px;--bx:18px;--bo:.5"></span>
-    <span class="bub" style="--bl:90%;--bs:14px;--bd:21s;--bdl:2s;--rise:-580px;--bx:-20px;--bo:.44"></span>
-    <span class="tw" style="top:20%;left:16%;--ts:19px;--tw-c:#fff;--td:3.6s;--to:.9">✦</span>
-    <span class="tw" style="top:24%;right:18%;--ts:16px;--tw-c:#fff;--td:4.2s;--tdl:1s;--to:.8">✧</span>
-    <span class="tw" style="bottom:24%;left:24%;--ts:17px;--tw-c:#fff;--td:3.9s;--tdl:1.8s;--to:.85">✦</span>
-    <span class="tw" style="bottom:28%;right:22%;--ts:15px;--tw-c:#fff;--td:4.4s;--tdl:.6s;--to:.8">✦</span>
-  </div>
-  <div class="cta-bg-text" aria-hidden="true">SAFE</div>
-  <div class="reveal">
-    <h2 class="stitle">SAFETY IN<br>YOUR POCKET</h2>
-    <p class="cta-sub">In the end, safety shouldn't be a privilege. It should be something you carry everywhere, every night out.</p>
-    <button class="btn-cta js-waitlist">Join the Waitlist ✦</button>
-    <p class="cta-note">Be the first to know when SafeSips launches in Romania</p>
-  </div>
-</section>
-
-<!-- WAVE: cta(pink) → footer(navy) -->
-<div class="wave-div" style="background:var(--pink)">
-  <svg viewBox="0 0 1440 56" preserveAspectRatio="none" style="height:56px"><path d="M0,28 C480,0 960,56 1440,28 L1440,56 L0,56 Z" fill="var(--navy)"/></svg>
-</div>
-
-<!-- FOOTER -->
-<footer>
-  <div class="footer-inner">
-    <div class="footer-top">
-      <div class="footer-brand">
-        <a href="#" class="nav-logo">Safe<span>Sips</span></a>
-        <p>A discreet pen that keeps you safe at parties. Designed in Bucharest, for everyone.</p>
-        <p class="footer-ro">„Pentru că siguranța nu ar trebui să fie un privilegiu."</p>
-      </div>
-      <div class="footer-links">
-        <div class="footer-col">
-          <h4>Product</h4>
-          <a href="#how">How it Works</a>
-          <a href="#app">The App</a>
-          <a href="#cta">Get Notified</a>
-        </div>
-        <div class="footer-col">
-          <h4>About</h4>
-          <a href="#problem">The Problem</a>
-          <a href="#friends">Why SafeSips</a>
-          <a href="#">Research Paper</a>
-        </div>
-        <div class="footer-col">
-          <h4>Legal</h4>
-          <button type="button" class="footer-link-btn js-legal" data-legal="privacy">Privacy Policy</button>
-          <button type="button" class="footer-link-btn js-legal" data-legal="terms">Terms of Service</button>
-        </div>
-        <div class="footer-col">
-          <h4>Contact</h4>
-          <a href="https://www.instagram.com/safesipss/" target="_blank" rel="noopener noreferrer">Instagram</a>
-          <a href="mailto:safesipss@gmail.com">safesipss@gmail.com</a>
-          <a href="mailto:jamld2135@gmail.com">Email Us</a>
-        </div>
-      </div>
-    </div>
-    <p class="footer-emergency"><strong>SafeSips is not an emergency service.</strong> In an emergency, call <strong>112</strong> (Romania) or your local emergency number.</p>
-    <div class="footer-bottom">
-      <p>© 2026 <span>SafeSips</span> · Your best party friend · Made with care for Romania</p>
-      <span class="footer-credits">Research · ICHB Bucharest</span>
-    </div>
+<footer class="foot">
+  <a class="foot-logo" href="/" aria-label="SafeSips"><svg viewBox="0 0 712 710" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M 510.5 4.7 C 411.3 13.3 382 17.5 375 24.2 C 362.3 36.4 365 52.8 381.4 62.7 C 387.9 66.7 388.1 73.5 384.9 149 C 382.6 201.5 384.8 332.8 388.1 345.3 C 392.2 360.7 413.7 366.4 425.3 355.2 C 432.7 348.1 433.2 345.7 432 320 C 429.4 264.1 428.3 222.9 428.9 212.4 C 429 210.9 436.1 208.8 455 204.5 C 478.6 199.1 483.5 196.4 486.1 186.8 C 491.4 167.1 477.4 154 454.9 157.6 C 439.3 160.1 431.7 161 431.2 160.5 C 429.6 158.9 434.5 60 436.2 58.9 C 436.8 58.5 439.7 58 442.6 57.6 C 455 56.2 488 52.9 510.4 51 C 524.2 49.8 535.8 48.3 537.8 47.4 C 539.7 46.6 541.3 46 541.4 46 C 541.5 46 541.4 48.7 541.2 52 C 540.6 60.3 542.9 66.1 549.3 72.2 C 554.3 77 554.3 77 552.1 93.2 C 550.9 102.2 548.6 121.4 547 136 C 545.4 150.6 543.3 167.9 542.4 174.5 C 537.9 207.8 539.5 277.4 545.1 294.4 C 566.4 358.4 623.8 352.6 695.6 279.2 C 711.1 263.3 712.2 251.5 699.3 239.8 C 686.9 228.7 679.4 231.4 653.5 255.9 C 623 285 599 297.4 591.9 288 C 588.2 283.1 585.8 267.3 585.3 243.4 C 584.6 214.3 582.1 217.7 611 208.6 C 636.1 200.6 641 196.4 641 183.1 C 640.9 162.8 625 155.2 599.7 163.5 C 595.4 164.9 591.7 166 591.4 166 C 589.9 166 599.9 79.2 602 74.3 C 603.2 71.4 606.7 70.5 629.1 67.5 C 667.1 62.5 669.7 61.6 675.3 51 C 684.4 33.6 672.9 19.4 650 19.7 C 631.1 19.9 569.1 28.6 556.4 32.9 C 551.3 34.6 551.3 34.6 551.3 29 C 551.2 8.4 540.5 2.1 510.5 4.7 M 117.5 26 C 51 38 -4.9 108.9 5.5 168.3 C 12.3 207.3 35.9 229 94.5 250 C 138 265.6 148.6 274.7 136.8 286 C 128.4 294 115.8 296 97.9 292 C 79 287.8 71.1 289.8 64.6 300.4 C 56.3 313.8 62.2 328.1 78.6 334.3 C 155.3 363.4 223 288.8 168 236 C 155.9 224.4 143.9 218.3 107.5 205 C 96.5 201 84 196 79.7 193.9 C 43.3 175.6 41.3 137.8 74.8 101.9 C 100.1 74.9 126 66.5 157.9 74.9 C 178.8 80.4 187.3 77.1 193.4 60.8 C 201.9 38.5 158.5 18.7 117.5 26 M 289.5 34.3 C 278.3 38.1 271.1 44.2 262.6 57.2 C 234.5 100.5 205.6 202.9 197 289.9 C 193.9 322 198.9 333.9 215.5 334 C 230.4 334 235.4 327.7 237.6 306.2 C 238.4 298.6 239.2 291.6 239.4 290.5 C 239.7 289.4 239.9 287.9 239.9 287.2 C 240.2 281.9 319.8 274.5 324.6 279.3 C 325 279.7 325.2 289.2 325.1 300.5 C 324.9 318.8 325.1 321.4 326.8 325.2 C 335.3 344.2 360.9 341 365.3 320.4 C 368.7 304.2 366.3 233.9 360.9 192 C 345.5 71.4 323.6 23 289.5 34.3 M 294.3 85.8 C 286.5 90.8 261.2 166.9 250.5 217.3 C 245.2 242.6 241.7 240.2 279.5 237 C 285.6 236.5 297.1 236.1 305.2 236.1 C 323.1 236 323 236 323 230.4 C 323 221.2 317.6 178.7 313.5 155 C 305.7 110.7 298.2 83.4 294.3 85.8 M 330.9 359.3 C 322.7 362.4 318.1 367.6 316 376.2 C 314.8 381 314.8 381.2 318.4 395.5 C 320.7 404.4 322.1 437.6 326.4 586.5 C 329.6 695.4 329.3 690.8 335.2 697.6 C 344.3 708 358.7 708.1 368.9 697.8 C 375.3 691.5 375.3 690.9 374.6 642.6 L 374 599.7 382.2 592.2 C 421.1 556.8 442.8 526.9 453.9 493.5 C 474.4 431.6 448.6 378.9 390.6 364 C 372.6 359.4 337.8 356.7 330.9 359.3 M 168.5 370.5 C 95.3 383.8 38.8 466.2 61 527.3 C 72.7 559.2 94.3 576.1 147 594.5 C 191.9 610.2 202.9 621.8 183.9 633.6 C 174.3 639.6 165.3 640 145.5 635.4 C 128.2 631.4 116.5 637.3 113 651.9 C 108.4 671 130.5 685.1 165.1 685.1 C 228.5 685 262.4 623.5 221.7 582.5 C 207.4 568.1 196.2 562.4 151.5 546.4 C 104.9 529.8 91.5 504.2 110.5 468.2 C 131.5 428.5 170.5 408.8 208.2 418.9 C 228.9 424.4 236.8 422.2 243.6 408.8 C 256.3 383.9 213.8 362.2 168.5 370.5 M 583.2 370.6 C 515 382 457.1 461.5 473.9 520.7 C 482.9 552.7 506.1 574.1 548.5 589.5 C 554 591.5 563.5 595 569.5 597.2 C 606.9 610.8 616.5 622.2 600.1 633.1 C 591.2 639 580.7 639.8 563.8 636.1 C 545.8 632.2 538.4 634 531.5 644 C 522.7 656.8 529.2 672.4 546.2 679 C 621.6 708 689.5 632.4 634.9 580.4 C 621.8 567.9 610.6 562.4 565.5 546.1 C 516 528.2 504.1 497.1 531.7 458.1 C 556.2 423.5 593.1 408.3 625.2 419.5 C 641.1 425 652.2 421.4 658.7 408.6 C 671.4 383.6 630.1 362.7 583.2 370.6 M 275 379.6 C 261.5 385.5 261.4 385.6 256.8 465 C 254.9 497.2 254.9 651.9 256.8 657.3 C 262.2 672.4 284.3 675.8 295.1 663.1 C 301 656.3 301 656.6 301 593.4 C 301 534.6 301.9 492.8 304.2 445 C 306.4 398.7 306.1 393.4 300.6 385.6 C 295.8 379 283.2 376 275 379.6 M 368.3 408.7 C 367.5 410.9 370.9 533.1 371.9 534.8 C 373.3 537.4 384 525.7 393.2 511.5 C 419.4 471 421.6 434.8 398.8 418.1 C 389.9 411.5 369.6 405.3 368.3 408.7"/></svg></a>
+  <div class="foot-main">
+    <p class="foot-line">Your night stays yours.</p>
+    <nav aria-label="Footer">
+      <a href="https://app.safesips.org/">The app</a>
+      <a href="https://www.instagram.com/safesipss/" rel="noopener">Instagram</a>
+      <a href="mailto:safesipss@gmail.com">safesipss@gmail.com</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/terms/">Terms</a>
+    </nav>
+    <p><strong>SafeSips is not an emergency service. In an emergency, call <a href="tel:112">112</a>.</strong> SafeSips is a screening concept in development. It is not a medical or forensic test, and a negative result can’t rule out every substance or amount.</p>
+    <p>© 2026 SafeSips. Research from ICHB, Bucharest.</p>
   </div>
 </footer>
-
-<!-- ═══ WAITLIST MODAL ═══ -->
-<div id="waitlist" class="wl-backdrop" aria-hidden="true">
-  <div class="wl-card" role="dialog" aria-modal="true" aria-labelledby="wlTitle">
-    <button class="wl-close" id="wlClose" aria-label="Close">&times;</button>
-    <div class="wl-tag">Join the Waitlist</div>
-    <h2 class="wl-title" id="wlTitle">BE FIRST<br><span>TO KNOW</span></h2>
-    <p class="wl-sub">Drop your email and we'll let you know the moment SafeSips launches — plus early access and progress updates.</p>
-
-    <form id="wlForm" novalidate>
-      <input type="text" id="wlName" name="name" placeholder="Your name (optional)" autocomplete="name">
-      <input type="email" id="wlEmail" name="email" placeholder="you@email.com" autocomplete="email" required>
-      <!-- honeypot: hidden from humans, bots tend to fill it (avoid name=company — browsers autofill it) -->
-      <input type="text" id="wlBotcheck" name="botcheck" class="wl-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <button type="submit" class="wl-submit" id="wlSubmit">Join the Waitlist ✦</button>
-      <p class="wl-msg" id="wlMsg" role="status" aria-live="polite"></p>
-    </form>
-
-    <p class="wl-fine">We only use your email to update you about SafeSips. See our <button type="button" class="js-legal" data-legal="privacy">Privacy Policy</button>. No spam — unsubscribe anytime by replying.</p>
-  </div>
-</div>
-
-<!-- ═══ LEGAL MODALS ═══ -->
-<div id="legalPrivacy" class="wl-backdrop" aria-hidden="true">
-  <div class="wl-card" role="dialog" aria-modal="true" aria-labelledby="legalPrivacyTitle">
-    <button class="wl-close js-legal-close" aria-label="Close">&times;</button>
-    <div class="wl-tag">Legal</div>
-    <h2 class="wl-title" id="legalPrivacyTitle">PRIVACY<br><span>POLICY</span></h2>
-    <div class="legal-body" id="legalPrivacyBody"></div>
-    <p class="wl-fine">Draft summary for transparency. Review with qualified counsel before relying on this for compliance.</p>
-  </div>
-</div>
-<div id="legalTerms" class="wl-backdrop" aria-hidden="true">
-  <div class="wl-card" role="dialog" aria-modal="true" aria-labelledby="legalTermsTitle">
-    <button class="wl-close js-legal-close" aria-label="Close">&times;</button>
-    <div class="wl-tag">Legal</div>
-    <h2 class="wl-title" id="legalTermsTitle">TERMS OF<br><span>SERVICE</span></h2>
-    <div class="legal-body" id="legalTermsBody"></div>
-    <p class="wl-fine">Draft summary — not legal advice. Consult qualified counsel before launch.</p>
-  </div>
-</div>
-
-<script>
-// Nav scroll shadow
-const nb = document.getElementById('navbar');
-window.addEventListener('scroll', () => nb.classList.toggle('scrolled', scrollY > 20), { passive: true });
-
-// Hamburger
-const hbg = document.getElementById('hbg');
-const mm  = document.getElementById('mobMenu');
-hbg.addEventListener('click', () => { hbg.classList.toggle('open'); mm.classList.toggle('open'); });
-mm.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { hbg.classList.remove('open'); mm.classList.remove('open'); }));
-
-// Smooth-scroll all anchors
-document.querySelectorAll('a[href^="#"]').forEach(a => {
-  a.addEventListener('click', e => {
-    const href = a.getAttribute('href');
-    if (href === '#') return;
-    const t = document.querySelector(href);
-    if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); }
-  });
-});
-
-// Generic scroll reveal
-const ro = new IntersectionObserver(entries => {
-  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); ro.unobserve(e.target); } });
-}, { threshold: 0.12 });
-document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
-
-// HOW IT WORKS — sakura bloom trigger (play-once). Adds .fl-bloomed to the
-// wrapper; CSS animation-delays drive the staged frames. Reduced-motion in CSS.
-const flStage = document.querySelector('.how-vis .fl-stage');
-if (flStage) {
-  new IntersectionObserver(([e], obs) => {
-    if (e.isIntersecting) {
-      flStage.classList.add('fl-bloomed');
-      obs.unobserve(e.target);
-    }
-  }, { threshold: 0.2 }).observe(flStage);
-}
-
-// Problem quotes stagger
-const probQuotes = document.querySelectorAll('.prob-q');
-if (probQuotes.length) {
-  new IntersectionObserver(([e]) => {
-    if (e.isIntersecting) {
-      probQuotes.forEach((q, i) => setTimeout(() => q.classList.add('visible'), i * 230));
-    }
-  }, { threshold: 0.2 }).observe(probQuotes[0].parentElement);
-}
-
-// Steps stagger + animated line
-const stepsContainer = document.getElementById('stepsContainer');
-const stepsLine = document.getElementById('stepsLine');
-if (stepsContainer) {
-  const stepItems = stepsContainer.querySelectorAll('.step');
-  // Set line height based on step layout
-  const setLineHeight = () => {
-    if (stepsLine && stepItems.length) {
-      const wrapRect = stepsContainer.getBoundingClientRect();
-      const lastStep = stepItems[stepItems.length - 1];
-      const lastRect = lastStep.getBoundingClientRect();
-      const h = lastRect.top - wrapRect.top + 26;
-      stepsLine.style.height = Math.max(h, 200) + 'px';
-    }
-  };
-  setLineHeight();
-  window.addEventListener('resize', setLineHeight, { passive: true });
-
-  new IntersectionObserver(([e]) => {
-    if (e.isIntersecting) {
-      if (stepsLine) stepsLine.classList.add('drawn');
-      stepItems.forEach((s, i) => setTimeout(() => s.classList.add('visible'), i * 210));
-    }
-  }, { threshold: 0.15 }).observe(stepsContainer);
-}
-
-// WHY SAFESIPS — right→left marquee, driven by requestAnimationFrame.
-// Driving the transform ourselves (instead of a CSS keyframe loop paused via
-// animation-play-state) means the on-screen position is always the exact
-// value we set, so pausing on hover holds dead still — no compositor/main-
-// thread split, no few-pixel snap-back. Loops seamlessly by wrapping the
-// offset at one copy width (half the doubled track).
-(function () {
-  const marquee = document.querySelector('.f-marquee');
-  if (!marquee) return;
-  const track = marquee.querySelector('.f-track');
-  if (!track) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; // CSS shows a static wrapped row
-
-  const SPEED = 52; // px/sec — keeps the previous gentle pace
-  let copyW = track.scrollWidth / 2;
-  const remeasure = () => { copyW = track.scrollWidth / 2; };
-  if (window.ResizeObserver) new ResizeObserver(remeasure).observe(track);
-  window.addEventListener('resize', remeasure, { passive: true });
-  window.addEventListener('load', remeasure); // re-measure once webfonts settle
-
-  let offset = 0, paused = false, last = null;
-  function frame(now) {
-    if (last !== null && !paused && copyW > 0) {
-      const dt = Math.min((now - last) / 1000, 0.05); // clamp: no leap after a hidden tab
-      offset = (offset + SPEED * dt) % copyW;
-      track.style.transform = 'translateX(' + (-offset) + 'px)';
-    }
-    last = now;
-    requestAnimationFrame(frame);
-  }
-  requestAnimationFrame(frame);
-
-  const pause  = () => { paused = true; };
-  const resume = () => { paused = false; };
-  marquee.addEventListener('mouseenter', pause);
-  marquee.addEventListener('mouseleave', resume);
-  marquee.addEventListener('focusin',  pause);
-  marquee.addEventListener('focusout', resume);
-})();
-
-// Stats counter animation
-const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-function animateCounter(el) {
-  const target = parseInt(el.dataset.target, 10);
-  const prefix = el.dataset.prefix || '';
-  const suffix = el.dataset.suffix || '';
-
-  if (prefersReduced) {
-    el.textContent = prefix + target + suffix;
-    return;
-  }
-
-  const duration = 1800;
-  const start = performance.now();
-  function step(now) {
-    const t = Math.min((now - start) / duration, 1);
-    const eased = 1 - Math.pow(1 - t, 3);
-    el.textContent = prefix + Math.round(eased * target) + suffix;
-    if (t < 1) requestAnimationFrame(step);
-  }
-  requestAnimationFrame(step);
-}
-
-const statsSection = document.getElementById('stats');
-let statsAnimated = false;
-if (statsSection) {
-  new IntersectionObserver(([e]) => {
-    if (e.isIntersecting && !statsAnimated) {
-      statsAnimated = true;
-      document.querySelectorAll('.snum[data-target]').forEach(animateCounter);
-    }
-  }, { threshold: 0.3 }).observe(statsSection);
-}
-
-/* ════════════════════════════════════════════════════════════════
-   WAITLIST — captures an email and subscribes via a Google Apps
-   Script web app that stores it in a Sheet and sends a welcome email
-   from jamld2135@gmail.com. See waitlist.apps-script.gs for the
-   backend + deployment steps. Paste the deployed /exec URL below.
-   ════════════════════════════════════════════════════════════════ */
-(function () {
-  // Set this to your Apps Script Web App URL (ends with /exec), or define
-  // window.SAFESIPS_WAITLIST_URL before this script runs.
-  const WAITLIST_ENDPOINT = (typeof window.SAFESIPS_WAITLIST_URL === 'string' && window.SAFESIPS_WAITLIST_URL)
-    || 'https://script.google.com/macros/s/AKfycbxEGsTfaIwHhpXDzZbQpZ8_Ww67zPRc3GaCGopwR6NB4LyEA2Mq0Zqdr6KbIRmd5m8a/exec';
-
-  const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  const backdrop = document.getElementById('waitlist');
-  const closeBtn = document.getElementById('wlClose');
-  const form = document.getElementById('wlForm');
-  const nameEl = document.getElementById('wlName');
-  const emailEl = document.getElementById('wlEmail');
-  const honeypot = document.getElementById('wlBotcheck');
-  const submitBtn = document.getElementById('wlSubmit');
-  const msgEl = document.getElementById('wlMsg');
-  let lastFocus = null;
-
-  function setMsg(text, kind) {
-    msgEl.textContent = text || '';
-    msgEl.className = 'wl-msg' + (kind ? ' ' + kind : '');
-  }
-
-  function open(e) {
-    if (e) e.preventDefault();
-    lastFocus = document.activeElement;
-    // close the mobile menu if it happens to be open
-    if (mm && mm.classList.contains('open')) { hbg.classList.remove('open'); mm.classList.remove('open'); }
-    backdrop.classList.add('open');
-    backdrop.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-    setMsg('');
-    emailEl.classList.remove('invalid');
-    submitBtn.disabled = false;
-    submitBtn.textContent = 'Join the Waitlist ✦';
-    setTimeout(() => emailEl.focus(), 60);
-  }
-  function close() {
-    backdrop.classList.remove('open');
-    backdrop.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-    if (lastFocus && lastFocus.focus) lastFocus.focus();
-  }
-
-  document.querySelectorAll('.js-waitlist').forEach((b) => b.addEventListener('click', open));
-  closeBtn.addEventListener('click', close);
-  backdrop.addEventListener('click', (e) => { if (e.target === backdrop) close(); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && backdrop.classList.contains('open')) close(); });
-
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const email = emailEl.value.trim();
-    const name = nameEl.value.trim();
-
-    if (!EMAIL_RE.test(email)) {
-      emailEl.classList.add('invalid');
-      setMsg('Please enter a valid email address.', 'error');
-      emailEl.focus();
-      return;
-    }
-    emailEl.classList.remove('invalid');
-
-    // Honeypot filled => almost certainly a bot. Pretend success, send nothing.
-    if (honeypot && honeypot.value.trim() !== '') { setMsg("You're on the list!", 'success'); return; }
-
-    // Not configured yet: keep the UX graceful instead of erroring.
-    if (WAITLIST_ENDPOINT.indexOf('PASTE_YOUR') !== -1) {
-      setMsg("Thanks! Our waitlist opens shortly — please check back soon.", 'success');
-      return;
-    }
-
-    submitBtn.disabled = true;
-    submitBtn.textContent = 'Joining…';
-    setMsg('');
-
-    const payload = {
-      email,
-      name,
-      source: 'safesips-website',
-      ua: navigator.userAgent,
-      botcheck: honeypot ? honeypot.value : ''
-    };
-    let result;
-    try {
-      // No custom headers => "simple" request => no CORS preflight.
-      const res = await fetch(WAITLIST_ENDPOINT, { method: 'POST', body: JSON.stringify(payload) });
-      if (!res.ok) {
-        submitBtn.disabled = false;
-        submitBtn.textContent = 'Join the Waitlist ✦';
-        setMsg(
-          res.status === 401
-            ? 'Sign-up is temporarily unavailable. Please email jamld2135@gmail.com and we will add you manually.'
-            : 'Something went wrong. Please try again.',
-          'error'
-        );
-        return;
-      }
-      result = await res.json();
-    } catch (err) {
-      submitBtn.disabled = false;
-      submitBtn.textContent = 'Join the Waitlist ✦';
-      setMsg('Could not reach the waitlist server. Check your connection and try again.', 'error');
-      return;
-    }
-
-    if (result && result.ok) {
-      if (result.alreadySubscribed) {
-        setMsg("You're already on the list — thanks! 🩷", 'success');
-      } else if (result.emailSent === false) {
-        setMsg("You're on the list! 🩷 (Your welcome email may take a moment.)", 'success');
-      } else {
-        setMsg("You're in! Check your inbox for a welcome email. 🩷", 'success');
-      }
-      form.reset();
-      submitBtn.textContent = 'Joined ✓';
-      setTimeout(() => { if (backdrop.classList.contains('open')) close(); }, 2600);
-    } else {
-      submitBtn.disabled = false;
-      submitBtn.textContent = 'Join the Waitlist ✦';
-      setMsg('Something went wrong. Please try again.', 'error');
-    }
-  });
-})();
-</script>
-
-<script>
-/* Legal — Privacy Policy & Terms (draft summaries) */
-(function () {
-  const PRIVACY = `Privacy Policy (Summary)
-
-Last updated: June 2026
-
-SafeSips ("we", "us") provides a real-time map that lets you share an approximate location area while keeping your exact position on your device.
-
-What we process
-• Masked location only: clients send a randomized center point within ~50 m of your true location. Exact GPS coordinates are not transmitted to our servers.
-• Anonymous session id: a random public id is assigned per connection so others can see your circle without knowing who you are.
-• Timestamps: when your shared area was last updated and when it expires.
-
-What we do not collect
-• Your name, email, phone number, or account (unless you contact us separately or join the waitlist).
-• Your exact coordinates on our servers.
-• Persistent location history after you stop sharing or your session expires.
-
-Retention
-• Shared presence records are held in server memory only and are removed when you stop sharing, disconnect, or after a short inactivity timeout (default 60 seconds).
-
-Third-party services
-• OpenStreetMap map tiles and Nominatim geocoding may receive address queries or map tile requests from your device. See openstreetmap.org for their policies.
-• Our hosting provider processes network traffic necessary to operate the service.
-
-Your choices
-• You choose when to share and can stop at any time.
-• Location permission is requested by your browser or device OS and can be revoked in system settings.
-
-Children
-• SafeSips is not directed to children under 13. Do not use the service if you are under 13.
-
-Contact
-• Privacy questions: safesipss@gmail.com
-
-This summary is provided for transparency. Deployments may require a jurisdiction-specific policy reviewed by qualified counsel.`;
-
-  const TERMS = `Terms of Service (Summary)
-
-Last updated: June 2026
-
-By using SafeSips you agree to these terms.
-
-Not an emergency service
-• SafeSips is NOT a substitute for emergency services (e.g., 112 in Romania, 911 elsewhere). In an emergency, contact local emergency services immediately.
-
-No professional advice
-• SafeSips does not provide medical, legal, security, or safety advice. Location masking reduces precision but does not guarantee anonymity or safety.
-
-Your responsibility
-• You are solely responsible for deciding whether, where, and when to share your approximate location.
-• Do not share from sensitive places (home, school, workplace, shelter, medical facilities) unless you accept the risk that others may infer your general area.
-
-Service provided "as is"
-• The service is provided without warranties of any kind, express or implied, including fitness for a particular purpose or non-infringement.
-• We do not guarantee uninterrupted, error-free, or secure operation.
-
-Limitation of liability
-• To the maximum extent permitted by law, Safe-Sips and its operators will not be liable for any indirect, incidental, special, consequential, or punitive damages, or any loss of data, profits, or goodwill, arising from your use of the service.
-• Our total liability for any claim relating to the service is limited to the greater of (a) amounts you paid us in the twelve months before the claim, or (b) one hundred U.S. dollars (USD $100).
-
-Acceptable use
-• Do not use SafeSips to harass, stalk, endanger, or mislead others.
-• Do not attempt to deanonymize other users or disrupt the service.
-
-Changes
-• We may update these terms. Continued use after changes constitutes acceptance.
-
-Governing law
-• These terms are governed by the laws applicable to Safe-Sips unless mandatory local consumer protections require otherwise.
-
-Contact
-• Legal or support inquiries: safesipss@gmail.com
-
-This summary is not legal advice. Consult qualified counsel before relying on it for compliance or litigation purposes.`;
-
-  const modals = {
-    privacy: { el: document.getElementById('legalPrivacy'), body: document.getElementById('legalPrivacyBody'), text: PRIVACY },
-    terms: { el: document.getElementById('legalTerms'), body: document.getElementById('legalTermsBody'), text: TERMS },
-  };
-
-  Object.values(modals).forEach((m) => { if (m.body) m.body.textContent = m.text; });
-
-  let openModal = null;
-
-  function openLegal(kind) {
-    const m = modals[kind];
-    if (!m || !m.el) return;
-    if (openModal) openModal.el.classList.remove('open');
-    openModal = m;
-    m.el.classList.add('open');
-    m.el.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-  }
-
-  function closeLegal() {
-    if (!openModal) return;
-    openModal.el.classList.remove('open');
-    openModal.el.setAttribute('aria-hidden', 'true');
-    openModal = null;
-    document.body.style.overflow = '';
-  }
-
-  document.querySelectorAll('.js-legal').forEach((btn) => {
-    btn.addEventListener('click', (e) => {
-      e.preventDefault();
-      openLegal(btn.getAttribute('data-legal'));
-    });
-  });
-
-  document.querySelectorAll('.js-legal-close').forEach((btn) => {
-    btn.addEventListener('click', closeLegal);
-  });
-
-  Object.values(modals).forEach((m) => {
-    if (!m.el) return;
-    m.el.addEventListener('click', (e) => { if (e.target === m.el) closeLegal(); });
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && openModal) closeLegal();
-  });
-})();
-</script>
+<script type="application/json" id="copy">{"lang":"en","h":"Put one in your pocket","p":"Leave your email and we’ll write when there’s real progress.","name":"Name (optional)","email":"Email","submit":"Join the waitlist","sending":"Joining…","fine":"Only for SafeSips updates. Reply to any email to be removed.","privacy":"Privacy policy","bad":"That email doesn’t look right. Check it and try again.","ok":"You’re in. Check your inbox for a welcome email.","okSlow":"You’re in. The welcome email may take a while.","dup":"You’re already on the list. Thank you!","fail":"That didn’t go through. Try again, or write to safesipss@gmail.com.","offline":"We couldn’t reach the waitlist. Check your connection and try again."}</script>
 </body>
 </html>
