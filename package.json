@@ -1,0 +1,14 @@
+{
+  "name": "safesips-website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node build.mjs --serve"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "lenis": "^1.3.32",
+    "ogl": "^1.0.11"
+  }
+}

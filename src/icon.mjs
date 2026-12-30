@@ -1,0 +1,3 @@
+import { WORDS, strokePath } from './logo.mjs';
+// Favicon: the first S of the logo, filled.
+export const icon = (pad = 0) => { const s = strokePath(WORDS[0].strokes[0]), k = 545 / (430 + pad); return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="${pad ? 0 : 116}" fill="#c9b8ff"/><g transform="translate(256 256) scale(${k.toFixed(3)}) translate(-303.5 -380)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${s}" stroke="#160a33" stroke-width="74"/><path d="${s}" stroke="#ff7a1a" stroke-width="50"/><path d="${s}" stroke="#ffe0b8" stroke-width="8" transform="translate(-11 -9)"/></g></svg>`; };
