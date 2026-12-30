@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://safesips.org/sitemap.xml
