@@ -72,8 +72,8 @@ export const en = {
       ['Find help nearby', 'Police, hospitals and places that are open 24/7.'],
     ],
     btn: 'Open the app',
-    you: 'You’re around here',
-    map: 'Illustrated map with a circle around an approximate location.',
+    alt: ['The app’s map. A yellow circle covers a few streets around a blue dot.', 'A check-in in the app. It asks “What’s my dog’s name?” and shows the time left to answer.', 'The app’s help nearby screen, with a button to call 112 and the closest hospital.'],
+    note: 'Screens from the real app, with made-up people. Map:',
   },
   tonight: {
     h: ['What to do if', 'a drink is spiked'],
@@ -242,8 +242,8 @@ export const ro = {
       ['Găsești ajutor aproape', 'Poliție, spitale și locuri deschise non-stop.'],
     ],
     btn: 'Deschide aplicația',
-    you: 'Ești pe aici',
-    map: 'Hartă ilustrată, cu un cerc în jurul unei locații aproximative.',
+    alt: ['Harta din aplicație. Un cerc galben acoperă câteva străzi din jurul unui punct albastru.', 'Un check-in în aplicație. Te întreabă cum îl cheamă pe câinele tău și îți arată cât timp mai ai de răspuns.', 'Ecranul cu ajutor aproape: un buton de sunat la 112 și cel mai apropiat spital.'],
+    note: 'Capturi din aplicația reală, cu persoane inventate. Aplicația e în engleză. Hartă:',
   },
   tonight: {
     h: ['Ți s-a pus ceva', 'în băutură?'],

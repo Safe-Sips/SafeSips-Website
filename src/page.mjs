@@ -28,7 +28,7 @@ ${alt.map(([l, h]) => `<link rel="alternate" hreflang="${l}" href="https://safes
 <meta property="og:url" content="${url}"><meta property="og:locale" content="${t.locale}">
 <meta property="og:image" content="https://safesips.org/assets/og-${t.lang}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/assets/icon.svg" type="image/svg+xml"><link rel="icon" href="/assets/icon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/site.webmanifest">
+<link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48"><link rel="icon" href="/assets/icon-192.png?v=2" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="/assets/icon-180.png?v=2"><link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/anybody.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/bricolage.woff2" as="font" type="font/woff2" crossorigin>`;
 }
 
@@ -105,15 +105,16 @@ export function page(t, css, js) {
 </section>
 
 <section class="sec ink app" id="app">${wave}
-  <div class="map" role="img" aria-label="${t.app.map}">
-    <svg viewBox="0 0 400 400" aria-hidden="true"><defs><clipPath id="mc"><circle cx="200" cy="200" r="196"/></clipPath></defs><g clip-path="url(#mc)"><rect width="400" height="400" fill="#241250"/>
-    <path d="M-20 300Q90 260 150 290T300 330 430 300V420H-20Z" fill="#3a1f7a"/><path d="M250-10Q300 60 290 120T340 210L420 230V-10Z" fill="#4b2a96" opacity=".6"/>
-    <g fill="none" stroke="#7d5bd6" stroke-width="9" stroke-linecap="round"><path d="M-10 120L410 60M-10 230L410 170M60-10L120 410M190-10L240 410M330-10L350 410"/></g>
-    <g fill="none" stroke="#7d5bd6" stroke-width="4" opacity=".7"><path d="M-10 60L200 34M-10 175L330 125M130 110L330 85M90 300L240 270M240 350L410 320M10-10L50 200M260-10L290 160M150 230L175 410"/></g>
-    <g fill="#ffd9ea"><rect x="92" y="134" width="26" height="22" rx="4"/><rect x="150" y="60" width="22" height="26" rx="4"/><rect x="262" y="290" width="26" height="22" rx="4"/><rect x="300" y="130" width="22" height="22" rx="4"/></g><circle cx="200" cy="200" r="104" fill="#ff2e7e" fill-opacity=".28" stroke="#ff2e7e" stroke-width="7"/></g></svg>
-    <span class="you">${t.app.you}</span>
-  </div>
-  <div class="ap-t">${fit(t.app.h)}<p class="lead">${t.app.p}</p><dl>${t.app.list.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl><a class="btn" href="https://app.safesips.org/">${t.app.btn}${arrow}</a></div>
+  <div class="ap-t">${fit(t.app.h)}<p class="lead">${t.app.p}</p></div>
+  <div class="map"><div class="ap">
+    <i class="isl"></i><div class="ap-s">
+      <img class="base" src="/assets/app-map-off.webp" width="660" height="1354" alt="" loading="lazy" decoding="async">
+      ${['map', 'checkin', 'help'].map((n, i) => `<img${i ? '' : ' class="on"'} src="/assets/app-${n}.webp" width="660" height="1354" alt="${t.app.alt[i]}" loading="lazy" decoding="async">`).join('\n      ')}
+    </div>
+  </div></div>
+  <div class="ap-l"><ul class="feat">${t.app.list.map(([a, b], i) => `<li><button type="button" aria-pressed="${!i}"><b>${a}</b><span>${b}</span></button></li>`).join('')}</ul>
+    <a class="btn" href="https://app.safesips.org/">${t.app.btn}${arrow}</a>
+    <p class="fine">${t.app.note} <a href="https://www.openstreetmap.org/copyright">©&nbsp;OpenStreetMap contributors</a></p></div>
 </section>
 
 <section class="sec cream tonight" id="tonight">${wave}

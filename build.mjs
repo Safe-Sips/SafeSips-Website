@@ -26,11 +26,10 @@ export async function run() {
   await out('ro/index.html', page(ro, css, main));
   for (const k of ['privacy', 'terms']) { await out(`${k}/index.html`, legal(en, css, k)); await out(`ro/${k}/index.html`, legal(ro, css, k)); }
   await out('404.html', notFound(en, css));
-  await out('assets/icon.svg', (await import('./src/icon.mjs')).icon());
   const urls = ['/', '/ro/', '/privacy/', '/terms/', '/ro/privacy/', '/ro/terms/'];
   await out('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `<url><loc>https://safesips.org${u}</loc></url>`).join('\n')}\n</urlset>\n`);
   await out('robots.txt', 'User-agent: *\nAllow: /\nSitemap: https://safesips.org/sitemap.xml\n');
-  await out('site.webmanifest', JSON.stringify({ name: 'SafeSips', short_name: 'SafeSips', start_url: '/', display: 'browser', background_color: '#c9b8ff', theme_color: '#c9b8ff', icons: [192, 512].map((s) => ({ src: `/assets/icon-${s}.png`, sizes: `${s}x${s}`, type: 'image/png' })) }));
+  await out('site.webmanifest', JSON.stringify({ name: 'SafeSips', short_name: 'SafeSips', start_url: '/', display: 'browser', background_color: '#c9b8ff', theme_color: '#c9b8ff', icons: [192, 512].map((s) => ({ src: `/assets/icon-${s}.png?v=2`, sizes: `${s}x${s}`, type: 'image/png' })) }));
   const kb = (b) => (gzipSync(b).length / 1024).toFixed(1) + ' KB gz';
   console.log('index.html', kb(await readFile(join(root, 'index.html'))));
   for (const [f] of files) console.log(f.split('/').pop(), kb(await readFile(join(root, f))));

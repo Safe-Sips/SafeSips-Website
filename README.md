@@ -1,6 +1,6 @@
 # safesips.org
 
-The SafeSips website. A pen writes the logo once when the page opens. From its last letter, a glass tube runs down the whole page and fills up as you scroll.
+The SafeSips website. A pen writes the logo once when the page opens. From its last letter, a glass tube runs down the whole page and fills up as you scroll. When the drink reaches the phone, the alert appears; once it has been round the app, the shared location shows up.
 
 It is a static site. GitHub Pages serves the root of `main`, so **a merge to `main` is live within minutes**.
 
@@ -22,6 +22,8 @@ Edit files in `src/`, run the build, and commit the built files too. Never edit 
 | `src/main.js` | Headings, menu, buttons, waiting list form |
 | `src/gl/` | The logo, pen and glass tube. `path.js` holds the tube's route, measured from the real page: check it on desktop and mobile after moving things around |
 | `src/logo.mjs` | The logo as pen strokes |
+| `assets/app-*.webp` | Screens of the real app, taken from a local copy with made-up people and a public spot in central Bucharest. Retake them when the app changes, and never with real users. The map needs its OpenStreetMap credit |
+| `assets/icon-*.png`, `favicon.ico` | The blue and white logo, as in the app |
 
 `CNAME`, `app/index.html` (redirect to app.safesips.org) and `waitlist.apps-script.gs` (the script behind the form) are not built. Leave them in place.
 

@@ -12,7 +12,7 @@ const OVER = 0.25; // extra canvas above and below the screen, in screen heights
 const RAD = 13, JUICE = [[0.91, 0.22, 0.05], [1, 0.48, 0.1], [1, 0.76, 0.29]]; // deep, body, light
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (b - a) * t, ease = (t) => t * t * (3 - 2 * t);
 
-export async function start(canvas, calm) {
+export async function start(canvas, calm, reached = () => {}) {
   const renderer = new Renderer({ canvas, alpha: true, antialias: true, premultipliedAlpha: true, dpr: 1, powerPreference: 'high-performance' });
   const gl = renderer.gl; if (!renderer.isWebgl2) throw new Error('WebGL2 needed');
   gl.clearColor(0, 0, 0, 0);
@@ -69,6 +69,7 @@ export async function start(canvas, calm) {
     const y = scrollY, top = clamp(y - H * OVER, 0, Math.max(0, L.doc - V)), goal = reach(y); clock += dt; tu.uTime.value += dt;
     if (y > H * 0.6) clock = Math.max(clock, 99);
     if (clock < WRITE) front = ease(clock / WRITE) * P.letters; else if (first || calm) front = goal; else front += (goal - front) * (1 - Math.exp(-dt * 6)); first = false;
+    for (const k in P.marks) if (front >= P.marks[k]) reached(k);
     if (top !== at) { at = top; canvas.style.transform = `translate3d(0,${top}px,0)`; }
     busy = pen.visible || Math.abs(goal - front) > 1 || now < moved + 1200;
 

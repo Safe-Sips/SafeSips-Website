@@ -59,7 +59,7 @@ export function buildLine(L) {
   add(ph.cx, ph.cy); add(ph.cx - 30, ph.b - 30);
   // once around the map
   const mr = m.w / 2 + r * 0.55, a0 = -1.45;
-  add(mb ? W * 0.8 : W * 0.52, app.y + (mb ? 20 : 30));
+  if (mb) { add(W * 0.86, app.y + 10); add(right, app.y + 90); add(right, m.y - mr * 0.5); } else add(W * 0.52, app.y + 30);
   for (let i = 0; i <= 24; i++) { const t = i / 24, a = a0 - t * (Math.PI * 3 + a0); add(m.cx + Math.cos(a) * mr, m.cy + Math.sin(a) * mr, t * r * 2.6 - r * 1.3); }
   add(m.cx - mr + 2, m.cy + mr * 0.5); add(left, m.b + r * 5); add(left, tonight.y + 120); add(left, tonight.b - 120); add(left, faq.y + 120); add(left, faq.b - (mb ? 40 : 170));
   // and into the last glass, like a straw
@@ -81,5 +81,9 @@ export function buildLine(L) {
   let sum = 0; for (let j = -w; j <= w; j++) sum += mid(letterN + j);
   for (let i = letterN; i < n; i++) { key[i] = Math.min(sum / (2 * w + 1), end - (n - i) * 0.01); sum += mid(i + w + 1) - mid(i - w); }
   for (const k in o) o[k] = Float32Array.from(o[k]);
-  return Object.assign(o, { n, letters, letterN, key, total: o.s[n - 1] });
+  // where along the tube the drink sets something off: just inside the phone, and once round the app
+  let a = letterN; while (a < n - 1 && !(o.x[a] > ph.x && o.x[a] < ph.r && o.y[a] > ph.y + ph.h * 0.12 && o.y[a] < ph.b)) a++;
+  let b = a; while (b < n - 1 && Math.hypot(o.x[b] - m.cx, o.y[b] - m.cy) > mr + r) b++;
+  const marks = { phone: o.s[a], app: o.s[b] + mr * Math.PI * 1.5 };
+  return Object.assign(o, { n, marks, letters, letterN, key, total: o.s[n - 1] });
 }

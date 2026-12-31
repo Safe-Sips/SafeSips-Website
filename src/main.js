@@ -79,8 +79,21 @@ gl.forEach((b, i) => (b.onclick = () => {
 }));
 $('.again').onclick = () => { guess.classList.remove('told'); gl.forEach((g) => { g.classList.remove('was', 'mine'); g.removeAttribute('aria-disabled'); label(g, 'o'); }); answer.hidden = true; ask.hidden = false; fitAll(); gl[0].focus({ preventScroll: true }); };
 
+// ---- the drink sets things off: the alert when it reaches the phone, the shared spot when it has been round the app
+const spots = { phone: $('.phone'), app: $('.map') };
+const light = (k) => { const e = spots[k]; if (!e.classList.contains('off')) return; e.classList.remove('off'); if (k === 'phone') e.classList.add('buzz'); };
+if (!calm) for (const k in spots) { // never left dark: on screen for a while, or focused, is enough
+  const e = spots[k]; let t; e.classList.add('off'); e.addEventListener('focusin', () => light(k));
+  new IntersectionObserver(([x], o) => { clearTimeout(t); if (x.isIntersecting) t = setTimeout(() => { light(k); o.disconnect(); }, root.classList.contains('nogl') ? 250 : 2500); }, { threshold: 0.55 }).observe(e);
+}
+
 // ---- phone
 const tell = $('.tell'); tell.onclick = () => { if (tell.ariaDisabled === 'true') return; tell.ariaDisabled = 'true'; tell.firstElementChild.textContent = tell.dataset.sent; $('.chat').classList.add('on'); };
+
+// ---- app: pick a feature, see its screen
+const feats = $$('.feat button'), shots = $$('.ap-s img:not(.base)');
+const slideFeat = slider($('.feat'), feats, () => feats.find((b) => b.ariaPressed === 'true'));
+feats.forEach((b, i) => (b.onclick = () => { light('app'); feats.forEach((f, j) => f.setAttribute('aria-pressed', i === j)); shots.forEach((s, j) => s.classList.toggle('on', i === j)); slideFeat(); }));
 
 // ---- help tabs
 let slideTabs; const tabs = $$('[role=tab]'), pick = (i, f) => { tabs.forEach((t, j) => { t.setAttribute('aria-selected', i === j); t.tabIndex = i === j ? 0 : -1; $('#' + t.getAttribute('aria-controls')).hidden = i !== j; }); slideTabs?.(); if (f) tabs[i].focus(); };
@@ -106,5 +119,5 @@ form.onsubmit = async (e) => {
 };
 
 // ---- the glass tube, once the page itself is up
-const boot = async () => { try { await document.fonts.ready; const { start } = await import('./gl/index.js'); scene = await start($('#gl'), calm); if (location.hostname === 'localhost') window.__line = scene; } catch (e) { root.classList.add('nogl'); console.info('3D off:', e.message); } };
+const boot = async () => { try { await document.fonts.ready; const { start } = await import('./gl/index.js'); scene = await start($('#gl'), calm, light); if (location.hostname === 'localhost') window.__line = scene; } catch (e) { root.classList.add('nogl'); console.info('3D off:', e.message); } };
 requestAnimationFrame(() => setTimeout(boot, 0));
