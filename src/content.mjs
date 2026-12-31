@@ -4,6 +4,7 @@
 //  - The pen isn't built. No accuracy, speed or detection figures until an independent lab has measured them.
 //  - It gives a "possible signal". It never says a drink is safe and never says which drug it found.
 //  - It’s being designed for ketamine, MDMA and Rohypnol-type drugs. GHB is still open.
+//  - What isn’t ready yet is said near the end: the status list, the questions and the footer. Don’t repeat it in between, and don’t remove it there.
 //  - Keep it short. How the chemistry works doesn’t belong here; what it means for the reader does.
 const HSE = 'https://www.hse.ie/conditions/spiking/';
 const UK = 'https://www.gov.uk/guidance/spiking-advice-and-support';
@@ -20,13 +21,12 @@ export const en = {
   skip: 'Skip to content',
   menu: 'Menu',
   close: 'Close',
-  home: 'SafeSips, back to the top',
   nav: [['#pen', 'The pen'], ['#app', 'The app'], ['#faq', 'Questions']],
   help: 'Help tonight',
   join: 'Join the waitlist',
   hero: {
     h: ['A pen to check', 'your drink'],
-    p: 'SafeSips is for anyone who goes out. Dip it in your drink, and a light and your phone warn you if something looks off. It’s still in development.',
+    p: 'SafeSips is for anyone who goes out. Dip it in your drink, and a light and your phone warn you if something looks off.',
     more: 'Why we’re making it',
   },
   guess: {
@@ -51,19 +51,17 @@ export const en = {
       ['No colour chart', 'A light and your phone tell you if something looks off.'],
       ['For you or a friend', 'Use it when either of you isn’t sure about a drink.'],
     ],
-    note: 'This is a render of the design. We don’t have a working pen yet.',
     alt: 'Render of the SafeSips pen: matte black, with a clip, a metal tip and a small red light.',
   },
   phone: {
     h: ['It warns you', 'on your phone'],
-    p: 'The plan is an alert on your phone, with a button to message your friends. If you don’t get one, that doesn’t prove the drink is safe.',
+    p: 'You get an alert on your phone, with a button to message your friends. If you don’t get one, that doesn’t prove the drink is safe.',
     now: 'now',
     t: 'Possible signal',
     b: 'Don’t drink any more of this one.',
     btn: 'Message my friends',
     sent: 'Message sent',
     chat: [['Ana', 'coming now, stay there'], ['Mia', 'I’ve got your jacket']],
-    note: 'This is a concept. The pen doesn’t connect to the app yet.',
   },
   app: {
     h: ['The app is free', 'and out now'],
@@ -194,13 +192,12 @@ export const ro = {
   skip: 'Sari la conținut',
   menu: 'Meniu',
   close: 'Închide',
-  home: 'SafeSips, înapoi sus',
   nav: [['#pen', 'Pixul'], ['#app', 'Aplicația'], ['#faq', 'Întrebări']],
   help: 'Ajutor acum',
   join: 'Intră pe listă',
   hero: {
     h: ['Un pix care-ți', 'verifică băutura'],
-    p: 'SafeSips e pentru oricine iese în oraș. Îl bagi în pahar, iar dacă ceva pare în neregulă, te anunță printr-o lumină și pe telefon. E încă în dezvoltare.',
+    p: 'SafeSips e pentru oricine iese în oraș. Îl bagi în pahar, iar dacă ceva pare în neregulă, te anunță printr-o lumină și pe telefon.',
     more: 'De ce îl facem',
   },
   guess: {
@@ -224,19 +221,17 @@ export const ro = {
       ['Fără culori de comparat', 'O lumină și telefonul îți spun dacă ceva pare în neregulă.'],
       ['Pentru tine sau prieteni', 'Îl folosești când cineva din grup are dubii despre o băutură.'],
     ],
-    note: 'Imaginea e o randare. Încă nu avem un pix care funcționează.',
     alt: 'Randare a pixului SafeSips: negru mat, cu clemă, vârf metalic și o luminiță roșie.',
   },
   phone: {
     h: ['Te anunță', 'pe telefon'],
-    p: 'Vrem să primești o alertă pe telefon, cu un buton prin care le scrii prietenilor. Lipsa unei alerte nu dovedește că băutura e sigură.',
+    p: 'Primești o alertă pe telefon, cu un buton prin care le scrii prietenilor. Dacă nu primești nimic, nu înseamnă că băutura e sigură.',
     now: 'acum',
     t: 'Posibil semnal',
     b: 'Nu mai bea din paharul ăsta.',
     btn: 'Scrie-le prietenilor',
     sent: 'Mesaj trimis',
     chat: [['Ana', 'vin acum, stai acolo'], ['Mia', 'ți-am luat eu geaca']],
-    note: 'E un concept. Pixul nu se conectează încă la aplicație.',
   },
   app: {
     h: ['Aplicația merge', 'și e gratuită'],

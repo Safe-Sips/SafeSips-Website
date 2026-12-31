@@ -37,6 +37,7 @@ export function buildLine(L) {
   const { top: h0, guess: g0, app, tonight, faq, join } = sec, c = L.shot, ph = L.phone, m = L.map, g = L.glass;
   const tl = Math.hypot(T.p[0] - T.q[0], T.p[1] - T.q[1]) || 1, tx = (T.p[0] - T.q[0]) / tl, ty = (T.p[1] - T.q[1]) / tl, off = (d, dy) => [T.p[0] + tx * T.rad * d, T.p[1] + ty * T.rad * d + dy * T.rad];
   const right = W + r * 0.25, left = -r * 0.25;
+  const ring = (rx, ry, from, to) => { for (let i = 0; i <= 4; i++) { const a = ((from + ((to - from) * i) / 4) * Math.PI) / 180; add(c.cx + Math.cos(a) * rx, c.cy + Math.sin(a) * ry); } }; // around the pen
   add(T.q[0], T.q[1], 0, T.rad); add(T.p[0], T.p[1], 0, T.rad);
   if (mb) {
     const top = L.words[1].b, room = L.text.y - top;
@@ -44,7 +45,7 @@ export function buildLine(L) {
     if (room > 260) { const q = Math.min(room * 0.27, 150), lx = W * 0.62, ly = top + room * 0.52; for (let i = 0; i <= 12; i++) { const a = ((-20 + (i / 12) * 330) * Math.PI) / 180, k = 1 + 0.12 * (i / 12); add(lx + Math.cos(a) * q * k, ly + Math.sin(a) * q * k, -34 + i * 6); } add(W * 0.93, ly + q * 0.2); add(right, ly + q * 1.5); } // a loop where a tall screen leaves room
     else { add(W * 0.93, T.p[1] + T.rad * 3.6, -20); add(right, T.p[1] + T.rad * 8); }
     add(right, h0.b - 60); add(right, g0.y + g0.h * 0.4); add(right, g0.b - 90);
-    add(W * 0.8, c.y - 34); add(W * 0.3, c.y - 22); add(left + 2, c.y + 70); add(left, c.cy); add(left, c.b + 60); add(left, ph.y - 60); add(left + 4, ph.y + ph.h * 0.12); add(ph.x + ph.w * 0.3, ph.y + ph.h * 0.3);
+    ring(W / 2 - r - 8, c.h * 0.5 + r * 0.6, -80, -182); add(left, c.cy + c.h * 0.34); add(left, c.b + 90); add(left, ph.y - 60); add(left + 4, ph.y + ph.h * 0.12); add(ph.x + ph.w * 0.3, ph.y + ph.h * 0.3);
   } else {
     // down from the last letter and once around, in the free half of the hero
     add(...off(1.6, 0.22), -8, T.rad * 0.97); add(...off(3.2, 1.1), -24, T.rad * 0.86); add(...off(5.6, 3.4), -50, r * 1.12);
@@ -52,7 +53,7 @@ export function buildLine(L) {
     for (let i = 0; i <= 12; i++) { const a = ((48 + (i / 12) * 318) * Math.PI) / 180, k = 1 + 0.12 * (i / 12); add(lx + Math.cos(a) * q * k, ly + Math.sin(a) * q * k, -34 + i * 6); }
     add(lx + q * 1.5, h0.b - 40); add(W * 0.93, g0.y + H * 0.12); add(W * 0.968, g0.cy); add(W * 0.94, g0.b - H * 0.2);
     // around the picture of the pen
-    add(W * 0.72, g0.b + 6); add(c.r - c.w * 0.15, c.y - r * 1.5); add(c.x + c.w * 0.2, c.y - r * 1.9); add(c.x - r * 0.9, c.y + c.h * 0.22); add(c.x - r * 1.1, c.y + c.h * 0.75); add(c.x + c.w * 0.18, c.b + r * 1.7); add(c.x + c.w * 0.8, c.b + r * 2.4);
+    add(W * 0.7, g0.b + 4); ring(Math.min(c.h * 0.47, c.cx - r * 3), c.h * 0.5 + r * 1.6, -82, -272);
     add(W * 0.6, sec.phone.y + 34); add(ph.x - 20, ph.y + 10); add(ph.cx, ph.y + ph.h * 0.3);
   }
   add(ph.cx, ph.cy); add(ph.cx - 30, ph.b - 30);

@@ -8,7 +8,6 @@ const arrow = `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true
 const logo = (label) => `<div class="logo" role="img" aria-label="${label}">${WORDS.map((w, i) => `<svg class="word" data-word="${i}" viewBox="${w.box.join(' ')}" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
 <g class="tube" stroke-width="${RADIUS * 2}">${w.strokes.map((s) => `<path d="${strokePath(s)}"/>`).join('')}</g><g class="juice" stroke-width="${RADIUS * 1.5}">${w.strokes.map((s) => `<path pathLength="1" d="${strokePath(s)}"/>`).join('')}</g></svg>`).join('')}</div>`;
 
-const mark = `<svg class="mark" viewBox="200 190 720 720" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="50" stroke-linecap="round" stroke-linejoin="round">${WORDS.map((w) => w.strokes.map((s) => `<path d="${strokePath(s)}"/>`).join('')).join('')}</svg>`;
 
 const drink = (d) => `<img src="/assets/glass-${d}.webp" width="442" height="640" alt="" loading="lazy" decoding="async">`;
 
@@ -61,8 +60,7 @@ export function page(t, css, js) {
 <a class="skip" href="#main">${t.skip}</a>
 <canvas id="gl" aria-hidden="true"></canvas>
 <header class="top">
-  <a class="brand" href="#top" aria-label="${t.home}">${mark}</a>
-  <nav id="nav" aria-label="${t.menu}"><ul><li class="pill" aria-hidden="true"></li>${t.nav.map(([h, l]) => `<li><a href="${h}">${l}</a></li>`).join('')}<li class="only-m"><a href="${t.other.href}" lang="${t.other.lang}" hreflang="${t.other.lang}">${t.other.name}</a></li></ul></nav>
+  <nav id="nav" aria-label="${t.menu}"><ul>${t.nav.map(([h, l]) => `<li><a href="${h}">${l}</a></li>`).join('')}<li class="only-m"><a href="${t.other.href}" lang="${t.other.lang}" hreflang="${t.other.lang}">${t.other.name}</a></li></ul></nav>
   <div class="top-r">
     <a class="help" href="#tonight">${t.help}</a>
     <a class="lang" href="${t.other.href}" lang="${t.other.lang}" hreflang="${t.other.lang}" aria-label="${t.other.short}, ${t.other.name}">${t.other.short}</a>
@@ -91,14 +89,13 @@ export function page(t, css, js) {
 </section>
 
 <section class="sec lilac pen" id="pen">${wave}
-  <img class="shot" src="/assets/pen-photo.webp" srcset="/assets/pen-photo-s.webp 600w, /assets/pen-photo.webp 1100w" sizes="(max-width:920px) 86vw, 42vw" width="1100" height="1546" alt="${esc(t.pen.alt)}" loading="lazy" decoding="async">
+  <img class="shot" src="/assets/pen-photo.webp" srcset="/assets/pen-photo-s.webp 358w, /assets/pen-photo.webp 654w" sizes="(max-width:920px) 230px, 310px" width="654" height="1500" alt="${esc(t.pen.alt)}" loading="lazy" decoding="async">
   <div class="pn-t">${fit(t.pen.h)}<p class="lead">${t.pen.p}</p>
-    <ul class="pts">${t.pen.points.map(([a, b]) => `<li><h3>${a}</h3><p>${b}</p></li>`).join('')}</ul>
-    <p class="note">${t.pen.note}</p></div>
+    <ul class="pts">${t.pen.points.map(([a, b]) => `<li><h3>${a}</h3><p>${b}</p></li>`).join('')}</ul></div>
 </section>
 
 <section class="sec pink phone-s" id="phone">${wave}
-  <div class="ph-t">${fit(t.phone.h)}<p class="lead">${t.phone.p}</p><p class="note">${t.phone.note}</p></div>
+  <div class="ph-t">${fit(t.phone.h)}<p class="lead">${t.phone.p}</p></div>
   <div class="phone"><div class="scr">
     <div class="isl"></div>
     <p class="clk" aria-hidden="true">23:47</p>
@@ -156,16 +153,16 @@ ${foot(t)}
 </body></html>`;
 }
 
-const plain = (t, css, h, body) => `${h}
+const plain = (t, css, h, body, back) => `${h}
 <style>${css}</style></head><body class="plain">
-<header class="top"><a class="brand" href="${t.href}" aria-label="SafeSips">${mark}</a></header>
+<header class="top"><div class="top-r"><a class="home" href="${t.href}">${back}</a></div></header>
 <main id="main" class="doc">${body}</main>${foot(t)}</body></html>`;
 
 export function legal(t, css, kind) {
   const [title, html] = t.legal[kind];
   const h = head(t, { title: `${title} | SafeSips`, desc: `${title}: safesips.org`, path: `${t.legalDir}/${kind}/`, alt: [['en', `/${kind}/`], ['ro', `/ro/${kind}/`]] });
-  return plain(t, css, h, `<h1>${title}</h1><p class="fine">${t.legal.upd}</p>${html}<p><a class="btn" href="${t.href}">${t.legal.back}</a></p>`);
+  return plain(t, css, h, `<h1>${title}</h1><p class="fine">${t.legal.upd}</p>${html}<p><a class="btn" href="${t.href}">${t.legal.back}</a></p>`, t.legal.back);
 }
 export function notFound(t, css) {
-  return plain(t, css, head(t, { title: `${t.nf.t} | SafeSips`, desc: t.desc, path: '/404.html', alt: [], robots: '<meta name="robots" content="noindex">' }), `<h1>${t.nf.h.join(' ')}</h1><p>${t.nf.p}</p><p><a class="btn" href="/">${t.nf.b}</a></p>`);
+  return plain(t, css, head(t, { title: `${t.nf.t} | SafeSips`, desc: t.desc, path: '/404.html', alt: [], robots: '<meta name="robots" content="noindex">' }), `<h1>${t.nf.h.join(' ')}</h1><p>${t.nf.p}</p><p><a class="btn" href="/">${t.nf.b}</a></p>`, t.nf.b);
 }

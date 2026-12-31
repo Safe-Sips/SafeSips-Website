@@ -36,19 +36,23 @@ addEventListener('keydown', (e) => { if (e.key === 'Escape' && root.classList.co
 matchMedia('(min-width:921px)').addEventListener('change', (e) => e.matches && menu(false));
 document.addEventListener('click', (e) => { if (root.classList.contains('menu') && e.target.closest('a[href^="#"]')) menu(false); });
 
-// The pill in the menu slides to the section you are in, or to the link you point at.
-const links = $$('nav a[href^="#"]'), bar = $('nav ul'), pill = $('.pill'), owner = { phone: 'pen' }; // the phone belongs to the pen
-let now = null, over = null, shown = false;
-function slide() {
-  const a = over || now; links.forEach((l) => l.classList.toggle('at', l === a));
-  if (a) { if (!shown) pill.style.transition = 'opacity .25s'; pill.style.width = a.offsetWidth + 'px'; pill.style.transform = `translateX(${a.parentNode.offsetLeft}px)`; if (!shown) { pill.offsetWidth; pill.style.transition = ''; } }
-  pill.style.opacity = a ? 1 : 0; shown = !!a;
+// One pill per group. It rests on the current item and slides to whichever one you point at or tab to.
+function slider(box, items, resting) {
+  const pill = document.createElement('i'); pill.className = 'pill'; pill.ariaHidden = 'true'; (box.tagName === 'UL' ? box.appendChild(document.createElement('li')) : box).append(pill); if (box.tagName === 'UL') pill.parentNode.className = 'pl';
+  let over = null, shown = false;
+  const slide = () => {
+    const a = over || resting(); items.forEach((l) => l.classList.toggle('at', l === a));
+    if (a && a.offsetWidth) { if (!shown) pill.style.transition = 'opacity .25s'; pill.style.width = a.offsetWidth + 'px'; pill.style.height = a.offsetHeight + 'px'; pill.style.transform = `translate(${a.offsetLeft}px,${a.offsetTop}px)`; if (!shown) { pill.offsetWidth; pill.style.transition = ''; } }
+    pill.style.opacity = a ? 1 : 0; shown = !!a;
+  };
+  const to = (a) => { over = a; slide(); };
+  items.forEach((a) => { a.addEventListener('pointerenter', (e) => e.pointerType !== 'touch' && to(a)); a.addEventListener('focus', () => a.matches(':focus-visible') && to(a)); a.addEventListener('blur', () => to(null)); });
+  box.addEventListener('pointerleave', () => to(null)); addEventListener('resize', slide); document.fonts.ready.then(slide); slide(); return slide;
 }
-links.forEach((a) => { a.onpointerenter = (e) => { if (e.pointerType !== 'touch') { over = a; slide(); } }; a.onfocus = () => { if (a.matches(':focus-visible')) { over = a; slide(); } }; a.onblur = () => { over = null; slide(); }; });
-bar.onpointerleave = () => { over = null; slide(); };
+const links = $$('nav a[href^="#"]'), owner = { phone: 'pen' }, help = $('.help'); let now = null; // the phone belongs to the pen
+const slide = slider($('nav ul'), links, () => now); slider($('.top-r'), [help, $('.lang')], () => help);
 const here = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) { const id = owner[e.target.id] || e.target.id; now = links.find((l) => l.hash === '#' + id) || null; } links.forEach((l) => (l === now ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current'))); slide(); }, { rootMargin: '-50% 0px -50% 0px' });
 $$('main>section').forEach((s) => here.observe(s));
-document.fonts.ready.then(slide);
 
 // ---- the three glasses. It is never the one you pick.
 const guess = $('#guess'), gl = $$('.glass'), ask = $('.q', guess), answer = $('.a', guess), why = $('.why'); let tries = 0;
@@ -67,8 +71,9 @@ $('.again').onclick = () => { guess.classList.remove('told'); gl.forEach((g) => 
 const tell = $('.tell'); tell.onclick = () => { if (tell.ariaDisabled === 'true') return; tell.ariaDisabled = 'true'; tell.firstElementChild.textContent = tell.dataset.sent; $('.chat').classList.add('on'); };
 
 // ---- help tabs
-const tabs = $$('[role=tab]'), pick = (i, f) => { tabs.forEach((t, j) => { t.setAttribute('aria-selected', i === j); t.tabIndex = i === j ? 0 : -1; $('#' + t.getAttribute('aria-controls')).hidden = i !== j; }); if (f) tabs[i].focus(); };
+let slideTabs; const tabs = $$('[role=tab]'), pick = (i, f) => { tabs.forEach((t, j) => { t.setAttribute('aria-selected', i === j); t.tabIndex = i === j ? 0 : -1; $('#' + t.getAttribute('aria-controls')).hidden = i !== j; }); slideTabs?.(); if (f) tabs[i].focus(); };
 tabs.forEach((t, i) => { t.onclick = () => pick(i); t.onkeydown = (e) => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); pick(1 - i, true); } }; });
+slideTabs = slider($('.seg'), tabs, () => tabs.find((t) => t.ariaSelected === 'true'));
 
 // ---- waiting list
 const ENDPOINT = 'https://script.google.com/macros/s/AKfycbxEGsTfaIwHhpXDzZbQpZ8_Ww67zPRc3GaCGopwR6NB4LyEA2Mq0Zqdr6KbIRmd5m8a/exec';
