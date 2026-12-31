@@ -39,7 +39,7 @@ $$('a[hreflang]').forEach((a) => a.addEventListener('click', () => {
 }));
 goBack();
 document.fonts.load('900 100px Anybody').then(() => { sizes.clear(); fitAll(); goBack(); root.classList.remove('mv'); scene?.relayout(); }).finally(() => root.classList.add('ft'));
-let lw = innerWidth; addEventListener('resize', () => { if (innerWidth !== lw) { lw = innerWidth; fitAll(); } });
+let lw = root.clientWidth; addEventListener('resize', () => { if (root.clientWidth !== lw) { lw = root.clientWidth; fitAll(); } });
 
 // ---- menu and navigation (scrolling itself is left to the browser)
 const burger = $('.burger'), menu = (v) => { root.classList.toggle('menu', v); burger.setAttribute('aria-expanded', v); burger.ariaLabel = v ? burger.dataset.close : burger.dataset.open; $('#main').inert = v; };

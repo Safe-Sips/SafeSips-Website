@@ -48,11 +48,13 @@ const foot = (t) => `<footer class="foot">
 </footer>`;
 
 export function page(t, css, js) {
+  // --vh is 1% of the screen height. Phones keep it until they are turned: some browsers change vh and svh whenever the address bar slides away, which moves the page under you.
+  // It is measured for a moment longer after a turn, because the first height reported can be wrong.
   const ld = { '@context': 'https://schema.org', '@type': 'Organization', name: 'SafeSips', url: 'https://safesips.org', logo: 'https://safesips.org/assets/icon-512.png', email: 'safesipss@gmail.com', description: t.desc, address: { '@type': 'PostalAddress', addressLocality: 'Bucharest', addressCountry: 'RO' } };
   const steps = (id, list, hidden) => `<div id="${id}" role="tabpanel" aria-labelledby="t-${id}" ${hidden ? 'hidden' : ''}><ol class="steps">${list.map(([a, b]) => `<li><h3>${a}</h3><p>${b}</p></li>`).join('')}</ol></div>`;
   return `${head(t, { title: t.title, desc: t.desc, path: t.href, alt: [['en', '/'], ['ro', '/ro/'], ['x-default', '/']] })}
 <style>${css}</style>
-<script>{const c=document.documentElement.classList;c.add('js');try{sessionStorage.place&&c.add('mv')}catch{}setTimeout(()=>{c.add('ft');c.remove('mv')},1500)}</script>
+<script>{const d=document.documentElement,c=d.classList;c.add('js');{let w=0,t=0;const m=()=>innerHeight&&d.style.setProperty('--vh',innerHeight/100+'px'),v=()=>{const n=d.clientWidth;if(n!==w){w=n;t=performance.now()+700;setTimeout(m,350);setTimeout(m,700)}else if(performance.now()>t&&matchMedia('(pointer:coarse)').matches)return;m()};v();addEventListener('resize',v)}try{sessionStorage.place&&c.add('mv')}catch{}setTimeout(()=>{c.add('ft');c.remove('mv')},1500)}</script>
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 <script type="module" src="${js}"></script>
 </head>

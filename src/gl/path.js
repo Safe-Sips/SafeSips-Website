@@ -5,7 +5,7 @@ export const SPAN = 2048; // samples the GPU can show at once
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
 export function layout() {
-  const sy = scrollY, W = document.documentElement.clientWidth, H = innerHeight;
+  const sy = scrollY, W = document.documentElement.clientWidth, H = Math.round(parseFloat(document.documentElement.style.getPropertyValue('--vh')) * 100) || innerHeight; // steady while a phone's address bar comes and goes
   const R = (q) => { const b = (typeof q === 'string' ? document.querySelector(q) : q).getBoundingClientRect(); return { x: b.left, y: b.top + sy, w: b.width, h: b.height, r: b.right, b: b.bottom + sy, cx: b.left + b.width / 2, cy: b.top + sy + b.height / 2 }; };
   const sec = {}; for (const e of document.querySelectorAll('.sec')) sec[e.id] = R(e);
   return { W, H, sec, words: [...document.querySelectorAll('.word')].map(R), mobile: W <= 920, r: clamp(W * 0.0145, 10, 21), text: R('.hero-t'), shot: R('.shot'), phone: R('.phone'), map: R('.map'), last: R('.last'), glass: R('.last img:nth-child(3)'), doc: document.documentElement.scrollHeight };
