@@ -8,8 +8,8 @@ It is a static site. GitHub Pages serves the root of `main`, so **a merge to `ma
 
 ```
 npm install
-npm run dev      # http://localhost:4500, rebuilds on save
-npm run build    # writes index.html, ro/, privacy/, terms/, 404.html and assets/
+npm run dev     # http://localhost:4500, rebuilds on save
+npm run build   # writes index.html, ro/, privacy/, terms/, 404.html and assets/
 ```
 
 Edit files in `src/`, run the build, and commit the built files too. Never edit the built HTML by hand.
