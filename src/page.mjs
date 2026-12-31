@@ -85,7 +85,7 @@ export function page(t, css, js) {
 <section class="sec cream guess" id="guess">${wave}
   <div class="guess-t" aria-live="polite">
     <div class="q">${fit(t.guess.h)}<p class="lead"><strong>${t.guess.q}</strong></p></div>
-    <div class="a" hidden>${fit(t.guess.a[0], 'h2', 'tabindex="-1"')}<p class="lead"><span class="why" data-p="${esc(t.guess.p)}" data-p2="${esc(t.guess.p2)}">${t.guess.p}</span> <a class="src" href="${t.guess.url}">${t.guess.src}</a></p><button type="button" class="btn again">${t.guess.again}</button></div>
+    <div class="a" hidden>${fit(t.guess.a[0], 'h2', 'tabindex="-1"')}<p class="lead"><span class="why" data-p="${esc(t.guess.p)}" data-p2="${esc(t.guess.p2)}" data-pw="${esc(t.guess.pw)}" data-win="${esc(t.guess.win.join('|'))}">${t.guess.p}</span> <a class="src" href="${t.guess.url}">${t.guess.src}</a></p><button type="button" class="btn again">${t.guess.again}</button></div>
   </div>
   <div class="shelf">${t.guess.opts.map((o, i) => `<button type="button" class="glass" data-a="${esc(t.guess.a[i].join('|'))}">${drink('juice')}<span data-o="${o}" data-was="${t.guess.was}" data-pick="${t.guess.pick}">${o}</span></button>`).join('')}</div>
 </section>

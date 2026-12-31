@@ -35,8 +35,11 @@ export const en = {
     opts: ['Left', 'Middle', 'Right'],
     a: [['It was the', 'left one'], ['It was the', 'middle one'], ['It was the', 'right one']],
     p: 'You had no way of knowing. Drugs used in spiking often have no taste, smell or colour.',
-    // the game never lets you win, so the second time round it says so
-    p2: 'OK, we cheat: it’s never the one you pick. But they look the same, and that’s the problem.',
+    // from the second try on
+    p2: 'Not this time either. They all look the same, and that’s the problem.',
+    // one try in a hundred
+    win: ['Wait, you', 'got it right'],
+    pw: 'Pure luck: you had a 1% chance. The rest of the time, the game makes sure you’re wrong, because in real life you often can’t tell by looking.',
     was: 'This one',
     pick: 'Your pick',
     again: 'Try again',
@@ -206,7 +209,9 @@ export const ro = {
     opts: ['Stânga', 'Mijloc', 'Dreapta'],
     a: [['Era în cel', 'din stânga'], ['Era în cel', 'din mijloc'], ['Era în cel', 'din dreapta']],
     p: 'N-aveai cum să știi. De multe ori, drogurile puse în băuturi nu au gust, miros sau culoare.',
-    p2: 'Bine, trișăm: nu e niciodată cel ales de tine. Dar arată la fel, și fix asta e problema.',
+    p2: 'Nici de data asta. Arată toate la fel, și fix asta e problema.',
+    win: ['Stai, chiar', 'l-ai nimerit'],
+    pw: 'Noroc chior: aveai 1% șanse. În rest, jocul e făcut să greșești mereu, fiindcă și în realitate de multe ori n-ai cum să-ți dai seama din priviri.',
     was: 'Ăsta era',
     pick: 'Ai ales',
     again: 'Mai încerci?',

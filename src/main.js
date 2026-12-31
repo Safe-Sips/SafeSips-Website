@@ -66,15 +66,15 @@ const slide = slider($('nav ul'), links, () => now); slider($('.top-r'), [help, 
 const here = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) { const id = owner[e.target.id] || e.target.id; now = links.find((l) => l.hash === '#' + id) || null; } links.forEach((l) => (l === now ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current'))); slide(); }, { rootMargin: '-50% 0px -50% 0px' });
 $$('main>section').forEach((s) => here.observe(s));
 
-// ---- the three glasses. It is never the one you pick.
+// ---- the three glasses. It is never the one you pick, except one time in a hundred.
 const guess = $('#guess'), gl = $$('.glass'), ask = $('.q', guess), answer = $('.a', guess), why = $('.why'); let tries = 0;
 const label = (g, k) => { const s = $('span', g); s.textContent = s.dataset[k]; };
 gl.forEach((b, i) => (b.onclick = () => {
   if (guess.classList.contains('told')) return;
-  const it = (i + 1 + Math.floor(Math.random() * 2)) % 3; tries++;
+  const win = Math.random() < 0.01, it = win ? i : (i + 1 + Math.floor(Math.random() * 2)) % 3; tries++;
   guess.classList.add('told');
   gl.forEach((g, j) => { g.classList.toggle('was', j === it); g.classList.toggle('mine', j === i); g.setAttribute('aria-disabled', 'true'); label(g, j === it ? 'was' : j === i ? 'pick' : 'o'); });
-  $$('.fit .ln>span', answer).forEach((s, k) => { s.textContent = gl[it].dataset.a.split('|')[k]; }); why.textContent = tries > 1 ? why.dataset.p2 : why.dataset.p;
+  $$('.fit .ln>span', answer).forEach((s, k) => { s.textContent = (win ? why.dataset.win : gl[it].dataset.a).split('|')[k]; }); why.textContent = win ? why.dataset.pw : tries > 1 ? why.dataset.p2 : why.dataset.p; if (win) tries = 0;
   ask.hidden = true; answer.hidden = false; fitAll(); const h = $('.fit', answer); h.focus({ preventScroll: true }); setTimeout(() => h.classList.remove('arm'), 30);
 }));
 $('.again').onclick = () => { guess.classList.remove('told'); gl.forEach((g) => { g.classList.remove('was', 'mine'); g.removeAttribute('aria-disabled'); label(g, 'o'); }); answer.hidden = true; ask.hidden = false; fitAll(); gl[0].focus({ preventScroll: true }); };
