@@ -1,6 +1,6 @@
 # safesips.org
 
-The SafeSips website: one glass tube that runs through the whole page. Your drink flows through it as you scroll.
+The SafeSips website. A pen writes the logo once when the page opens, then everything stays still.
 
 It is a static site. GitHub Pages serves the root of `main`, so **a merge to `main` is live within minutes**.
 
@@ -19,9 +19,8 @@ Edit files in `src/`, run the build, and commit the built files too. Never edit 
 | `src/content.mjs` | All text, English and Romanian |
 | `src/page.mjs` | HTML templates |
 | `src/style.css` | Styles |
-| `src/main.js` | Scrolling, headings, buttons, waiting list form |
-| `src/gl/path.js` | Where the line goes on the page |
-| `src/gl/index.js` | The 3D scene: line, pen, glasses |
+| `src/main.js` | Headings, menu, buttons, waiting list form |
+| `src/gl/` | The logo and pen drawing at the top of the page |
 | `src/logo.mjs` | The logo as pen strokes |
 
 `CNAME`, `app/index.html` (redirect to app.safesips.org) and `waitlist.apps-script.gs` (the script behind the form) are not built. Leave them in place.
@@ -38,4 +37,4 @@ The pen is not built yet and nothing has been measured on real drugs. Until that
 
 ## Licences
 
-Fonts: [Anybody](https://github.com/Etcetera-Type-Co/Anybody) and [Bricolage Grotesque](https://github.com/ateliertriay/bricolage), both under the SIL Open Font License 1.1, subset for this site. Libraries: [OGL](https://github.com/oframe/ogl) (Unlicense) and [Lenis](https://github.com/darkroomengineering/lenis) (MIT).
+Fonts: [Anybody](https://github.com/Etcetera-Type-Co/Anybody) and [Bricolage Grotesque](https://github.com/ateliertriay/bricolage), both under the SIL Open Font License 1.1, subset for this site. Library: [OGL](https://github.com/oframe/ogl) (Unlicense).

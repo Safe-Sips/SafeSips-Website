@@ -36,8 +36,8 @@ uniform vec4 uCol;in float vG;out vec4 o;void main(){if(vG>0.)discard;gl_FragDep
 
 export const tubeF = `${head}
 in vec3 vN,vT,vP;in float vS,vR,vG;out vec4 o;
-uniform vec3 cameraPosition;uniform float uCell,uFront,uSwap,uTime,uFizzA,uFizzB,uSoft,uFade;
-uniform vec3 uA[3],uB[3];uniform vec4 uEdge;uniform vec4 uDark;
+uniform vec3 cameraPosition;uniform float uCell,uFront,uSwap,uTime,uFizzA,uFizzB;
+uniform vec3 uA[3],uB[3];
 ${env}
 void main(){
   if(vG>0.)discard;
@@ -45,7 +45,7 @@ void main(){
   vec3 Vp=normalize(V-T*dot(V,T)),side=cross(T,Vp),Np=normalize(N-T*dot(N,T)+1e-5);
   float b=dot(Np,side),x=abs(b),fw=fwidth(b)*1.1+1e-4,ri=.80,q=clamp(x/ri,0.,1.),z=sqrt(1.-q*q);
   // which drink is in this stretch of tube
-  float sw=clamp((uSwap+uSoft-vS)/(2.*uSoft),0.,1.);
+  float sw=clamp((uSwap+1.5-vS)/3.,0.,1.);
   vec3 deep=mix(uB[0],uA[0],sw),body=mix(uB[1],uA[1],sw),lite=mix(uB[2],uA[2],sw);float fizz=mix(uFizzB,uFizzA,sw);
   // liquid, seen as a lens inside the glass wall
   float f=uFront+vR*.55*(z-1.)+sin(uTime*2.4)*vR*.05,fs=fwidth(vS)+.4;
@@ -62,16 +62,15 @@ void main(){
       L=mix(L,lite*1.08,(sst(r+g,r-g,d)*.42+sst(g+.6,0.,abs(d-r))*.5)*z);}}
   // glass
   vec3 R=reflect(-V,N);float nv=max(dot(N,V),0.),F=.05+.95*pow(1.-nv,4.);vec3 s=env(R,0.);
-  float dk=vP.y<uEdge.w?uDark.w:vP.y<uEdge.z?uDark.z:vP.y<uEdge.y?uDark.y:uDark.x;
-  vec3 rim=mix(vec3(.12,.05,.30),vec3(.86,.80,1.),dk),tint=mix(vec3(1.),vec3(.70,.60,1.),dk);
+  vec3 rim=vec3(.12,.05,.30),tint=vec3(1.);
   float wall=sst(.70,1.,x),line=sst(.055,0.,abs(x-ri-.02));
-  float ga=mix(.20,.12,dk)+wall*.30+line*.18+sst(.93,1.,x)*.36;
+  float ga=.20+wall*.30+line*.18+sst(.93,1.,x)*.36;
   vec3 gc=mix(tint,rim,clamp(wall*.62+line*.3+sst(.9,1.,x)*.4,0.,1.));
   float al=mix(ga,1.,m);vec3 c=mix(gc*ga,L,m);
   float lum=dot(s,vec3(.33));float sp=sst(.45,1.5,lum)*mix(.80,.62,m);
   c=c*(1.-sp)+s/max(lum,1.)*sp*1.02;al=al+(1.-al)*sp;
   c+=rim*F*.10*al;
-  o=vec4(c,al)*uFade;
+  o=vec4(c,al);
 }`;
 
 export const meshV = `${head}
@@ -79,9 +78,9 @@ in vec3 position,normal;in float u;uniform mat4 modelMatrix,viewMatrix,projectio
 out vec3 vN,vP,vL;out float vU;
 void main(){vL=position;vU=u;vec4 p=modelMatrix*vec4(position,1.);vP=p.xyz;vN=mat3(modelMatrix)*normal;gl_Position=projectionMatrix*viewMatrix*p;}`;
 
-// The pen: matte black, light ring, translucent tip. uX turns the shell to glass.
+// The pen: matte black, light ring, translucent tip.
 export const penF = `${head}
-in vec3 vN,vP,vL;in float vU;out vec4 o;uniform vec3 cameraPosition,uRing;uniform float uX,uGlow,uTime;
+in vec3 vN,vP,vL;in float vU;out vec4 o;uniform vec3 cameraPosition,uRing;uniform float uGlow;
 ${env}
 void main(){
   vec3 N=normalize(vN),V=normalize(cameraPosition-vP),R=reflect(-V,N);float nv=max(dot(N,V),0.),F=pow(1.-nv,3.5);
@@ -96,49 +95,5 @@ void main(){
   c=mix(c,vec3(.5)+g*.6,line);
   vec3 rc=uRing*(1.02+.12*nv);c=mix(c,rc,ring);
   float hal=exp(-abs(vU-.407)*46.)*(1.-ring)*step(vU,2.);c+=uRing*hal*uGlow*(.30+.5*F);
-  float a=1.;
-  if(uX>.001){
-    float w=sst(.55,1.,1.-nv);vec3 gl=vec3(.10,.05,.20)*w+g*.42+F*vec3(1.,.8,.95)*.35;float ga=clamp(.07+w*.62+dot(g,vec3(.33))*.30,0.,1.);
-    vec4 X=mix(vec4(gl*1.,ga),vec4(rc,1.)*.92,ring);X=mix(X,vec4(c,1.)*.45,tip*.3);
-    o=mix(vec4(c,1.),X,uX);return;}
-  o=vec4(c,a);
+  o=vec4(c,1.);
 }`;
-
-// The parts inside the pen: chip and electrodes.
-export const partF = `${head}
-in vec3 vN,vP,vL;in float vU;out vec4 o;uniform vec3 cameraPosition,uCol;uniform float uFade,uLit;
-${env}
-void main(){vec3 N=normalize(vN),V=normalize(cameraPosition-vP);vec3 g=env(reflect(-V,N),.18);float d=.55+.45*max(dot(N,normalize(vec3(-.3,.7,.8))),0.);
-  o=vec4(uCol*d+g*.32+uCol*uLit,1.)*uFade;}`;
-
-// Tumbler: uKind 0 glass wall, 1 liquid
-export const glassF = `${head}
-in vec3 vN,vP,vL;in float vU;out vec4 o;uniform vec3 cameraPosition,uC[3];uniform float uKind,uLevel,uTime,uFizz,uBack,uH,uFade;uniform vec2 uSlosh;uniform vec3 uMid;
-${env}
-void main(){
-  vec3 N=normalize(vN),V=normalize(cameraPosition-vP);float nv=dot(N,V);if(nv<0.){N=-N;nv=-nv;}vec3 g=env(reflect(-V,N),.02);
-  if(uKind>.5){
-    vec2 p=(vP.xz-uMid.xz)/uH;float lv=uLevel+dot(p,uSlosh)*uH+sin(p.x*17.+uTime*2.1)*uH*.0022;
-    float d=lv-vP.y;if(d<0.)discard;
-    if(uBack>.5){vec3 c=mix(uC[2],uC[1],sst(0.,uH*.5,d)*.8);o=vec4(c,1.)*uFade;return;}
-    float x=1.-nv,k=sst(0.,uH*.62,d);vec3 c=mix(mix(uC[2],uC[1],.62),mix(uC[1],uC[0],.45),k);
-    c=mix(c,uC[0],sst(.45,1.,x)*.55);
-    float bub=0.;{vec2 q=vec2(vL.x*24.,vL.y*15.-uTime*(.35+uFizz*.8));vec2 id=floor(q);float h=h11(id.x*13.+id.y*71.);if(h<uFizz*.5){float r=length((fract(q)-.5-vec2(h11(h*91.)-.5,h11(h*37.)-.5)*.6)*vec2(1.,1.6));bub=sst(.13,.06,r);}}
-    c=mix(c,uC[2]*1.08,bub*.7);c=mix(c,uC[2]*1.1,sst(uH*.012,0.,d)*.85);
-    float a=.80;o=vec4(c*a,a)*uFade;return;}
-  float x=1.-nv,base=sst(.075,.055,vL.y),lip=sst(.978,.99,vL.y);
-  float e=sst(.52,1.,x);float a=.05+e*.50+base*.20+lip*.25;vec3 c=mix(vec3(.93,.90,1.),vec3(.15,.06,.33),clamp(e*1.15+base*.35,0.,1.))*a;
-  float l=dot(g,vec3(.33)),s=sst(.45,1.4,l)*(uBack>.5?.22:.78)*(1.-.4*base);
-  // tall window highlight, as in the product shots
-  float az=atan(vL.x,vL.z);if(uBack<.5){float w=bx(az,-.86,-.70,.012)*bx(vL.y,.30,.90,.01)+bx(az,-.62,-.575,.01)*bx(vL.y,.44,.90,.01)+bx(az,.74,.83,.012)*bx(vL.y,.12,.70,.01)*.8;s=max(s*.35,w*.88);}
-  c=c*(1.-s)+vec3(1.)*s;a=a+(1.-a)*s;o=vec4(c,a)*uFade;
-}`;
-
-export const iceF = `${head}
-in vec3 vN,vP,vL;in float vU;out vec4 o;uniform vec3 cameraPosition,uC[3];uniform float uFade;
-${env}
-void main(){vec3 N=normalize(vN),V=normalize(cameraPosition-vP);float nv=max(dot(N,V),0.);vec3 g=env(reflect(-V,N),.12);
-  vec3 c=mix(uC[2],vec3(1.),.55)*(.84+.20*N.y+.08*N.x);c=mix(c,vec3(1.),pow(1.-nv,2.)*.35);c+=g*.16;o=vec4(c,1.)*uFade;}`;
-
-export const blobF = `${head}
-in vec3 vN,vP,vL;in float vU;out vec4 o;uniform vec4 uCol;void main(){float d=length(vL.xy);float w=fwidth(d);o=uCol*sst(1.,1.-w*1.5,d);}`;

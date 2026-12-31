@@ -49,11 +49,3 @@ export function penGeo(gl) {
   const clip = [box(0.0135, 0.27, 0.0048, 0.0022, 3, [0, 0.80, 0.0445]), box(0.0135, 0.017, 0.0165, 0.0022, 3, [0, 0.927, 0.0385]), box(0.0135, 0.012, 0.0105, 0.0022, 3, [0, 0.672, 0.0405])];
   return lathe(gl, prof, 56, clip);
 }
-
-// Tumbler, 1 unit tall, standing on y = 0.
-const RT = 0.355, RB = 0.292, W = 0.02, rOut = (y) => RB + (RT - RB) * y;
-export const GLASS = { rOut };
-export const cupGeo = (gl) => lathe(gl, [[0, 0.004], [RB - 0.03, 0], [RB - 0.006, 0.008], [rOut(0.03), 0.03], [rOut(0.5), 0.5], [rOut(0.985), 0.985], [rOut(1) - 0.006, 1], [rOut(1) - W + 0.004, 0.996], [rOut(0.98) - W, 0.98], [rOut(0.5) - W, 0.5], [rOut(0.1) - W, 0.1], [rOut(0.075) - 0.05, 0.075], [0, 0.07]], 72);
-export const liquidGeo = (gl) => lathe(gl, [[0, 0.078], [rOut(0.08) - 0.06, 0.08], [rOut(0.105) - W - 0.002, 0.105], [rOut(0.5) - W - 0.002, 0.5], [rOut(1) - W - 0.002, 1]], 72);
-export const iceGeo = (gl) => geo(gl, box(1, 1, 1, 0.16, 0, [0, 0, 0], 4));
-export function discGeo(gl) { const P = [0, 0, 0], N = [0, 0, 1], U = [0], I = []; for (let i = 0; i <= 40; i++) { const a = (i / 40) * Math.PI * 2; P.push(Math.cos(a), Math.sin(a), 0); N.push(0, 0, 1); U.push(0); if (i) I.push(0, i, i + 1); } return geo(gl, { P, N, U, I }); }
