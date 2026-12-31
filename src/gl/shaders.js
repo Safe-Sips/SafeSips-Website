@@ -36,17 +36,15 @@ uniform vec4 uCol;in float vG;out vec4 o;void main(){if(vG>0.)discard;gl_FragDep
 
 export const tubeF = `${head}
 in vec3 vN,vT,vP;in float vS,vR,vG;out vec4 o;
-uniform vec3 cameraPosition;uniform float uCell,uFront,uSwap,uTime,uFizzA,uFizzB;
-uniform vec3 uA[3],uB[3];
+uniform vec3 cameraPosition;uniform float uCell,uFront,uTime,uFizz;
+uniform vec3 uC[3];uniform vec2 uDark;
 ${env}
 void main(){
   if(vG>0.)discard;
   vec3 V=normalize(cameraPosition-vP),T=normalize(vT),N=normalize(vN);
   vec3 Vp=normalize(V-T*dot(V,T)),side=cross(T,Vp),Np=normalize(N-T*dot(N,T)+1e-5);
   float b=dot(Np,side),x=abs(b),fw=fwidth(b)*1.1+1e-4,ri=.80,q=clamp(x/ri,0.,1.),z=sqrt(1.-q*q);
-  // which drink is in this stretch of tube
-  float sw=clamp((uSwap+1.5-vS)/3.,0.,1.);
-  vec3 deep=mix(uB[0],uA[0],sw),body=mix(uB[1],uA[1],sw),lite=mix(uB[2],uA[2],sw);float fizz=mix(uFizzB,uFizzA,sw);
+  vec3 deep=uC[0],body=uC[1],lite=uC[2];
   // liquid, seen as a lens inside the glass wall
   float f=uFront+vR*.55*(z-1.)+sin(uTime*2.4)*vR*.05,fs=fwidth(vS)+.4;
   float m=sst(ri+fw,ri-fw,x)*sst(f+fs,f-fs,vS);
@@ -57,14 +55,15 @@ void main(){
   L=mix(L,lite,sst(vR*.34,0.,f-vS)*.75);
   for(int k=0;k<2;k++){
     float cl=uCell*(k==0?1.35:.72),t=vS+uTime*(k==0?-34.:-21.),id=floor(t/cl),h=h11(id+float(k)*71.);
-    if(h<fizz){vec2 p=vec2((fract(t/cl)-.5)*cl,(b/ri-(h11(id*1.7+3.)-.5)*1.15)*vR*ri);
+    if(h<uFizz){vec2 p=vec2((fract(t/cl)-.5)*cl,(b/ri-(h11(id*1.7+3.)-.5)*1.15)*vR*ri);
       float r=uCell*(k==0?.17:.10)*(.55+h11(id+9.)),d=length(p),g=fwidth(d)+.01;
       L=mix(L,lite*1.08,(sst(r+g,r-g,d)*.42+sst(g+.6,0.,abs(d-r))*.5)*z);}}
   // glass
   vec3 R=reflect(-V,N);float nv=max(dot(N,V),0.),F=.05+.95*pow(1.-nv,4.);vec3 s=env(R,0.);
-  vec3 rim=vec3(.12,.05,.30),tint=vec3(1.);
+  float dk=step(vP.y,uDark.x)*step(uDark.y,vP.y); // lighter glass on the dark section
+  vec3 rim=mix(vec3(.12,.05,.30),vec3(.86,.80,1.),dk),tint=mix(vec3(1.),vec3(.70,.60,1.),dk);
   float wall=sst(.70,1.,x),line=sst(.055,0.,abs(x-ri-.02));
-  float ga=.20+wall*.30+line*.18+sst(.93,1.,x)*.36;
+  float ga=mix(.20,.12,dk)+wall*.30+line*.18+sst(.93,1.,x)*.36;
   vec3 gc=mix(tint,rim,clamp(wall*.62+line*.3+sst(.9,1.,x)*.4,0.,1.));
   float al=mix(ga,1.,m);vec3 c=mix(gc*ga,L,m);
   float lum=dot(s,vec3(.33));float sp=sst(.45,1.5,lum)*mix(.80,.62,m);
@@ -78,22 +77,23 @@ in vec3 position,normal;in float u;uniform mat4 modelMatrix,viewMatrix,projectio
 out vec3 vN,vP,vL;out float vU;
 void main(){vL=position;vU=u;vec4 p=modelMatrix*vec4(position,1.);vP=p.xyz;vN=mat3(modelMatrix)*normal;gl_Position=projectionMatrix*viewMatrix*p;}`;
 
-// The pen: matte black, light ring, translucent tip.
+// The pen: matte black, metal tip, two knurled bands and a small red light, like the product picture.
 export const penF = `${head}
-in vec3 vN,vP,vL;in float vU;out vec4 o;uniform vec3 cameraPosition,uRing;uniform float uGlow;
+in vec3 vN,vP,vL;in float vU;out vec4 o;uniform vec3 cameraPosition;
 ${env}
 void main(){
   vec3 N=normalize(vN),V=normalize(cameraPosition-vP),R=reflect(-V,N);float nv=max(dot(N,V),0.),F=pow(1.-nv,3.5);
   float fw=fwidth(vU)+1e-5;
-  float ring=vU<2.?sst(.396-fw,.396+fw,vU)*sst(.4185+fw,.4185-fw,vU):0.;
   float tip=sst(.105+fw,.105-fw,vU),line=sst(.0022+fw,.0022,abs(vU-.905)),clip=step(2.,vU);
+  float band=vU<2.?max(sst(.105-fw,.105+fw,vU)*sst(.135+fw,.135-fw,vU),sst(.560-fw,.560+fw,vU)*sst(.590+fw,.590-fw,vU)):0.;
   vec3 m=env(R,.62),g=env(R,mix(.03,.7,step(2.,vU)));
   float gr=h11(dot(floor(vL.xy*2600.),vec2(1.,57.)))*.012;
-  vec3 c=vec3(.040,.034,.062)+gr+m*.105+F*vec3(.34,.24,.62)*.55;
-  c=mix(c,vec3(.055,.045,.085)+g*.12+F*.06,clip);
-  c=mix(c,vec3(.47,.40,.60)*(.55+.5*nv)+g*.34+F*.3,tip);
-  c=mix(c,vec3(.5)+g*.6,line);
-  vec3 rc=uRing*(1.02+.12*nv);c=mix(c,rc,ring);
-  float hal=exp(-abs(vU-.407)*46.)*(1.-ring)*step(vU,2.);c+=uRing*hal*uGlow*(.30+.5*F);
+  vec3 c=vec3(.040,.036,.046)+gr+m*.105+F*vec3(.34,.28,.50)*.45;
+  c=mix(c,vec3(.050,.045,.060)+g*.12+F*.06,clip);
+  float an=atan(vL.x,vL.z)*.034,kn=abs(sin((an+vL.y)*900.))*abs(sin((an-vL.y)*900.));
+  c=mix(c,vec3(.03)+kn*(.10+m*.16),band);
+  c=mix(c,vec3(.62,.60,.65)*(.45+.6*nv)+g*.30+F*.2,tip);
+  c=mix(c,vec3(.02),line);
+  float dt=length(vL.xy-vec2(0.,.865));if(vL.z>0.&&vU<2.)c=mix(c,vec3(1.,.16,.14),sst(.0062+fw,.0062,dt))+vec3(.7,.05,.05)*exp(-dt*110.);
   o=vec4(c,1.);
 }`;

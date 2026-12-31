@@ -1,9 +1,7 @@
-import { S } from './state.js';
-
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const root = document.documentElement;
 let scene = null;
-const redraw = () => scene?.redraw();
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // ---- poster type: pick the width axis (and size) that makes each line fill the block
 // (all text is measured in one go, off to the side, so the page is laid out only once)
@@ -26,9 +24,9 @@ function fitAll() {
   }
 }
 const seen = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.remove('arm'); seen.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
-if (!S.calm) $$('.fit').forEach((h) => { if (h.closest('.hero')) return; h.classList.add('arm'); seen.observe(h); });
+if (!calm) $$('.fit').forEach((h) => { if (h.closest('.hero')) return; h.classList.add('arm'); seen.observe(h); });
 fitAll();
-document.fonts.load('900 100px Anybody').then(() => { sizes.clear(); fitAll(); scene?.relayout(); });
+document.fonts.load('900 100px Anybody').then(() => { sizes.clear(); fitAll(); scene?.relayout(); }).finally(() => root.classList.add('ft'));
 let lw = innerWidth; addEventListener('resize', () => { if (innerWidth !== lw) { lw = innerWidth; fitAll(); } });
 
 // ---- menu and navigation (scrolling itself is left to the browser)
@@ -37,19 +35,33 @@ burger.onclick = () => menu(!root.classList.contains('menu'));
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && root.classList.contains('menu')) { menu(false); burger.focus(); } });
 matchMedia('(min-width:921px)').addEventListener('change', (e) => e.matches && menu(false));
 document.addEventListener('click', (e) => { if (root.classList.contains('menu') && e.target.closest('a[href^="#"]')) menu(false); });
-const links = $$('nav a[href^="#"]'), here = new IntersectionObserver((es) => es.forEach((e) => { const a = links.find((l) => l.hash === '#' + e.target.id); if (a) e.isIntersecting ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); }), { rootMargin: '-50% 0px -50% 0px' });
-$$('main>section').forEach((s) => here.observe(s));
 
-// ---- the three glasses
-const guess = $('#guess'), gl = $$('.glass');
+// The pill in the menu slides to the section you are in, or to the link you point at.
+const links = $$('nav a[href^="#"]'), bar = $('nav ul'), pill = $('.pill'), owner = { phone: 'pen' }; // the phone belongs to the pen
+let now = null, over = null, shown = false;
+function slide() {
+  const a = over || now; links.forEach((l) => l.classList.toggle('at', l === a));
+  if (a) { if (!shown) pill.style.transition = 'opacity .25s'; pill.style.width = a.offsetWidth + 'px'; pill.style.transform = `translateX(${a.parentNode.offsetLeft}px)`; if (!shown) { pill.offsetWidth; pill.style.transition = ''; } }
+  pill.style.opacity = a ? 1 : 0; shown = !!a;
+}
+links.forEach((a) => { a.onpointerenter = (e) => { if (e.pointerType !== 'touch') { over = a; slide(); } }; a.onfocus = () => { if (a.matches(':focus-visible')) { over = a; slide(); } }; a.onblur = () => { over = null; slide(); }; });
+bar.onpointerleave = () => { over = null; slide(); };
+const here = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) { const id = owner[e.target.id] || e.target.id; now = links.find((l) => l.hash === '#' + id) || null; } links.forEach((l) => (l === now ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current'))); slide(); }, { rootMargin: '-50% 0px -50% 0px' });
+$$('main>section').forEach((s) => here.observe(s));
+document.fonts.ready.then(slide);
+
+// ---- the three glasses. It is never the one you pick.
+const guess = $('#guess'), gl = $$('.glass'), ask = $('.q', guess), answer = $('.a', guess), why = $('.why'); let tries = 0;
+const label = (g, k) => { const s = $('span', g); s.textContent = s.dataset[k]; };
 gl.forEach((b, i) => (b.onclick = () => {
   if (guess.classList.contains('told')) return;
-  guess.classList.add('told'); gl.forEach((g, j) => { g.setAttribute('aria-pressed', j === i); g.setAttribute('aria-disabled', 'true'); });
-  $('.q', guess).hidden = true; const a = $('.a', guess); a.hidden = false; fitAll(); const h = $('.fit', a); h.focus({ preventScroll: true }); setTimeout(() => h.classList.remove('arm'), 30);
+  const it = (i + 1 + Math.floor(Math.random() * 2)) % 3; tries++;
+  guess.classList.add('told');
+  gl.forEach((g, j) => { g.classList.toggle('was', j === it); g.classList.toggle('mine', j === i); g.setAttribute('aria-disabled', 'true'); label(g, j === it ? 'was' : j === i ? 'pick' : 'o'); });
+  $$('.fit .ln>span', answer).forEach((s, k) => { s.textContent = gl[it].dataset.a.split('|')[k]; }); why.textContent = tries > 1 ? why.dataset.p2 : why.dataset.p;
+  ask.hidden = true; answer.hidden = false; fitAll(); const h = $('.fit', answer); h.focus({ preventScroll: true }); setTimeout(() => h.classList.remove('arm'), 30);
 }));
-
-// ---- the chosen drink fills the logo and the glasses
-$$('[data-drink]').forEach((r) => (r.onchange = () => { S.drink = r.value; $$('[data-now]').forEach((g) => (g.src = `/assets/glass-${r.value}.webp`)); redraw(); }));
+$('.again').onclick = () => { guess.classList.remove('told'); gl.forEach((g) => { g.classList.remove('was', 'mine'); g.removeAttribute('aria-disabled'); label(g, 'o'); }); answer.hidden = true; ask.hidden = false; fitAll(); gl[0].focus({ preventScroll: true }); };
 
 // ---- phone
 const tell = $('.tell'); tell.onclick = () => { if (tell.ariaDisabled === 'true') return; tell.ariaDisabled = 'true'; tell.firstElementChild.textContent = tell.dataset.sent; $('.chat').classList.add('on'); };
@@ -76,6 +88,6 @@ form.onsubmit = async (e) => {
   } catch { fail(form.dataset.fail); btn.disabled = false; lab.textContent = txt; }
 };
 
-// ---- the hero drawing, once the page itself is up
-const boot = async () => { try { await document.fonts.ready; const { start } = await import('./gl/index.js'); scene = await start($('#gl')); if (location.hostname === 'localhost') window.__line = scene; } catch (e) { root.classList.add('nogl'); console.info('3D off:', e.message); } };
+// ---- the glass tube, once the page itself is up
+const boot = async () => { try { await document.fonts.ready; const { start } = await import('./gl/index.js'); scene = await start($('#gl'), calm); if (location.hostname === 'localhost') window.__line = scene; } catch (e) { root.classList.add('nogl'); console.info('3D off:', e.message); } };
 requestAnimationFrame(() => setTimeout(boot, 0));

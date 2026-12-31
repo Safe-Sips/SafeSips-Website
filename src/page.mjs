@@ -1,5 +1,4 @@
 import { WORDS, RADIUS, strokePath } from './logo.mjs';
-import { ORDER, DRINKS } from './drinks.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 const fit = (lines, tag = 'h2', attr = '') => `<${tag} class="fit" ${attr}>${lines.map((l) => `<span class="ln"><span>${l}</span></span>`).join(' ')}</${tag}>`;
@@ -11,9 +10,7 @@ const logo = (label) => `<div class="logo" role="img" aria-label="${label}">${WO
 
 const mark = `<svg class="mark" viewBox="200 190 720 720" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="50" stroke-linecap="round" stroke-linejoin="round">${WORDS.map((w) => w.strokes.map((s) => `<path d="${strokePath(s)}"/>`).join('')).join('')}</svg>`;
 
-const drink = (d, alt = '', cls = '') => `<img ${cls} src="/assets/glass-${d}.webp" width="442" height="640" alt="${alt}" loading="lazy" decoding="async">`;
-
-const picker = (t, id) => `<fieldset class="picker"><legend>${t.pick}</legend><div class="chips">${ORDER.map((d) => `<label style="--c:${DRINKS[d].c[1]}"><input type="radio" name="${id}" value="${d}" data-drink ${d === 'juice' ? 'checked' : ''}><span><i></i>${t.drinks[d]}</span></label>`).join('')}</div></fieldset>`;
+const drink = (d) => `<img src="/assets/glass-${d}.webp" width="442" height="640" alt="" loading="lazy" decoding="async">`;
 
 function head(t, { title, desc, path, alt, robots = '' }) {
   const url = 'https://safesips.org' + path;
@@ -56,15 +53,16 @@ export function page(t, css, js) {
   const steps = (id, list, hidden) => `<div id="${id}" role="tabpanel" aria-labelledby="t-${id}" ${hidden ? 'hidden' : ''}><ol class="steps">${list.map(([a, b]) => `<li><h3>${a}</h3><p>${b}</p></li>`).join('')}</ol></div>`;
   return `${head(t, { title: t.title, desc: t.desc, path: t.href, alt: [['en', '/'], ['ro', '/ro/'], ['x-default', '/']] })}
 <style>${css}</style>
-<script>document.documentElement.classList.add('js')</script>
+<script>document.documentElement.classList.add('js');setTimeout(()=>document.documentElement.classList.add('ft'),1500)</script>
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 <script type="module" src="${js}"></script>
 </head>
 <body>
 <a class="skip" href="#main">${t.skip}</a>
+<canvas id="gl" aria-hidden="true"></canvas>
 <header class="top">
   <a class="brand" href="#top" aria-label="${t.home}">${mark}</a>
-  <nav id="nav" aria-label="${t.menu}"><ul>${t.nav.map(([h, l]) => `<li><a href="${h}">${l}</a></li>`).join('')}<li class="only-m"><a href="${t.other.href}" lang="${t.other.lang}" hreflang="${t.other.lang}">${t.other.name}</a></li></ul></nav>
+  <nav id="nav" aria-label="${t.menu}"><ul><li class="pill" aria-hidden="true"></li>${t.nav.map(([h, l]) => `<li><a href="${h}">${l}</a></li>`).join('')}<li class="only-m"><a href="${t.other.href}" lang="${t.other.lang}" hreflang="${t.other.lang}">${t.other.name}</a></li></ul></nav>
   <div class="top-r">
     <a class="help" href="#tonight">${t.help}</a>
     <a class="lang" href="${t.other.href}" lang="${t.other.lang}" hreflang="${t.other.lang}" aria-label="${t.other.short}, ${t.other.name}">${t.other.short}</a>
@@ -74,7 +72,6 @@ export function page(t, css, js) {
 
 <main id="main">
 <section class="sec lilac hero" id="top">
-  <canvas id="gl" aria-hidden="true"></canvas>
   ${logo('SafeSips')}
   <div class="hero-b">
     <div class="hero-t">
@@ -82,20 +79,19 @@ export function page(t, css, js) {
       <p class="lead">${t.hero.p}</p>
       <div class="row"><a class="btn" href="#join">${t.join}</a><a class="txt" href="#guess">${t.hero.more}${arrow}</a></div>
     </div>
-    <div class="hero-r"><div class="spot" aria-hidden="true"><img class="g2d" src="/assets/pen.webp" width="1273" height="1500" alt=""></div>${picker(t.hero, 'd1')}</div>
   </div>
 </section>
 
 <section class="sec cream guess" id="guess">${wave}
   <div class="guess-t" aria-live="polite">
     <div class="q">${fit(t.guess.h)}<p class="lead"><strong>${t.guess.q}</strong></p></div>
-    <div class="a" hidden>${fit(t.guess.a, 'h2', 'tabindex="-1"')}<p class="lead">${t.guess.p} <a class="src" href="${t.guess.url}">${t.guess.src}</a></p></div>
+    <div class="a" hidden>${fit(t.guess.a[0], 'h2', 'tabindex="-1"')}<p class="lead"><span class="why" data-p="${esc(t.guess.p)}" data-p2="${esc(t.guess.p2)}">${t.guess.p}</span> <a class="src" href="${t.guess.url}">${t.guess.src}</a></p><button type="button" class="btn again">${t.guess.again}</button></div>
   </div>
-  <div class="shelf">${t.guess.opts.map((o) => `<button type="button" class="glass">${drink('juice', '', 'data-now')}<span>${o}</span></button>`).join('')}</div>
+  <div class="shelf">${t.guess.opts.map((o, i) => `<button type="button" class="glass" data-a="${esc(t.guess.a[i].join('|'))}">${drink('juice')}<span data-o="${o}" data-was="${t.guess.was}" data-pick="${t.guess.pick}">${o}</span></button>`).join('')}</div>
 </section>
 
 <section class="sec lilac pen" id="pen">${wave}
-  <img class="pen-i" src="/assets/pen.webp" width="1273" height="1500" alt="${esc(t.pen.alt)}" loading="lazy" decoding="async">
+  <img class="shot" src="/assets/pen-photo.webp" srcset="/assets/pen-photo-s.webp 600w, /assets/pen-photo.webp 1100w" sizes="(max-width:920px) 86vw, 42vw" width="1100" height="1546" alt="${esc(t.pen.alt)}" loading="lazy" decoding="async">
   <div class="pn-t">${fit(t.pen.h)}<p class="lead">${t.pen.p}</p>
     <ul class="pts">${t.pen.points.map(([a, b]) => `<li><h3>${a}</h3><p>${b}</p></li>`).join('')}</ul>
     <p class="note">${t.pen.note}</p></div>

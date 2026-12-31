@@ -1,6 +1,6 @@
 # safesips.org
 
-The SafeSips website. A pen writes the logo once when the page opens, then everything stays still.
+The SafeSips website. A pen writes the logo once when the page opens. From its last letter, a glass tube runs down the whole page and fills up as you scroll.
 
 It is a static site. GitHub Pages serves the root of `main`, so **a merge to `main` is live within minutes**.
 
@@ -20,7 +20,7 @@ Edit files in `src/`, run the build, and commit the built files too. Never edit 
 | `src/page.mjs` | HTML templates |
 | `src/style.css` | Styles |
 | `src/main.js` | Headings, menu, buttons, waiting list form |
-| `src/gl/` | The logo and pen drawing at the top of the page |
+| `src/gl/` | The logo, pen and glass tube. `path.js` holds the tube's route, measured from the real page: check it on desktop and mobile after moving things around |
 | `src/logo.mjs` | The logo as pen strokes |
 
 `CNAME`, `app/index.html` (redirect to app.safesips.org) and `waitlist.apps-script.gs` (the script behind the form) are not built. Leave them in place.
