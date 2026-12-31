@@ -1,13 +1,14 @@
-import { WORDS, RADIUS, strokePath } from './logo.mjs';
+import { WORDS, outline } from './logo.mjs';
+import { INNER } from './gl/glass.js';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 const fit = (lines, tag = 'h2', attr = '') => `<${tag} class="fit" ${attr}>${lines.map((l) => `<span class="ln"><span>${l}</span></span>`).join(' ')}</${tag}>`;
 const wave = `<svg class="wave" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 80V46C200 20 400 20 600 46S1000 72 1200 46V80Z"/></svg>`;
 const arrow = `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
-const logo = (label) => `<div class="logo" role="img" aria-label="${label}">${WORDS.map((w, i) => `<svg class="word" data-word="${i}" viewBox="${w.box.join(' ')}" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
-<g class="tube" stroke-width="${RADIUS * 2}">${w.strokes.map((s) => `<path d="${strokePath(s)}"/>`).join('')}</g><g class="juice" stroke-width="${RADIUS * 1.5}">${w.strokes.map((s) => `<path pathLength="1" d="${strokePath(s)}"/>`).join('')}</g></svg>`).join('')}</div>`;
-
+// the glass, the drink in it and (so that the glass shows on any colour) its thin edge: the same shapes the 3D scene draws over them
+const INK = WORDS.map((w) => w.letters.map((l) => [outline(l), outline(l, INNER)]));
+const logo = (label) => `<div class="logo" role="img" aria-label="${label}">${WORDS.map((w, i) => `<svg class="word" data-word="${i}" viewBox="${w.box.join(' ')}" aria-hidden="true"><path class="tube" d="${INK[i].map((l) => l[0]).join('')}"/><path class="juice" d="${INK[i].map((l) => l[1]).join('')}"/></svg>`).join('')}</div>`;
 
 const drink = (d) => `<img src="/assets/glass-${d}.webp" width="442" height="640" alt="" loading="lazy" decoding="async">`;
 
@@ -54,7 +55,7 @@ export function page(t, css, js) {
   const steps = (id, list, hidden) => `<div id="${id}" role="tabpanel" aria-labelledby="t-${id}" ${hidden ? 'hidden' : ''}><ol class="steps">${list.map(([a, b]) => `<li><h3>${a}</h3><p>${b}</p></li>`).join('')}</ol></div>`;
   return `${head(t, { title: t.title, desc: t.desc, path: t.href, alt: [['en', '/'], ['ro', '/ro/'], ['x-default', '/']] })}
 <style>${css}</style>
-<script>{const d=document.documentElement,c=d.classList;c.add('js');{let w=0,t=0;const m=()=>innerHeight&&d.style.setProperty('--vh',innerHeight/100+'px'),v=()=>{const n=d.clientWidth;if(n!==w){w=n;t=performance.now()+700;setTimeout(m,350);setTimeout(m,700)}else if(performance.now()>t&&matchMedia('(pointer:coarse)').matches)return;m()};v();addEventListener('resize',v)}try{sessionStorage.place&&c.add('mv')}catch{}setTimeout(()=>{c.add('ft');c.remove('mv')},1500)}</script>
+<script>{const d=document.documentElement,c=d.classList;c.add('js');{let w=0,t=0;const m=()=>innerHeight&&d.style.setProperty('--vh',innerHeight/100+'px'),v=()=>{const n=d.clientWidth;if(n!==w){w=n;t=performance.now()+700;setTimeout(m,350);setTimeout(m,700)}else if(performance.now()>t&&matchMedia('(pointer:coarse)').matches)return;m()};v();addEventListener('resize',v)}try{const s=sessionStorage;s.place&&c.add('mv');(s.low||matchMedia('(prefers-reduced-motion:reduce)').matches||document.referrer.startsWith(location.origin+'/'))&&c.add('full');addEventListener('pagehide',()=>{scrollY>innerHeight*.3?s.low=1:s.removeItem('low')})}catch{}setTimeout(()=>{c.add('ft');c.remove('mv')},1500)}</script>
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 <script type="module" src="${js}"></script>
 </head>

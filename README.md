@@ -1,6 +1,6 @@
 # safesips.org
 
-The SafeSips website. A pen writes the logo once when the page opens. From its last letter, a glass tube runs down the whole page and fills up as you scroll. When the drink reaches the phone, the alert appears; once it has been round the app, the shared location shows up.
+The SafeSips website. When the page opens, the drink rises through the glass letters of the logo. From the last letter, a glass tube runs down the whole page and fills up as you scroll. When the drink reaches the phone, the alert appears; once it has been round the app, the shared location shows up.
 
 It is a static site. GitHub Pages serves the root of `main`, so **a merge to `main` is live within minutes**.
 
@@ -20,8 +20,9 @@ Edit files in `src/`, run the build, and commit the built files too. Never edit 
 | `src/page.mjs` | HTML templates |
 | `src/style.css` | Styles |
 | `src/main.js` | Headings, menu, buttons, waiting list form |
-| `src/gl/` | The logo, pen and glass tube. `path.js` holds the tube's route, measured from the real page: check it on desktop and mobile after moving things around |
-| `src/logo.mjs` | The logo as pen strokes |
+| `src/gl/` | The logo and the glass tube; `index.js` lists what each file does. `route.js` holds the tube's route, measured from the real page: check it on desktop and mobile after moving things around. `intro.js` holds the timing of the opening |
+| `src/logo.mjs` | The logo: every letter as a few strokes, melted into one shape |
+| `src/glasses.mjs` | The drawings behind `assets/glass-*.webp`. The build does not use it: after a change, export `glass(name)` (an SVG) to WebP at 884 × 1280 yourself |
 | `assets/app-*.webp` | Screens of the real app, taken from a local copy with made-up people and a public spot in central Bucharest. Retake them when the app changes, and never with real users. The map needs its OpenStreetMap credit |
 | `assets/icon-*.png`, `favicon.ico` | The blue and white logo, as in the app |
 
