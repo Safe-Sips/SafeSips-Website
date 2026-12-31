@@ -154,7 +154,7 @@ html:not(.js) .fit{font-size:clamp(30px,4.7vw,80px);--w:70%}html:not(.js) .guess
 }
 @media (max-width:620px){
  .logo{flex-direction:column;gap:0;max-width:min(76vw,calc(var(--vh)*37));align-items:stretch}.word,.word+.word{flex:none;width:100%}.word+.word{width:86.6%;margin-left:7%;margin-top:-1%}
- .hero{padding-top:78px}.help{padding:0 14px;font-size:15px}
+ .hero{padding-top:74px;gap:40px}.help{padding:0 14px;font-size:15px}
  
  .guess{justify-content:center;gap:26px;min-height:0}.shelf{flex:none;gap:6px;min-height:0}.glass img{height:auto;width:100%}.glass>span{padding:10px 14px;font-size:16px}
  .steps li{grid-template-columns:46px 1fr}.fit{font-size:clamp(40px,13vw,80px)}
