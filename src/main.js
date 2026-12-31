@@ -26,7 +26,19 @@ function fitAll() {
 const seen = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.remove('arm'); seen.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
 if (!calm) $$('.fit').forEach((h) => { if (h.closest('.hero')) return; h.classList.add('arm'); seen.observe(h); });
 fitAll();
-document.fonts.load('900 100px Anybody').then(() => { sizes.clear(); fitAll(); scene?.relayout(); }).finally(() => root.classList.add('ft'));
+
+// ---- switching language keeps your place: which section, and how far into it (the texts differ in length)
+const parts = $$('main>section,.foot'), EYE = 0.3; let place = null;
+try { place = JSON.parse(sessionStorage.place || 'null'); sessionStorage.removeItem('place'); } catch {}
+const goBack = () => { if (!place) return; const e = parts[place[0]], y = place[1] === 'end' ? root.scrollHeight : e.offsetTop + e.offsetHeight * place[1] - innerHeight * EYE; scrollTo({ top: y, behavior: 'instant' }); };
+for (const t of ['wheel', 'touchstart', 'keydown', 'pointerdown']) addEventListener(t, () => { place = null; }, { once: true, passive: true });
+$$('a[hreflang]').forEach((a) => a.addEventListener('click', () => {
+  if (scrollY < 10) return; const y = scrollY + innerHeight * EYE, i = parts.findLastIndex((e) => e.offsetTop <= y), e = parts[i];
+  const p = scrollY + innerHeight >= root.scrollHeight - 4 ? [i, 'end'] : [i, (y - e.offsetTop) / e.offsetHeight];
+  try { sessionStorage.place = JSON.stringify(p); } catch {}
+}));
+goBack();
+document.fonts.load('900 100px Anybody').then(() => { sizes.clear(); fitAll(); goBack(); root.classList.remove('mv'); scene?.relayout(); }).finally(() => root.classList.add('ft'));
 let lw = innerWidth; addEventListener('resize', () => { if (innerWidth !== lw) { lw = innerWidth; fitAll(); } });
 
 // ---- menu and navigation (scrolling itself is left to the browser)

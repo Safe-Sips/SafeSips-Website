@@ -54,6 +54,7 @@ nav a,.help,.lang,.home{display:flex;align-items:center;min-height:44px;padding:
 .burger,.only-m{display:none}
 
 /* hero */
+.mv body{visibility:hidden} /* switching language: wait until we are back in the same place */
 .js:not(.ft) .hero-b{visibility:hidden} /* until the fonts are in, so nothing jumps */
 .hero{min-height:100svh;padding-top:88px;padding-bottom:clamp(46px,7vh,84px);display:flex;flex-direction:column;justify-content:space-between;gap:clamp(18px,3vh,40px)}
 .logo{display:flex;justify-content:space-between;align-items:center;gap:3.5%;width:100%;max-width:calc((100svh - 470px)*3.72);margin-inline:auto}

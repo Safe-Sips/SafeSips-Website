@@ -52,7 +52,7 @@ export function page(t, css, js) {
   const steps = (id, list, hidden) => `<div id="${id}" role="tabpanel" aria-labelledby="t-${id}" ${hidden ? 'hidden' : ''}><ol class="steps">${list.map(([a, b]) => `<li><h3>${a}</h3><p>${b}</p></li>`).join('')}</ol></div>`;
   return `${head(t, { title: t.title, desc: t.desc, path: t.href, alt: [['en', '/'], ['ro', '/ro/'], ['x-default', '/']] })}
 <style>${css}</style>
-<script>document.documentElement.classList.add('js');setTimeout(()=>document.documentElement.classList.add('ft'),1500)</script>
+<script>{const c=document.documentElement.classList;c.add('js');try{sessionStorage.place&&c.add('mv')}catch{}setTimeout(()=>{c.add('ft');c.remove('mv')},1500)}</script>
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 <script type="module" src="${js}"></script>
 </head>
