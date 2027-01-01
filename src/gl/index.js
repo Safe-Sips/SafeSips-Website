@@ -62,7 +62,7 @@ export async function start(canvas, calm, reached = () => {}) {
   let clock = skip() ? 99 : 0, time = 0, front = 0, first = true, at = -1, busy = true, moved = 0, odd = false;
   relayout();
   function frame(dt, now = 0) {
-    const y = scrollY, top = clamp(y - H * OVER, 0, Math.max(0, L.doc - V)), goal = reach(y); time += dt;
+    const y = scrollY, top = clamp(y - H * OVER, 0, Math.max(0, L.doc - V)), goal = reach(y); if (!calm) time += dt;
     clock += dt * (1 + 3 * clamp(y / H / 0.3)); // whoever scrolls on gets the rest of the opening faster
     if (first) front = clock ? goal : -LEAD * P.r[0]; else if (calm) front = goal; else front += (goal - front) * (1 - Math.exp(-dt * 6 * flow(clock, reach(0)))); first = false;
     for (const k in P.marks) if (front >= P.marks[k]) reached(k);

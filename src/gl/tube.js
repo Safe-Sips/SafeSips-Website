@@ -38,7 +38,7 @@ uniform vec4 uCol;uniform float uEnd;in float vX,vS,vR;out vec4 o;void main(){if
 
 const tubeF = `${head}
 in vec3 vA,vT,vP;in float vX,vS,vR,vU;out vec4 o;
-uniform highp sampler2D tP;uniform vec3 cameraPosition;uniform float uFront,uEnd,uLast;uniform vec2 uDark,uOver;uniform vec3 uWave;
+uniform highp sampler2D tP;uniform vec3 cameraPosition;uniform float uFront,uEnd,uLast;uniform vec2 uDark,uOver;uniform vec3 uWave;uniform float uSize;
 ${material}
 // The edge of the dark section is the .wave of the page, so the glass changes exactly where the background does.
 float wave(float x){float u=x/uWave.x*2.,t=fract(u);return uWave.y-uWave.z*(46.+(u<1.?-78.:78.)*t*(1.-t))/80.;}
@@ -53,11 +53,25 @@ vec2 over(){
   }
   float under=sst(b.w,b.w*.94,length(q));return vec2(under,sst(b.w*1.5,b.w*.9,length(q-s))*(1.-under));
 }
+// A few small bubbles that drift up through the drink. s: px along the tube, y: px across it, wet: px of drink past this point, fw: px per pixel, lit: which side the light is on (-1 to 1).
+// The tube is cut into stretches of one length (uSize, not R: that changes along the way and would squash them), each with one bubble or none; the second round has fewer and bigger ones. They shrink away near the front and the first letter, so none is ever cut off.
+float h11(float p){p=fract(p*.1031);p*=p+33.33;p*=p+p;return fract(p);}
+vec4 bubbles(float s,float y,float wet,float R,float fw,float lit){
+  vec4 o=vec4(uC[2],0.);
+  for(int k=0;k<2;k++){
+    bool big=k==1;float n=float(k)*57.,cell=uSize*(big?9.:4.6),up=uTime*uSize*(big?.75:.5),id=floor((s+up)/cell);if(h11(id+n)>.66)continue;
+    float a=h11(id*1.7+n+3.),b=h11(id*2.3+n+7.),c=h11(id*3.1+n+11.),at=(id+.25+.5*a)*cell-up; // its place, size and side
+    float r=max(R*(big?mix(.21,.29,b):mix(.11,.16,b)),1.2)*sst(R*.8,R*3.,wet+s-at)*sst(R,R*3.,at);if(r<.4)continue;
+    o=bubble(o,vec2(s-at,y-R*((c-.5)*.5-lit*.15+.05*sin(uTime*1.2+b*40.))),r,vec2(-.15,lit*.36),fw);
+  }
+  return o;
+}
 void main(){
   vec3 T=normalize(vT),A=normalize(vA),V=normalize(cameraPosition-vP),Vp=normalize(V-T*dot(V,T));
   vec2 p=vec2(vX,max(vS-uEnd,0.)/vR);float x=length(p),fw=length(vec2(dFdx(vX),dFdy(vX)))+1e-4,edge=clamp((1.-x)/fw+.5,0.,1.);
   if(edge<=0.)discard;
   vec3 a=x<1e-3?A:(A*p.x+T*p.y)/x;
+  if(uFront-vS>0.)fizz=bubbles(vS,p.x*vR,uFront-vS,vR,fw*vR,dot(A.xy,vec2(-.6,.8)));
   o=glass(a*x+Vp*sqrt(max(1.-x*x,0.)),V,Vp,a,x,fw,vR,uFront-vS,fw*vR,vec2(vS,p.x*vR),step(vP.y,uDark.x+wave(vP.x))*step(uDark.y+wave(vP.x),vP.y))*edge;
   if(vU>=0.){vec2 u=over();o.rgb=mix(o.rgb*mix(vec3(1.),vec3(.95,.70,.58),u.y),vec3(1.,.90,.94)*o.a,u.x*.22);} // paler behind the glass above, darker beside it
 }`;
@@ -75,14 +89,14 @@ export function createTube(gl, add) {
   };
   const flat = strip(2), fine = strip(6);
   const last = U(0), end = U(0), su = { tP: U(tex), uShift: U([0, 0]), uGrow: U(1.04), uPad: U(0), uLast: last, uEnd: end, uCol: U(SHADOW.color) };
-  const tu = { tP: U(tex), uShift: U([0, 0]), uGrow: U(1), uPad: U(1.5), uLast: last, uEnd: end, uFront: U(0), uTime: U(0), uC: U(JUICE), uDark: U([0, 0]), uWave: U([1, 0, 0]), uOver: U([0, 0]) };
+  const tu = { tP: U(tex), uShift: U([0, 0]), uGrow: U(1), uPad: U(1.5), uLast: last, uEnd: end, uFront: U(0), uTime: U(0), uC: U(JUICE), uDark: U([0, 0]), uWave: U([1, 0, 0]), uOver: U([0, 0]), uSize: U(1) };
   let P, ox, oy, vx, vy, up, ord, i0 = 0, i1 = 0, shadow, tube, mask;
   return {
     addShadow: () => { mask = add(flat, maskF, vertex, tu); shadow = add(flat, shadowF, vertex, su); }, addGlass: () => { tube = add(fine, tubeF, vertex, tu); }, // two steps, so all shadows are drawn before any glass
     get seen() { return i1 - i0; },
     set(line, r) {
       P = line; const n = P.n, w = document.documentElement.clientWidth, h = clamp(w * 0.06, 34, 84); ox = new Float32Array(n); oy = new Float32Array(n); vx = new Float32Array(n); vy = new Float32Array(n);
-      su.uShift.value = [r * SHADOW.x, r * SHADOW.y]; tu.uOver.value = [r * SHADOW.x * 0.4, r * SHADOW.y * 0.4]; tu.uWave.value = [w, h - 2, h]; end.value = P.total; // the wave's size comes from .wave in style.css
+      su.uShift.value = [r * SHADOW.x, r * SHADOW.y]; tu.uSize.value = r; tu.uOver.value = [r * SHADOW.x * 0.4, r * SHADOW.y * 0.4]; tu.uWave.value = [w, h - 2, h]; end.value = P.total; // the wave's size comes from .wave in style.css
       // far pieces first, so what is behind shows through the glass in front
       ord = Array.from({ length: n }, (_, i) => i).filter((i) => P.r[i] >= 0 && !(P.r[i + 1] < 0)).sort((a, b) => P.z[a] - P.z[b] || a - b);
       // where the tube passes under itself: the nearest sample of the strand above
@@ -92,11 +106,11 @@ export function createTube(gl, add) {
       }
     },
     // the mouse passes (qx, qy) and pulls the tube along by (dx, dy)
-    nudge(qx, qy, dx, dy) { for (let i = i0; i < i1; i++) { const d = Math.hypot(P.x[i] + ox[i] - qx, P.y[i] + oy[i] - qy); if (d < 62) { const f = (1 - d / 62) ** 2 * 22; vx[i] += dx * f; vy[i] += dy * f; } } },
+    nudge(qx, qy, dx, dy) { for (let i = i0; i < i1; i++) { const d = Math.hypot(P.x[i] + ox[i] - qx, P.y[i] + oy[i] - qy); if (d < 62) { const f = (1 - d / 62) ** 2 * 13; vx[i] += dx * f; vy[i] += dy * f; } } },
     // springs back. The first sample never moves: it is joined to the last letter.
     sway(dt) {
       for (let q = Math.min(4, Math.max(1, Math.round(dt * 120))), h = 1 / 120; q--; ) { // velocities first, then positions: updating both in one pass blows up
-        for (let i = Math.max(i0, 1); i < Math.min(i1, P.n - 1); i++) { vx[i] += ((ox[i - 1] + ox[i + 1] - 2 * ox[i]) * 7600 - ox[i] * 90 - vx[i] * 5) * h; vy[i] += ((oy[i - 1] + oy[i + 1] - 2 * oy[i]) * 7600 - oy[i] * 90 - vy[i] * 5) * h; }
+        for (let i = Math.max(i0, 1); i < Math.min(i1, P.n - 1); i++) { vx[i] += ((ox[i - 1] + ox[i + 1] - 2 * ox[i]) * 7600 - ox[i] * 90 - vx[i] * 7) * h; vy[i] += ((oy[i - 1] + oy[i + 1] - 2 * oy[i]) * 7600 - oy[i] * 90 - vy[i] * 7) * h; }
         for (let i = Math.max(i0, 1); i < Math.min(i1, P.n - 1); i++) { ox[i] = clamp(ox[i] + vx[i] * h, -70, 70); oy[i] = clamp(oy[i] + vy[i] * h, -70, 70); }
       }
     },

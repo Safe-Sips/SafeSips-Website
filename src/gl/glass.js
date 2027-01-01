@@ -10,6 +10,12 @@ float sst(float a,float b,float v){float t=clamp((v-a)/(b-a),0.,1.);return t*t*(
 
 export const material = `
 uniform vec3 uC[3];uniform float uTime;
+vec4 fizz=vec4(0.); // bubbles in the drink, colour and strength: set it before calling glass(), so they lie under the shine and the wall
+// One bubble over what is in \`o\`: a paler drop with a light rim and a spark. q: from its middle to this pixel, r: its radius, spark: where the spark sits, in radii, fw: px per pixel.
+vec4 bubble(vec4 o,vec2 q,float r,vec2 spark,float fw){
+  float d=length(q),rim=sst(r*.5,r*.92,d),s=sst(r*.24+fw*.6,r*.24-fw*.6,length(q-spark*r))*step(2.,r);
+  return mix(o,vec4(mix(uC[2],vec3(1.,.93,.74),max(rim*.55,s)),max(mix(.48,.85,rim),s)),sst(r+fw*.7,r-fw*.7,d));
+}
 // One pixel of a round glass tube, premultiplied. Drawn like an illustration, from the position across the tube alone:
 // real reflections jump from one side to the other in the bends, this can't.
 //   N   surface normal                    V   towards the camera             Vp  V with the part along the tube removed (unit)
@@ -24,6 +30,7 @@ vec4 glass(vec3 N,vec3 V,vec3 Vp,vec3 a,float x,float fw,float R,float wet,float
   float b=R*${INNER.toFixed(3)},c0=b*.85,f=length(max(vec2(x*R-b,-wet)+c0,0.))-c0,m=clamp(.5-f/(fw*R),0.,1.);
   float t=x*d;vec3 L=mix(mix(uC[0],uC[1],sst(-1.,.15,t)),uC[2],sst(-.1,1.15,t));
   L=mix(L,uC[2],.35*sst(.25,1.,sin(st.x*.012-uTime*.8))*sst(0.,240.,st.x)*(1.-x*x)); // slow light drifting along, so a still page is not dead
+  L=mix(L,fizz.rgb,fizz.a);
   // glass: clear in the middle, a little lilac towards the edge, one fine outline
   float e=x*x*x,ga=mix(mix(.20,.46,e),mix(.10,.34,e),dk);
   vec3 g=mix(mix(vec3(1.),vec3(.76,.69,1.),e),vec3(.66,.56,1.),dk);
